@@ -3,7 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maths Zone</title>
+  <title>Maths Zone — ගණිත ක්‍රීඩා එකතුව</title>
+
+  <!-- Primary SEO & Share Description -->
+  <meta
+    name="description"
+    content="ගණිතය සෙල්ලමෙන් ඉගෙනගන්න! කෝණ, භාග, දශම සංඛ්‍යා, සමමිතිය, සාධක හා ගුණාකාර ඇතුළු සිංහල ගණිත ක්‍රීඩා රැසක් එකම තැනකින්."
+  />
+  <link rel="canonical" href="https://snapknowledge038-ship-it.github.io/Maths-Zone/" />
+
+  <!-- Open Graph (WhatsApp, Facebook, Telegram, LinkedIn Preview) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Maths Zone" />
+  <meta property="og:url" content="https://snapknowledge038-ship-it.github.io/Maths-Zone/" />
+  <meta property="og:title" content="Maths Zone — ගණිත ක්‍රීඩා ලෝකය" />
+  <meta
+    property="og:description"
+    content="ගණිතය සෙල්ලමෙන් ඉගෙනගන්න! කෝණ, භාග, දශම සංඛ්‍යා, සමමිතිය, සාධක හා ගුණාකාර ඇතුළු සිංහල ගණිත ක්‍රීඩා රැසක් එකම තැනකින්."
+  />
+  <meta property="og:image" content="https://snapknowledge038-ship-it.github.io/Maths-Zone/l.jpg" />
+  <meta property="og:image:secure_url" content="https://snapknowledge038-ship-it.github.io/Maths-Zone/l.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:alt" content="Maths Zone Logo" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Maths Zone — ගණිත ක්‍රීඩා ලෝකය" />
+  <meta
+    name="twitter:description"
+    content="ගණිතය සෙල්ලමෙන් ඉගෙනගන්න! කෝණ, භාග, දශම සංඛ්‍යා, සමමිතිය, සාධක හා ගුණාකාර ඇතුළු සිංහල ගණිත ක්‍රීඩා රැසක් එකම තැනකින්."
+  />
+  <meta name="twitter:image" content="https://snapknowledge038-ship-it.github.io/Maths-Zone/l.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -34,6 +67,7 @@
       --btn-border: rgba(229, 190, 107, 0.34);
       --shimmer: rgba(255, 255, 255, 0.11);
       --shadow: 0 16px 34px rgba(2, 8, 18, 0.55), 0 0 22px rgba(92, 200, 255, 0.12);
+      --toast-bg: rgba(15, 28, 49, 0.94);
     }
 
     [data-theme="light"] {
@@ -58,6 +92,7 @@
       --btn-border: rgba(12, 25, 44, 0.18);
       --shimmer: rgba(255, 255, 255, 0.65);
       --shadow: 0 14px 28px rgba(12, 25, 44, 0.14), 0 0 18px rgba(169, 118, 24, 0.12);
+      --toast-bg: rgba(12, 25, 44, 0.94);
     }
 
     * {
@@ -223,12 +258,12 @@
       background: var(--btn-bg);
       border: 1px solid var(--btn-border);
       color: var(--text-main);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       line-height: 1;
       transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
-    .mz-theme-btn {
+    .mz-action-btn {
       cursor: pointer;
     }
 
@@ -236,6 +271,12 @@
       background: var(--btn-hover);
       border-color: var(--gold);
       transform: translateY(-2px) rotate(12deg);
+    }
+
+    .mz-share-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--gold);
+      transform: translateY(-2px) scale(1.05);
     }
 
     /* + Button: දැනට click කළාට මුකුත් වෙන්නේ නෑ */
@@ -312,7 +353,7 @@
     .hero p {
       color: var(--text-muted);
       font-size: 1rem;
-      max-width: 540px;
+      max-width: 560px;
     }
 
     .section-meta {
@@ -431,6 +472,30 @@
       font-size: 0.84rem;
     }
 
+    /* Toast feedback */
+    .mz-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 50;
+      transform: translate(-50%, 16px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--toast-bg);
+      color: #f4f7fb;
+      border: 1px solid rgba(229, 190, 107, 0.45);
+      font-size: 0.86rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .mz-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .orb, .hero, .hero-logo, .game-btn, #starCanvas {
         animation: none !important;
@@ -445,6 +510,15 @@
 
       .mz-brand-text {
         font-size: 1.05rem;
+      }
+
+      .mz-actions {
+        gap: 7px;
+      }
+
+      .mz-icon-btn {
+        width: 35px;
+        height: 35px;
       }
 
       .container {
@@ -490,12 +564,28 @@
     <div class="mz-actions">
       <button
         type="button"
-        class="mz-icon-btn mz-theme-btn"
+        class="mz-icon-btn mz-action-btn mz-theme-btn"
         id="themeToggle"
         aria-label="Toggle dark and light mode"
         title="Dark / Light Mode"
       >
         ☀️
+      </button>
+
+      <button
+        type="button"
+        class="mz-icon-btn mz-action-btn mz-share-btn"
+        id="shareBtn"
+        aria-label="Share Maths Zone"
+        title="Share Maths Zone"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
       </button>
 
       <!-- + Button: දැනට click කළාට මුකුත් වෙන්නේ නෑ -->
@@ -519,7 +609,7 @@
         onerror="this.style.display='none'"
       />
       <h1>MATHS ZONE</h1>
-      <p>ගණිතය සෙල්ලමෙන් ඉගෙනගන්න. ඔයා කැමති ක්‍රීඩාව තෝරලා ආරම්භ කරන්න.</p>
+      <p>ගණිතය සෙල්ලමෙන් ඉගෙනගන්න! කෝණ, භාග, දශම සංඛ්‍යා, සමමිතිය, සාධක හා ගුණාකාර ඇතුළු සිංහල ගණිත ක්‍රීඩා රැසක් එකම තැනකින්.</p>
     </section>
 
     <div class="section-meta">
@@ -532,7 +622,14 @@
 
   <footer>© 2026 Maths Zone</footer>
 
+  <div class="mz-toast" id="mzToast" role="status" aria-live="polite"></div>
+
   <script>
+    const SHARE_URL = "https://snapknowledge038-ship-it.github.io/Maths-Zone/";
+    const SHARE_TITLE = "Maths Zone — ගණිත ක්‍රීඩා ලෝකය";
+    const SHARE_TEXT =
+      "ගණිතය සෙල්ලමෙන් ඉගෙනගන්න! කෝණ, භාග, දශම සංඛ්‍යා, සමමිතිය, සාධක හා ගුණාකාර ඇතුළු සිංහල ගණිත ක්‍රීඩා රැසක් එකම තැනකින්.";
+
     const games = [
       { title: "3 4 6 9 න් බෙදීම", file: "3 4 6 9 න් බෙදීම.html", icon: "➗" },
       { title: "එකතු කිරීම", file: "එකතු කිරීම.html", icon: "➕" },
@@ -580,7 +677,17 @@
     const grid = document.getElementById("gamesGrid");
     const gameCount = document.getElementById("gameCount");
     const themeToggle = document.getElementById("themeToggle");
+    const shareBtn = document.getElementById("shareBtn");
+    const toast = document.getElementById("mzToast");
     const htmlEl = document.documentElement;
+    let toastTimer = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
 
     function setTheme(theme) {
       htmlEl.setAttribute("data-theme", theme);
@@ -594,6 +701,36 @@
     themeToggle.addEventListener("click", () => {
       const current = htmlEl.getAttribute("data-theme");
       setTheme(current === "dark" ? "light" : "dark");
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      const fullMessage = `${SHARE_TITLE}\n${SHARE_TEXT}\n${SHARE_URL}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: SHARE_TITLE,
+            text: SHARE_TEXT,
+            url: SHARE_URL
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(fullMessage);
+        showToast("Link & description copy වුණා!");
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = fullMessage;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("Link & description copy වුණා!");
+      }
     });
 
     gameCount.textContent = `${games.length} ක්`;
@@ -626,14 +763,14 @@
 
     const palettes = {
       dark: [
-        [244, 247, 251], // star white
-        [92, 200, 255],  // cyan
-        [229, 190, 107]  // gold
+        [244, 247, 251],
+        [92, 200, 255],
+        [229, 190, 107]
       ],
       light: [
-        [169, 118, 24],  // warm gold
-        [2, 132, 199],   // soft sky
-        [71, 94, 118]    // slate dust
+        [169, 118, 24],
+        [2, 132, 199],
+        [71, 94, 118]
       ]
     };
 
