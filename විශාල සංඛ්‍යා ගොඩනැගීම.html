@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>විශාල සංඛ්‍යා ගොඩනැගීමේ මැජික් රෝදය</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Fredoka', sans-serif;
+            background: radial-gradient(circle at top left, #eef2ff, #e0e7ff, #f3e8ff);
+            min-height: 100vh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .num-font {
+            font-family: 'Fredoka', 'Noto Sans Sinhala', sans-serif;
+        }
+
+        /* Smooth Wheel SVG Transitions */
+        .wheel-ring-group {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: 300px 300px;
+        }
+
+        .wheel-ring-group.spinning {
+            transition: transform 1.4s cubic-bezier(0.15, 0.85, 0.25, 1.02);
+        }
+
+        .digit-slice {
+            cursor: pointer;
+            transition: filter 0.15s ease, opacity 0.15s ease;
+        }
+
+        .digit-slice:hover {
+            filter: brightness(1.12);
+        }
+
+        /* Active pointer glow */
+        .pointer-glow {
+            filter: drop-shadow(0 4px 8px rgba(245, 158, 11, 0.5));
+        }
+
+        /* Custom subtle animations */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 2.5s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float {
+            animation: float 3s infinite ease-in-out;
+        }
+
+        /* Confetti canvas overlay */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-10">
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Header Navigation Bar -->
+    <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl shadow-inner border border-white/30">
+                    🎡
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight leading-tight">
+                        විශාල සංඛ්‍යා ගොඩනැගීමේ මැජික් රෝදය
+                    </h1>
+                    <p class="text-xs sm:text-sm text-indigo-100 font-medium">
+                        ස්ථානීය අගයන් ඉගෙන ගැනීමේ අන්තර්ක්‍රියාකාරී ක්‍රීඩාව
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mode & Sound Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Mode Switcher -->
+                <div class="bg-black/20 p-1 rounded-xl flex items-center border border-white/15">
+                    <button id="btnModeExplore" onclick="setMode('explore')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow transition-all">
+                        ✨ නිදහස් ක්‍රමය
+                    </button>
+                    <button id="btnModeQuiz" onclick="setMode('quiz')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-white hover:bg-white/15 transition-all">
+                        🏆 අභියෝගය
+                    </button>
+                </div>
+
+                <!-- Sound Toggle -->
+                <button id="btnSound" onclick="toggleSound()" title="ශබ්දය" class="p-2.5 rounded-xl bg-white/20 hover:bg-white/30 border border-white/25 transition-all text-lg">
+                    🔊
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 pt-5 sm:pt-7">
+        
+        <!-- Grade / Digit Count Selector & Quick Actions -->
+        <div class="bg-white/90 backdrop-blur-md rounded-2xl shadow-md border border-indigo-100 p-3.5 sm:p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-bold text-slate-600 mr-1">සංඛ්‍යා ප්‍රමාණය:</span>
+                <button onclick="setDigitCount(4)" id="digitBtn4" class="digit-count-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition-all">
+                    අංක 4 (දහස්)
+                </button>
+                <button onclick="setDigitCount(5)" id="digitBtn5" class="digit-count-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition-all">
+                    අංක 5 (දස දහස්)
+                </button>
+                <button onclick="setDigitCount(6)" id="digitBtn6" class="digit-count-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition-all">
+                    අංක 6 (සිය දහස්)
+                </button>
+                <button onclick="setDigitCount(7)" id="digitBtn7" class="digit-count-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition-all">
+                    අංක 7 (මිලියන)
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2.5 ml-auto sm:ml-0">
+                <button onclick="resetWheel()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm border border-slate-300 transition-all flex items-center gap-1.5">
+                    <span>🔄</span> බිංදුවට සකසන්න
+                </button>
+                <button onclick="spinAllRings()" id="btnSpinAll" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold text-xs sm:text-sm shadow-md hover:shadow-lg transform active:scale-95 transition-all flex items-center gap-1.5">
+                    <span>🪄</span> කරකවන්න!
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Challenge Banner (Hidden in Explore Mode) -->
+        <div id="quizBanner" class="hidden mb-6 bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300 rounded-3xl p-4 sm:p-5 shadow-md">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex-1 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-200/80 text-amber-900 text-xs font-extrabold mb-2">
+                        <span>🎯 අභියෝගය #<span id="quizQuestionNum">1</span></span>
+                        <span>•</span>
+                        <span>ලකුණු: <span id="quizScore" class="text-indigo-700 text-sm">0</span></span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-700 mb-1">
+                        පහත සඳහන් සංඛ්‍යාව මැජික් රෝදය කරකවා ගොඩනගන්න:
+                    </h2>
+                    <div id="quizPromptText" class="text-xl sm:text-2xl font-extrabold text-indigo-800 bg-white/80 px-4 py-2.5 rounded-2xl border border-amber-200 inline-block shadow-sm">
+                        මිලියන තුනයි දහස් හතළිස් පහ
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="checkQuizAnswer()" id="btnCheckAnswer" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-sm sm:text-base shadow-lg hover:shadow-xl transform active:scale-95 transition-all flex items-center gap-2">
+                        <span>✅</span> පිළිතුර පරීක්ෂා කරන්න
+                    </button>
+                    <button onclick="nextQuizQuestion()" class="px-4 py-3.5 rounded-2xl bg-white hover:bg-amber-100 text-amber-900 font-bold text-sm border-2 border-amber-300 transition-all">
+                        ඊළඟ ප්‍රශ්නය ➔
+                    </button>
+                </div>
+            </div>
+            <!-- Quiz Feedback Box -->
+            <div id="quizFeedback" class="hidden mt-3 p-3 rounded-xl font-bold text-center text-sm sm:text-base transition-all"></div>
+        </div>
+
+        <!-- Main Grid: Magic Wheel on Left, Live Breakdown on Right -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left Column: Interactive Concentric Magic Wheel -->
+            <div class="lg:col-span-6 bg-white rounded-3xl shadow-xl border border-indigo-100 p-4 sm:p-6 flex flex-col items-center relative overflow-hidden">
+                <!-- Decorative background circles -->
+                <div class="absolute -top-16 -left-16 w-48 h-48 bg-purple-100 rounded-full opacity-50 pointer-events-none"></div>
+                <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-amber-100 rounded-full opacity-50 pointer-events-none"></div>
+
+                <div class="w-full flex items-center justify-between mb-2 z-10">
+                    <span class="text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+                        💡 වළලු මත ඇති ඉලක්කම් ඔබන්න
+                    </span>
+                    <span class="text-xs font-semibold text-slate-500">
+                        පිටත සිට ඇතුළට: විශාලම ස්ථානයේ සිට
+                    </span>
+                </div>
+
+                <!-- Concentric SVG Wheel Wrapper -->
+                <div class="relative w-full max-w-[460px] aspect-square my-1 flex items-center justify-center">
+                    
+                    <!-- Top Selection Indicator Needle / Window -->
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 z-20 flex flex-col items-center pointer-events-none pointer-glow">
+                        <div class="bg-amber-500 text-white text-[11px] sm:text-xs font-extrabold px-3 py-0.5 rounded-full shadow-md border-2 border-white">
+                            තෝරාගත් අගය ▼
+                        </div>
+                    </div>
+
+                    <!-- Main SVG Wheel -->
+                    <svg id="magicWheelSvg" viewBox="0 0 600 600" class="w-full h-full drop-shadow-md touch-manipulation">
+                        <defs>
+                            <filter id="centerShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1e1b4b" flood-opacity="0.25"/>
+                            </filter>
+                        </defs>
+                        
+                        <!-- Rings Container (Populated dynamically by JS) -->
+                        <g id="wheelRingsContainer"></g>
+
+                        <!-- Highlight Selection Wedge Overlay (Top 12 o'clock sector: -18° to +18°) -->
+                        <path id="selectionHighlightFrame" d="" fill="rgba(255, 255, 255, 0.16)" stroke="#f59e0b" stroke-width="5" stroke-linejoin="round" pointer-events="none"/>
+
+                        <!-- Center Hub Button -->
+                        <g onclick="spinAllRings()" class="cursor-pointer group" filter="url(#centerShadow)">
+                            <circle cx="300" cy="300" r="46" fill="url(#hubGrad)" stroke="#ffffff" stroke-width="4"/>
+                            <defs>
+                                <linearGradient id="hubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#ea580c"/>
+                                </linearGradient>
+                            </defs>
+                            <text x="300" y="294" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">🪄</text>
+                            <text x="300" y="316" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">කරකවන්න</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Color Legend for Rings -->
+                <div id="ringLegend" class="w-full mt-2 pt-3 border-t border-slate-100 flex flex-wrap justify-center gap-1.5 sm:gap-2 z-10">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Right Column: Live Number Display, Place Value Table, Expanded Form & Sinhala Words -->
+            <div class="lg:col-span-6 flex flex-col gap-5">
+                
+                <!-- 1. Standard Number & Quick Fine-Tune Steppers -->
+                <div class="bg-white rounded-3xl shadow-xl border border-indigo-100 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-600 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                            ගොඩනැගූ සංඛ්‍යාව (Standard Form)
+                        </h2>
+                        <button onclick="copyNumberText()" id="btnCopy" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg transition-all">
+                            📋 පිටපත් කරන්න
+                        </button>
+                    </div>
+
+                    <!-- Big Formatted Number Display -->
+                    <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 rounded-2xl p-4 sm:p-5 text-center shadow-inner border-2 border-indigo-400/30 mb-4">
+                        <div id="formattedNumberDisplay" class="num-font text-4xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-300 tracking-wider">
+                            0
+                        </div>
+                    </div>
+
+                    <!-- Place Value Interactive Stepper Cards (Abacus / Digit Controls) -->
+                    <div class="text-xs font-bold text-slate-500 mb-2">
+                        එක් එක් ස්ථානය වෙනස් කිරීමට ➕ / ➖ ඔබන්න:
+                    </div>
+                    <div id="placeValueCards" class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- 2. Sinhala Number Words (සංඛ්‍යා නාමය) -->
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl shadow-md border border-emerald-200 p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xl">🗣️</span>
+                        <h3 class="text-sm sm:text-base font-extrabold text-emerald-900">
+                            සංඛ්‍යා නාමය (වචනයෙන් ලියන ආකාරය)
+                        </h3>
+                    </div>
+                    <div id="sinhalaWordsDisplay" class="bg-white/90 rounded-2xl p-4 border border-emerald-200 text-lg sm:text-xl font-extrabold text-emerald-800 leading-relaxed shadow-sm">
+                        බිංදුව
+                    </div>
+                </div>
+
+                <!-- 3. Expanded Form (විස්තෘත ආකාරය) -->
+                <div class="bg-gradient-to-br from-purple-50 to-fuchsia-50 rounded-3xl shadow-md border border-purple-200 p-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="text-xl">🧩</span>
+                        <h3 class="text-sm sm:text-base font-extrabold text-purple-900">
+                            විස්තෘත ආකාරය (Expanded Form)
+                        </h3>
+                    </div>
+                    <div id="expandedFormDisplay" class="bg-white/90 rounded-2xl p-4 border border-purple-200 num-font text-base sm:text-lg font-bold text-purple-900 leading-relaxed break-words shadow-sm">
+                        0
+                    </div>
+                </div>
+
+                <!-- 4. Visual Place Value Bar Breakdown -->
+                <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-5">
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-700 mb-3 flex items-center gap-2">
+                        <span>📊</span> ස්ථානීය අගයන්ගේ එකතුව (Place Value Breakdown)
+                    </h3>
+                    <div id="placeValueBreakdownList" class="space-y-2">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. CONFIGURATION & PLACE VALUE METADATA
+        // ==========================================
+        const PLACE_VALUES = [
+            { id: 'millions',     name: 'මිලියන',     short: 'මිලි.',   multiplier: 1000000, color: '#e11d48', lightBg: '#ffe4e6', textCol: '#9f1239' }, // Rose
+            { id: 'hunThousands', name: 'සිය දහස්',   short: 'සි.ද.',   multiplier: 100000,  color: '#d97706', lightBg: '#fef3c7', textCol: '#92400e' }, // Amber
+            { id: 'tenThousands', name: 'දස දහස්',    short: 'ද.ද.',    multiplier: 10000,   color: '#059669', lightBg: '#d1fae5', textCol: '#065f46' }, // Emerald
+            { id: 'thousands',    name: 'දහස්',       short: 'දහස්',    multiplier: 1000,    color: '#0284c7', lightBg: '#e0f2fe', textCol: '#075985' }, // Sky
+            { id: 'hundreds',     name: 'සිය',        short: 'සිය',     multiplier: 100,     color: '#4f46e5', lightBg: '#e0e7ff', textCol: '#3730a3' }, // Indigo
+            { id: 'tens',         name: 'දහය',        short: 'දහය',     multiplier: 10,      color: '#7c3aed', lightBg: '#ede9fe', textCol: '#5b21b6' }, // Violet
+            { id: 'ones',         name: 'එක',         short: 'එක',      multiplier: 1,       color: '#db2777', lightBg: '#fce7f3', textCol: '#9d174d' }  // Pink
+        ];
+
+        // State Variables
+        let activeDigitCount = 7; // 4, 5, 6, or 7
+        let digits = [0, 0, 0, 0, 0, 0, 0]; // Always length 7 (index 0 = Millions, index 6 = Ones)
+        let ringAngles = [0, 0, 0, 0, 0, 0, 0]; // Cumulative rotation angle for smooth spinning
+        let soundEnabled = true;
+        let currentMode = 'explore'; // 'explore' or 'quiz'
+        
+        // Quiz State
+        let quizTargetNumber = 0;
+        let quizScore = 0;
+        let quizQuestionCount = 1;
+        let quizSolvedCurrent = false;
+
+        // ==========================================
+        // 2. WEB AUDIO API SOUND EFFECTS
+        // ==========================================
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playClickSound(pitchMultiplier = 1) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(420 * pitchMultiplier, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(180 * pitchMultiplier, audioCtx.currentTime + 0.06);
+                
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.065);
+            } catch (e) {}
+        }
+
+        function playSuccessChime() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    const startTime = audioCtx.currentTime + idx * 0.1;
+                    osc.frequency.setValueAtTime(freq, startTime);
+                    
+                    gain.gain.setValueAtTime(0.2, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + 0.36);
+                });
+            } catch (e) {}
+        }
+
+        function playErrorBuzz() {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(160, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(130, audioCtx.currentTime + 0.25);
+                
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.26);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.27);
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('btnSound').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playClickSound(1.2);
+        }
+
+        // ==========================================
+        // 3. SINHALA NUMBER TO WORDS CONVERTER
+        // ==========================================
+        const ONES_WORDS = ["", "එක", "දෙක", "තුන", "හතර", "පහ", "හය", "හත", "අට", "නවය"];
+        const ONES_PREFIX = ["", "එක්", "දෙ", "තුන්", "හාර", "පන්", "හය", "හත්", "අට", "නව"];
+        const TEENS_WORDS = ["දහය", "එකොළොහ", "දොළොහ", "දහතුන", "දහහතර", "පහළොව", "දහසය", "දහහත", "දහඅට", "දහනවය"];
+        const TENS_WORDS = ["", "දහය", "විස්ස", "තිහ", "හතළිහ", "පනහ", "හැට", "හැත්තෑව", "අසූව", "අනූව"];
+        const TENS_PREFIX = ["", "දහ", "විසි", "තිස්", "හතළිස්", "පනස්", "හැට", "හැත්තෑ", "අසූ", "අනූ"];
+
+        // Converts 1 - 99 into Sinhala
+        function convertTwoDigits(n, isFinal) {
+            if (n === 0) return "";
+            if (n < 10) {
+                return isFinal ? ONES_WORDS[n] : ONES_PREFIX[n];
+            }
+            if (n < 20) {
+                return TEENS_WORDS[n - 10];
+            }
+            const t = Math.floor(n / 10);
+            const o = n % 10;
+            if (o === 0) {
+                return TENS_WORDS[t];
+            }
+            return `${TENS_PREFIX[t]} ${ONES_WORDS[o]}`;
+        }
+
+        // Converts 1 - 999 into Sinhala
+        function convertThreeDigits(n, isFinal) {
+            if (n === 0) return "";
+            const h = Math.floor(n / 100);
+            const rem = n % 100;
+            let parts = [];
+
+            if (h > 0) {
+                const hundredPrefix = (h === 1) ? "එක" : ONES_PREFIX[h];
+                if (rem === 0) {
+                    parts.push(h === 1 ? "එකසියය" : `${ONES_PREFIX[h]}සියය`);
+                } else {
+                    parts.push(`${hundredPrefix}සිය`);
+                }
+            }
+
+            if (rem > 0) {
+                parts.push(convertTwoDigits(rem, isFinal));
+            }
+
+            return parts.join(" ");
+        }
+
+        // Master Sinhala Number Words Generator (0 to 9,999,999)
+        function numberToSinhalaWords(num) {
+            if (num === 0) return "බිංදුව";
+
+            const millions = Math.floor(num / 1000000);
+            const thousands = Math.floor((num % 1000000) / 1000);
+            const remainder = num % 1000;
+
+            let segments = [];
+
+            // 1. Millions part
+            if (millions > 0) {
+                const milWord = ONES_WORDS[millions];
+                if (thousands === 0 && remainder === 0) {
+                    segments.push(`මිලියන ${milWord}`);
+                } else {
+                    segments.push(`මිලියන ${milWord}යි`);
+                }
+            }
+
+            // 2. Thousands part (1 to 999)
+            if (thousands > 0) {
+                if (thousands === 1) {
+                    segments.push(remainder === 0 ? "එක් දහස" : "එක් දහස්");
+                } else {
+                    // Special phrasing for clean hundreds/tens in thousands
+                    const thWords = convertThreeDigits(thousands, true);
+                    if (remainder === 0) {
+                        segments.push(`දහස් ${thWords}`);
+                    } else {
+                        segments.push(`දහස් ${thWords}යි`);
+                    }
+                }
+            }
+
+            // 3. Remainder part (1 to 999)
+            if (remainder > 0) {
+                segments.push(convertThreeDigits(remainder, true));
+            }
+
+            return segments.join(" ");
+        }
+
+        // ==========================================
+        // 4. SVG CONCENTRIC WHEEL RENDERING
+        // ==========================================
+        function polarToCartesian(cx, cy, r, angleInDegrees) {
+            const angleInRadians = (angleInDegrees - 90) * Math.PI / 180.0;
+            return {
+                x: cx + (r * Math.cos(angleInRadians)),
+                y: cy + (r * Math.sin(angleInRadians))
+            };
+        }
+
+        function createDonutSlicePath(cx, cy, innerR, outerR, startAngle, endAngle) {
+            const startOuter = polarToCartesian(cx, cy, outerR, endAngle);
+            const endOuter = polarToCartesian(cx, cy, outerR, startAngle);
+            const startInner = polarToCartesian(cx, cy, innerR, endAngle);
+            const endInner = polarToCartesian(cx, cy, innerR, startAngle);
+            const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
+
+            return [
+                "M", startOuter.x, startOuter.y,
+                "A", outerR, outerR, 0, largeArcFlag, 0, endOuter.x, endOuter.y,
+                "L", endInner.x, endInner.y,
+                "A", innerR, innerR, 0, largeArcFlag, 1, startInner.x, startInner.y,
+                "Z"
+            ].join(" ");
+        }
+
+        function buildMagicWheelSVG() {
+            const container = document.getElementById('wheelRingsContainer');
+            container.innerHTML = '';
+
+            const cx = 300, cy = 300;
+            const innerHubR = 52;
+            const maxOuterR = 288;
+            const startIdx = 7 - activeDigitCount; // e.g., if 4 digits, start at index 3 (Thousands)
+            const ringCount = activeDigitCount;
+            const ringThickness = (maxOuterR - innerHubR) / ringCount;
+
+            // Draw from outermost ring (largest place value) to innermost ring (ones)
+            for (let i = 0; i < ringCount; i++) {
+                const placeIdx = startIdx + i;
+                const placeInfo = PLACE_VALUES[placeIdx];
+                
+                const outerR = maxOuterR - (i * ringThickness);
+                const innerR = outerR - ringThickness;
+                const midR = (outerR + innerR) / 2;
+
+                const ringGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                ringGroup.setAttribute("id", `ring-group-${placeIdx}`);
+                ringGroup.setAttribute("class", "wheel-ring-group");
+                ringGroup.style.transform = `rotate(${ringAngles[placeIdx]}deg)`;
+
+                // 10 segments (0 to 9)
+                for (let d = 0; d < 10; d++) {
+                    const startAngle = d * 36 - 18; // Centered at 0 deg for d=0
+                    const endAngle = d * 36 + 18;
+
+                    const sliceGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                    sliceGroup.setAttribute("class", "digit-slice");
+                    sliceGroup.onclick = () => selectDigitOnWheel(placeIdx, d);
+
+                    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                    path.setAttribute("d", createDonutSlicePath(cx, cy, innerR, outerR, startAngle, endAngle));
+                    
+                    // Alternating subtle shades for visual distinction
+                    path.setAttribute("fill", placeInfo.color);
+                    path.setAttribute("fill-opacity", d % 2 === 0 ? "0.94" : "0.82");
+                    path.setAttribute("stroke", "#ffffff");
+                    path.setAttribute("stroke-width", "1.8");
+
+                    // Digit Text Label
+                    const textAngle = d * 36;
+                    const textPos = polarToCartesian(cx, cy, midR, textAngle);
+                    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    text.setAttribute("x", textPos.x);
+                    text.setAttribute("y", textPos.y);
+                    text.setAttribute("text-anchor", "middle");
+                    text.setAttribute("dominant-baseline", "central");
+                    text.setAttribute("fill", "#ffffff");
+                    text.setAttribute("font-family", "Fredoka, sans-serif");
+                    text.setAttribute("font-weight", "700");
+                    text.setAttribute("font-size", Math.max(15, Math.min(24, ringThickness * 0.52)));
+                    // Rotate text radially so it reads upright when at top 12 o'clock
+                    text.setAttribute("transform", `rotate(${textAngle}, ${textPos.x}, ${textPos.y})`);
+                    text.textContent = d;
+
+                    sliceGroup.appendChild(path);
+                    sliceGroup.appendChild(text);
+                    ringGroup.appendChild(sliceGroup);
+                }
+
+                container.appendChild(ringGroup);
+            }
+
+            // Update the top highlight wedge frame to span from innerHubR to maxOuterR
+            const highlightFrame = document.getElementById('selectionHighlightFrame');
+            highlightFrame.setAttribute("d", createDonutSlicePath(cx, cy, innerHubR, maxOuterR, -18, 18));
+
+            renderLegend();
+        }
+
+        function renderLegend() {
+            const legend = document.getElementById('ringLegend');
+            legend.innerHTML = '';
+            const startIdx = 7 - activeDigitCount;
+
+            for (let i = startIdx; i < 7; i++) {
+                const p = PLACE_VALUES[i];
+                const badge = document.createElement('span');
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border';
+                badge.style.backgroundColor = p.lightBg;
+                badge.style.color = p.textCol;
+                badge.style.borderColor = p.color + '40';
+                badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full" style="background:${p.color}"></span>${p.name}`;
+                legend.appendChild(badge);
+            }
+        }
+
+        // ==========================================
+        // 5. INTERACTION & ROTATION LOGIC
+        // ==========================================
+        function selectDigitOnWheel(placeIdx, targetDigit, withSpinAnimation = false) {
+            const currentDigit = digits[placeIdx];
+            digits[placeIdx] = targetDigit;
+
+            // Calculate shortest angular step to bring targetDigit to top (0 deg)
+            // Digit d is placed at angle d * 36, so to bring it to 0 deg, ring needs rotation = -d * 36 (mod 360)
+            const desiredMod = ((-targetDigit * 36) % 360 + 360) % 360;
+            const currentMod = ((ringAngles[placeIdx] % 360) + 360) % 360;
+            
+            let diff = desiredMod - currentMod;
+            if (diff > 180) diff -= 360;
+            if (diff < -180) diff += 360;
+
+            if (withSpinAnimation) {
+                // Add 2 full spins for dramatic magic wheel effect
+                ringAngles[placeIdx] += diff - 720;
+            } else {
+                ringAngles[placeIdx] += diff;
+            }
+
+            const ringEl = document.getElementById(`ring-group-${placeIdx}`);
+            if (ringEl) {
+                if (withSpinAnimation) {
+                    ringEl.classList.add('spinning');
+                } else {
+                    ringEl.classList.remove('spinning');
+                }
+                ringEl.style.transform = `rotate(${ringAngles[placeIdx]}deg)`;
+            }
+
+            if (!withSpinAnimation) {
+                playClickSound(1 + (6 - placeIdx) * 0.06);
+            }
+            updateAllDisplays();
+        }
+
+        function stepDigit(placeIdx, delta) {
+            const nextVal = (digits[placeIdx] + delta + 10) % 10;
+            selectDigitOnWheel(placeIdx, nextVal, false);
+        }
+
+        function spinAllRings() {
+            const btn = document.getElementById('btnSpinAll');
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+
+            const startIdx = 7 - activeDigitCount;
+            
+            // Play ticking sounds during spin
+            let ticks = 0;
+            const tickInterval = setInterval(() => {
+                playClickSound(0.9 + Math.random() * 0.4);
+                ticks++;
+                if (ticks > 12) clearInterval(tickInterval);
+            }, 95);
+
+            for (let i = startIdx; i < 7; i++) {
+                // Ensure leading digit isn't 0 most of the time for more interesting numbers
+                const randDigit = (i === startIdx) 
+                    ? Math.floor(Math.random() * 9) + 1 
+                    : Math.floor(Math.random() * 10);
+                selectDigitOnWheel(i, randDigit, true);
+            }
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.classList.remove('opacity-75');
+                playSuccessChime();
+            }, 1450);
+        }
+
+        function resetWheel() {
+            const startIdx = 7 - activeDigitCount;
+            for (let i = 0; i < 7; i++) {
+                if (i >= startIdx) {
+                    selectDigitOnWheel(i, 0, false);
+                } else {
+                    digits[i] = 0;
+                }
+            }
+            playClickSound(0.8);
+            updateAllDisplays();
+        }
+
+        function setDigitCount(count) {
+            activeDigitCount = count;
+            
+            // Clear higher unused digits
+            const startIdx = 7 - activeDigitCount;
+            for (let i = 0; i < startIdx; i++) {
+                digits[i] = 0;
+            }
+
+            // Update button active styles
+            [4, 5, 6, 7].forEach(c => {
+                const btn = document.getElementById(`digitBtn${c}`);
+                if (c === count) {
+                    btn.className = 'digit-count-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-indigo-600 bg-indigo-600 text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'digit-count-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-slate-200 bg-white text-slate-600 hover:border-indigo-300 transition-all';
+                }
+            });
+
+            buildMagicWheelSVG();
+            updateAllDisplays();
+
+            if (currentMode === 'quiz') {
+                nextQuizQuestion();
+            }
+        }
+
+        // ==========================================
+        // 6. UPDATE DISPLAYS (NUMBER, WORDS, EXPANDED)
+        // ==========================================
+        function getCurrentTotalNumber() {
+            let total = 0;
+            const startIdx = 7 - activeDigitCount;
+            for (let i = startIdx; i < 7; i++) {
+                total += digits[i] * PLACE_VALUES[i].multiplier;
+            }
+            return total;
+        }
+
+        function updateAllDisplays() {
+            const totalNumber = getCurrentTotalNumber();
+            const startIdx = 7 - activeDigitCount;
+
+            // 1. Formatted Number with commas
+            document.getElementById('formattedNumberDisplay').textContent = totalNumber.toLocaleString('en-US');
+
+            // 2. Sinhala Words
+            document.getElementById('sinhalaWordsDisplay').textContent = numberToSinhalaWords(totalNumber);
+
+            // 3. Expanded Form
+            let expandedParts = [];
+            for (let i = startIdx; i < 7; i++) {
+                const val = digits[i] * PLACE_VALUES[i].multiplier;
+                if (val > 0) {
+                    expandedParts.push(val.toLocaleString('en-US'));
+                }
+            }
+            document.getElementById('expandedFormDisplay').textContent = 
+                expandedParts.length > 0 ? expandedParts.join(' + ') : '0';
+
+            // 4. Interactive Place Value Stepper Cards
+            const cardsContainer = document.getElementById('placeValueCards');
+            cardsContainer.innerHTML = '';
+            // Adjust grid columns dynamically
+            cardsContainer.className = `grid gap-2 grid-cols-${Math.min(4, activeDigitCount)} sm:grid-cols-${activeDigitCount}`;
+
+            for (let i = startIdx; i < 7; i++) {
+                const p = PLACE_VALUES[i];
+                const d = digits[i];
+                const card = document.createElement('div');
+                card.className = 'flex flex-col items-center rounded-2xl p-2 border-2 transition-all shadow-sm';
+                card.style.backgroundColor = p.lightBg;
+                card.style.borderColor = p.color + '50';
+
+                card.innerHTML = `
+                    <span class="text-[10px] sm:text-xs font-extrabold text-center leading-tight mb-1" style="color:${p.textCol}">
+                        ${p.name}
+                    </span>
+                    <button onclick="stepDigit(${i}, 1)" class="w-full py-1 rounded-lg bg-white/80 hover:bg-white text-slate-700 font-bold text-xs shadow-xs active:scale-95">
+                        ▲
+                    </button>
+                    <div class="num-font text-xl sm:text-2xl font-extrabold my-1" style="color:${p.color}">
+                        ${d}
+                    </div>
+                    <button onclick="stepDigit(${i}, -1)" class="w-full py-1 rounded-lg bg-white/80 hover:bg-white text-slate-700 font-bold text-xs shadow-xs active:scale-95">
+                        ▼
+                    </button>
+                `;
+                cardsContainer.appendChild(card);
+            }
+
+            // 5. Place Value Breakdown List
+            const breakdownList = document.getElementById('placeValueBreakdownList');
+            breakdownList.innerHTML = '';
+            for (let i = startIdx; i < 7; i++) {
+                const p = PLACE_VALUES[i];
+                const d = digits[i];
+                const placeVal = d * p.multiplier;
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold';
+                row.style.backgroundColor = d > 0 ? p.lightBg : '#f8fafc';
+                row.style.borderColor = d > 0 ? p.color + '40' : '#e2e8f0';
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full" style="background:${p.color}"></span>
+                        <span style="color:${p.textCol}">${p.name}</span>
+                        <span class="text-slate-400 font-normal">(${p.multiplier.toLocaleString('en-US')} × ${d})</span>
+                    </div>
+                    <div class="num-font font-extrabold text-slate-800">
+                        = ${placeVal.toLocaleString('en-US')}
+                    </div>
+                `;
+                breakdownList.appendChild(row);
+            }
+        }
+
+        // Clipboard Copy Helper (Uses execCommand for reliable iframe compatibility)
+        function copyNumberText() {
+            const num = getCurrentTotalNumber().toLocaleString('en-US');
+            const words = document.getElementById('sinhalaWordsDisplay').textContent;
+            const textToCopy = `${num} - ${words}`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const btn = document.getElementById('btnCopy');
+            const origText = btn.innerHTML;
+            btn.innerHTML = '✅ පිටපත් විය!';
+            setTimeout(() => { btn.innerHTML = origText; }, 1800);
+        }
+
+        // ==========================================
+        // 7. QUIZ / CHALLENGE MODE
+        // ==========================================
+        function setMode(mode) {
+            currentMode = mode;
+            const btnExplore = document.getElementById('btnModeExplore');
+            const btnQuiz = document.getElementById('btnModeQuiz');
+            const quizBanner = document.getElementById('quizBanner');
+
+            if (mode === 'explore') {
+                btnExplore.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow transition-all';
+                btnQuiz.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-white hover:bg-white/15 transition-all';
+                quizBanner.classList.add('hidden');
+            } else {
+                btnQuiz.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-indigo-700 shadow transition-all';
+                btnExplore.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-white hover:bg-white/15 transition-all';
+                quizBanner.classList.remove('hidden');
+                quizScore = 0;
+                quizQuestionCount = 1;
+                document.getElementById('quizScore').textContent = quizScore;
+                generateQuizTarget();
+            }
+        }
+
+        function generateQuizTarget() {
+            quizSolvedCurrent = false;
+            const feedback = document.getElementById('quizFeedback');
+            feedback.classList.add('hidden');
+
+            // Generate a rich educational number matching activeDigitCount (including occasional zeros in middle places)
+            const startIdx = 7 - activeDigitCount;
+            let target = 0;
+            for (let i = startIdx; i < 7; i++) {
+                let d;
+                if (i === startIdx) {
+                    d = Math.floor(Math.random() * 9) + 1; // 1-9 for leading digit
+                } else {
+                    // 25% chance of 0 to test place value understanding
+                    d = Math.random() < 0.25 ? 0 : Math.floor(Math.random() * 10);
+                }
+                target += d * PLACE_VALUES[i].multiplier;
+            }
+
+            quizTargetNumber = target;
+            document.getElementById('quizQuestionNum').textContent = quizQuestionCount;
+            document.getElementById('quizPromptText').textContent = numberToSinhalaWords(quizTargetNumber);
+        }
+
+        function checkQuizAnswer() {
+            const userNum = getCurrentTotalNumber();
+            const feedback = document.getElementById('quizFeedback');
+            feedback.classList.remove('hidden');
+
+            if (userNum === quizTargetNumber) {
+                if (!quizSolvedCurrent) {
+                    quizScore += 10;
+                    quizSolvedCurrent = true;
+                    document.getElementById('quizScore').textContent = quizScore;
+                }
+                feedback.className = 'mt-3 p-3 rounded-xl font-extrabold text-center text-sm sm:text-base bg-emerald-100 text-emerald-800 border border-emerald-300';
+                feedback.innerHTML = `🎉 විශිෂ්ටයි! ඔබ නිවැරදිව <strong>${quizTargetNumber.toLocaleString('en-US')}</strong> ගොඩනැගුවා! (+10 ලකුණු)`;
+                playSuccessChime();
+                launchConfetti();
+            } else {
+                feedback.className = 'mt-3 p-3 rounded-xl font-bold text-center text-sm sm:text-base bg-rose-100 text-rose-800 border border-rose-300';
+                feedback.innerHTML = `❌ තවම නිවැරදි නැත. ඔබ දැනට ගොඩනගා ඇත්තේ <strong>${userNum.toLocaleString('en-US')}</strong> (${numberToSinhalaWords(userNum)}) වේ. නැවත උත්සාහ කරන්න!`;
+                playErrorBuzz();
+            }
+        }
+
+        function nextQuizQuestion() {
+            quizQuestionCount++;
+            resetWheel();
+            generateQuizTarget();
+        }
+
+        // ==========================================
+        // 8. CONFETTI CELEBRATION ANIMATION
+        // ==========================================
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#f59e0b', '#10b981', '#6366f1', '#ec4899', '#06b6d4'];
+            let particles = [];
+
+            for (let i = 0; i < 90; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 1) * 14 - 4,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12
+                });
+            }
+
+            let frame = 0;
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.45; // gravity
+                    p.rot += p.rotSpeed;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot * Math.PI / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+                });
+
+                frame++;
+                if (frame < 75) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animateConfetti();
+        }
+
+        // ==========================================
+        // 9. INITIALIZATION ON PAGE LOAD
+        // ==========================================
+        window.onload = function() {
+            setDigitCount(7); // Default to 7 digits (up to Millions)
+            // Set an initial friendly example number: 4,528,193
+            const initialExample = [4, 5, 2, 8, 1, 9, 3];
+            initialExample.forEach((digit, idx) => {
+                selectDigitOnWheel(idx, digit, false);
+            });
+        };
+    </script>
+</body>
+</html>

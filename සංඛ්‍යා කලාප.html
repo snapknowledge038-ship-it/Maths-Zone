@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>සංඛ්‍යා කලාප - Number Zones Shuffle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Sinhala:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Sinhala', 'sans-serif'],
+            sinhala: ['Noto Sans Sinhala', 'sans-serif'],
+          },
+          colors: {
+            zoneOrange: '#F37D20',
+            zoneGreen: '#106B37',
+            zoneRed: '#C11F24',
+            zoneBlue: '#094987',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #111827;
+      user-select: none;
+    }
+
+    /* Crisp tabular digits so shuffling numbers never jitter horizontally */
+    .digit-display {
+      font-family: 'Inter', sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Smooth pop effect when a shuffle lands */
+    @keyframes popLand {
+      0% { transform: scale(1.06); }
+      60% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popLand 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle pulse while shuffling */
+    .shuffling-pulse {
+      transform: scale(1.02);
+      transition: transform 0.1s ease;
+    }
+
+    /* Custom range slider styling */
+    input[type="range"] {
+      accent-color: #094987;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-white text-slate-900">
+
+  <!-- Top Minimal Utility Bar -->
+  <header class="w-full border-b border-slate-200 bg-slate-50/80 px-4 py-3 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-zoneBlue text-white font-bold text-lg shadow-sm">
+          123
+        </span>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight font-sinhala">
+            සංඛ්‍යා කලාප <span class="text-sm font-semibold text-slate-500 font-sans ml-1">(Number Zones)</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Quick Classroom Toggles -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Sound Toggle -->
+        <button id="soundToggleBtn" type="button" title="ශබ්දය (Sound)"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+          <svg id="soundIconOn" class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+          </svg>
+          <svg id="soundIconOff" class="w-4 h-4 text-slate-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+          </svg>
+          <span class="hidden sm:inline">ශබ්දය</span>
+        </button>
+
+        <!-- Toggle Answer / Reading Helper -->
+        <button id="revealToggleBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+          <svg class="w-4 h-4 text-zoneBlue" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+          <span id="revealBtnText">කියවීම පෙන්වන්න</span>
+        </button>
+
+        <!-- Fullscreen Toggle -->
+        <button id="fullscreenBtn" type="button" title="සම්පූර්ණ තිරය (Fullscreen)"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+          <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+          </svg>
+          <span class="hidden sm:inline">සම්පූර්ණ තිරය</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Center Stage: Large Classroom Place Value Board -->
+  <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 md:px-10 py-6 sm:py-10 w-full">
+    <div class="w-full max-w-7xl mx-auto flex flex-col items-center">
+
+      <!-- 4-Column Place Value Grid (Matches Reference Image Proportions & Colors) -->
+      <div id="zonesGrid" class="w-full grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 md:gap-7">
+
+        <!-- 1. BILLIONS ZONE (බිලියන කලාපය) -->
+        <div id="zoneCol-3" class="flex flex-col gap-3 sm:gap-4 transition-opacity duration-300">
+          <button type="button" onclick="shuffleSingleZone(3)" title="බිලියන කලාපය පමණක් Shuffle කිරීමට ක්ලික් කරන්න"
+            id="numBox-3"
+            class="group relative w-full h-28 sm:h-36 md:h-44 lg:h-48 rounded-2xl bg-[#F37D20] hover:brightness-105 active:scale-[0.98] transition-all shadow-md flex items-center justify-end px-5 sm:px-8 md:px-10 cursor-pointer focus:outline-none focus:ring-4 focus:ring-orange-300">
+            <span id="val-3" class="digit-display text-white font-extrabold text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] leading-none">1</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 left-3 text-xs font-semibold bg-black/20 text-white px-2 py-0.5 rounded-md">
+              ↻ Shuffle
+            </span>
+          </button>
+          <div id="labelBox-3"
+            class="w-full py-3.5 sm:py-5 md:py-6 px-2 rounded-2xl bg-white border-[3px] border-[#F37D20] shadow-sm flex flex-col items-center justify-center text-center">
+            <span class="font-sinhala font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-[2rem] text-black leading-snug">බිලියන</span>
+            <span class="font-sinhala font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-[2rem] text-black leading-snug">කලාපය</span>
+          </div>
+        </div>
+
+        <!-- 2. MILLIONS ZONE (මිලියන කලාපය) -->
+        <div id="zoneCol-2" class="flex flex-col gap-3 sm:gap-4 transition-opacity duration-300">
+          <button type="button" onclick="shuffleSingleZone(2)" title="මිලියන කලාපය පමණක් Shuffle කිරීමට ක්ලික් කරන්න"
+            id="numBox-2"
+            class="group relative w-full h-28 sm:h-36 md:h-44 lg:h-48 rounded-2xl bg-[#106B37] hover:brightness-105 active:scale-[0.98] transition-all shadow-md flex items-center justify-center px-4 sm:px-6 cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-300">
+            <span id="val-2" class="digit-display text-white font-extrabold text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] leading-none">444</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 left-3 text-xs font-semibold bg-black/20 text-white px-2 py-0.5 rounded-md">
+              ↻ Shuffle
+            </span>
+          </button>
+          <div id="labelBox-2"
+            class="w-full py-3.5 sm:py-5 md:py-6 px-2 rounded-2xl bg-white border-[3px] border-[#106B37] shadow-sm flex flex-col items-center justify-center text-center">
+            <span class="font-sinhala font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-[2rem] text-black leading-snug">මිලියන</span>
+            <span class="font-sinhala font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-[2rem] text-black leading-snug">කලාපය</span>
+          </div>
+        </div>
+
+        <!-- 3. THOUSANDS ZONE (දහස් කලාපය) -->
+        <div id="zoneCol-1" class="flex flex-col gap-3 sm:gap-4 transition-opacity duration-300">
+          <button type="button" onclick="shuffleSingleZone(1)" title="දහස් කලාපය පමණක් Shuffle කිරීමට ක්ලික් කරන්න"
+            id="numBox-1"
+            class="group relative w-full h-28 sm:h-36 md:h-44 lg:h-48 rounded-2xl bg-[#C11F24] hover:brightness-105 active:scale-[0.98] transition-all shadow-md flex items-center justify-center px-4 sm:px-6 cursor-pointer focus:outline-none focus:ring-4 focus:ring-red-300">
+            <span id="val-1" class="digit-display text-white font-extrabold text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] leading-none">885</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 left-3 text-xs font-semibold bg-black/20 text-white px-2 py-0.5 rounded-md">
+              ↻ Shuffle
+            </span>
+          </button>
+          <div id="labelBox-1"
+            class="w-full py-3.5 sm:py-5 md:py-6 px-2 rounded-2xl bg-white border-[3px] border-[#C11F24] shadow-sm flex flex-col items-center justify-center text-center">
+            <span class="font-sinhala font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-[2rem] text-black leading-snug">දහස්</span>
+            <span class="font-sinhala font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-[2rem] text-black leading-snug">කලාපය</span>
+          </div>
+        </div>
+
+        <!-- 4. UNITS / ONES ZONE (ඒකක කලාපය) -->
+        <div id="zoneCol-0" class="flex flex-col gap-3 sm:gap-4 transition-opacity duration-300">
+          <button type="button" onclick="shuffleSingleZone(0)" title="ඒකක කලාපය පමණක් Shuffle කිරීමට ක්ලික් කරන්න"
+            id="numBox-0"
+            class="group relative w-full h-28 sm:h-36 md:h-44 lg:h-48 rounded-2xl bg-[#094987] hover:brightness-105 active:scale-[0.98] transition-all shadow-md flex items-center justify-center px-4 sm:px-6 cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-300">
+            <span id="val-0" class="digit-display text-white font-extrabold text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] leading-none">630</span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2.5 left-3 text-xs font-semibold bg-black/20 text-white px-2 py-0.5 rounded-md">
+              ↻ Shuffle
+            </span>
+          </button>
+          <div id="labelBox-0"
+            class="w-full py-3.5 sm:py-5 md:py-6 px-2 rounded-2xl bg-white border-[3px] border-[#094987] shadow-sm flex flex-col items-center justify-center text-center">
+            <span class="font-sinhala font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-[2rem] text-black leading-snug">ඒකක</span>
+            <span class="font-sinhala font-extrabold text-xl sm:text-2xl md:text-3xl lg:text-[2rem] text-black leading-snug">කලාපය</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Optional Classroom Reveal Panel (Formatted Number & Sinhala Reading) -->
+      <div id="answerRevealPanel" class="hidden w-full mt-7 p-4 sm:p-6 rounded-2xl bg-slate-50 border-2 border-slate-200 text-center transition-all">
+        <div class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 mb-1">
+          සම්පූර්ණ සංඛ්‍යාව සහ කියවීම (Standard Form & Sinhala Reading)
+        </div>
+        <div id="standardNumberDisplay" class="digit-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-wider my-1">
+          1 444 885 630
+        </div>
+        <div id="sinhalaWordsDisplay" class="font-sinhala text-lg sm:text-2xl font-bold text-zoneBlue mt-2 leading-relaxed">
+          බිලියන එකයි මිලියන හාරසිය හතළිස් හතර දහස් අටසිය අසූ පන්දහස් හයසිය තිහ
+        </div>
+      </div>
+
+      <!-- Primary Shuffle Action Area -->
+      <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
+        <button id="shuffleAllBtn" type="button"
+          class="w-full sm:w-auto min-w-[260px] px-8 py-4 sm:py-5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-sinhala font-extrabold text-xl sm:text-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-3 cursor-pointer focus:outline-none focus:ring-4 focus:ring-slate-300">
+          <svg id="shuffleIcon" class="w-7 h-7 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>Shuffle (නව සංඛ්‍යාවක්)</span>
+        </button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-400 mt-2.5 text-center">
+        ඉඟිය: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-sans">Space</kbd> යතුර ඔබන්න හෝ ඕනෑම කලාප කොටුවක් මත ක්ලික් කර එම කලාපය පමණක් වෙනස් කරන්න.
+      </p>
+
+    </div>
+  </main>
+
+  <!-- Bottom Interactive Limit & Range Control Bar -->
+  <section class="w-full border-t border-slate-200 bg-slate-50 px-4 py-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+
+      <!-- Zone Limit Quick Presets -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+        <span class="text-sm font-extrabold text-slate-700 whitespace-nowrap flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-zoneBlue" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+          </svg>
+          සීමාව තෝරන්න (Limit):
+        </span>
+
+        <div class="grid grid-cols-2 sm:flex flex-wrap gap-2" id="zonePresetGroup">
+          <button type="button" data-max-digits="3"
+            class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-zoneBlue">
+            ඒකක දක්වා (3)
+          </button>
+          <button type="button" data-max-digits="6"
+            class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-zoneRed">
+            දහස් දක්වා (6)
+          </button>
+          <button type="button" data-max-digits="9"
+            class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:border-zoneGreen">
+            මිලියන දක්වා (9)
+          </button>
+          <button type="button" data-max-digits="12"
+            class="preset-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-900 text-white border-slate-900">
+            බිලියන දක්වා (12)
+          </button>
+        </div>
+      </div>
+
+      <!-- Exact Digit Count Slider + Inactive Zone Style -->
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-4 sm:gap-6">
+        <!-- Max Digits Slider (1 to 12) -->
+        <div class="flex items-center gap-3 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-xs">
+          <label for="maxDigitsRange" class="text-xs sm:text-sm font-bold text-slate-700 whitespace-nowrap">
+            උපරිම ඉලක්කම්:
+          </label>
+          <input id="maxDigitsRange" type="range" min="1" max="12" value="10" class="w-24 sm:w-32 cursor-pointer" />
+          <span id="maxDigitsBadge" class="inline-flex items-center justify-center min-w-[2.2rem] px-2 py-0.5 rounded-lg bg-zoneBlue text-white font-bold text-sm">
+            10
+          </span>
+        </div>
+
+        <!-- Custom Min/Max Toggle Button -->
+        <button id="toggleCustomRangeBtn" type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition cursor-pointer">
+          අගය පරාසය (Min–Max) ▾
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Custom Min-Max Range Panel -->
+    <div id="customRangePanel" class="hidden max-w-7xl mx-auto mt-3 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="text-xs sm:text-sm font-bold text-slate-700">අවම අගය (Min):</span>
+        <input id="minValInput" type="number" min="0" max="999999999999" value="1"
+          class="w-36 sm:w-44 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:border-zoneBlue" />
+
+        <span class="text-xs sm:text-sm font-bold text-slate-700">උපරිම අගය (Max):</span>
+        <input id="maxValInput" type="number" min="1" max="999999999999" value="9999999999"
+          class="w-36 sm:w-44 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-800 focus:outline-none focus:border-zoneBlue" />
+
+        <button id="applyRangeBtn" type="button"
+          class="px-4 py-1.5 rounded-xl bg-zoneBlue hover:brightness-110 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+          යොදන්න & Shuffle
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+        <input id="dimInactiveCheckbox" type="checkbox" checked class="w-4 h-4 rounded accent-slate-900 cursor-pointer" />
+        <label for="dimInactiveCheckbox" class="cursor-pointer">භාවිතා නොවන වම් කලාප බොඳ කරන්න (Dim unused left zones)</label>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ==========================================
+    // STATE MANAGEMENT (Starts with Reference Image Values)
+    // ==========================================
+    const state = {
+      // Zone index: 3 = Billions, 2 = Millions, 1 = Thousands, 0 = Units
+      zones: [630, 885, 444, 1],
+      maxDigits: 10, // Allows up to 9,999,999,999 (matches 1 | 444 | 885 | 630)
+      useCustomRange: false,
+      customMin: 1,
+      customMax: 9999999999,
+      isShuffling: false,
+      soundEnabled: true,
+      showAnswer: false,
+      dimInactive: true
+    };
+
+    // ==========================================
+    // AUDIO SYNTHESIZER (Web Audio API - No External Files)
+    // ==========================================
+    let audioCtx = null;
+    function playTickSound(freq = 520, duration = 0.035, gainVal = 0.06) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Ignore audio context restrictions if blocked
+      }
+    }
+
+    function playLandSound() {
+      playTickSound(660, 0.08, 0.09);
+      setTimeout(() => playTickSound(880, 0.12, 0.09), 55);
+    }
+
+    // ==========================================
+    // NUMBER GENERATION & FORMATTING LOGIC
+    // ==========================================
+    function getFullNumber() {
+      return (
+        BigInt(state.zones[3]) * 1000000000n +
+        BigInt(state.zones[2]) * 1000000n +
+        BigInt(state.zones[1]) * 1000n +
+        BigInt(state.zones[0])
+      );
+    }
+
+    function setFromFullNumber(numBigInt) {
+      const units = Number(numBigInt % 1000n);
+      const thousands = Number((numBigInt / 1000n) % 1000n);
+      const millions = Number((numBigInt / 1000000n) % 1000n);
+      const billions = Number((numBigInt / 1000000000n) % 1000n);
+      state.zones = [units, thousands, millions, billions];
+    }
+
+    function randomBigIntInRange(min, max) {
+      if (min >= max) return min;
+      const range = max - min + 1n;
+      // Generate uniform random BigInt up to range
+      const bits = range.toString(2).length;
+      const bytes = Math.ceil(bits / 8);
+      const buf = new Uint8Array(bytes);
+      let randVal;
+      do {
+        crypto.getRandomValues(buf);
+        randVal = 0n;
+        for (let i = 0; i < bytes; i++) {
+          randVal = (randVal << 8n) + BigInt(buf[i]);
+        }
+      } while (randVal >= range);
+      return min + randVal;
+    }
+
+    function generateTargetNumber() {
+      if (state.useCustomRange) {
+        const minB = BigInt(Math.max(0, Math.floor(state.customMin)));
+        const maxB = BigInt(Math.min(999999999999, Math.max(Number(minB), Math.floor(state.customMax))));
+        return randomBigIntInRange(minB, maxB);
+      } else {
+        const digits = state.maxDigits;
+        const maxB = (10n ** BigInt(digits)) - 1n;
+        // Favor numbers that actually use the chosen digit tier ~75% of the time, or any smaller positive integer 25% of the time
+        const minTier = digits === 1 ? 1n : (10n ** BigInt(digits - 1));
+        const useFullTier = Math.random() < 0.78;
+        const minB = useFullTier ? minTier : 1n;
+        return randomBigIntInRange(minB, maxB);
+      }
+    }
+
+    // ==========================================
+    // SINHALA NUMBER TO WORDS CONVERTER (Up to 999 Billion)
+    // ==========================================
+    const ONES_SI = ["", "එක", "දෙක", "තුන", "හතර", "පහ", "හය", "හත", "අට", "නවය"];
+    const ONES_PREFIX_SI = ["", "එක්", "දෙ", "තුන්", "හාර", "පන්", "හය", "හත්", "අට", "නව"];
+    const TEENS_SI = ["දහය", "එකොළහ", "දොළහ", "දහතුන", "දහහතර", "පහළොව", "දහසය", "දහහත", "දහඅට", "දහනවය"];
+    const TENS_SI = ["", "දහය", "විස්ස", "තිහ", "හතළිහ", "පනහ", "හැට", "හැත්තෑව", "අසූව", "අනූව"];
+    const TENS_PREFIX_SI = ["", "", "විසි", "තිස්", "හතළිස්", "පනස්", "හැට", "හැත්තෑ", "අසූ", "අනූ"];
+
+    function threeDigitsToSinhala(n, isEndOfNumber = true) {
+      if (n === 0) return "";
+      let parts = [];
+      const h = Math.floor(n / 100);
+      const rem = n % 100;
+
+      if (h > 0) {
+        if (h === 1) {
+          parts.push(rem === 0 ? "එකසියය" : "එකසිය");
+        } else {
+          parts.push(ONES_PREFIX_SI[h] + (rem === 0 ? "සියය" : "සිය"));
+        }
+      }
+
+      if (rem > 0) {
+        if (rem < 10) {
+          parts.push(isEndOfNumber ? ONES_SI[rem] : ONES_PREFIX_SI[rem]);
+        } else if (rem < 20) {
+          parts.push(TEENS_SI[rem - 10]);
+        } else {
+          const t = Math.floor(rem / 10);
+          const u = rem % 10;
+          if (u === 0) {
+            parts.push(TENS_SI[t]);
+          } else {
+            parts.push(TENS_PREFIX_SI[t] + " " + (isEndOfNumber ? ONES_SI[u] : ONES_PREFIX_SI[u]));
+          }
+        }
+      }
+      return parts.join(" ");
+    }
+
+    function numberToSinhalaWords(zones) {
+      const [u, th, m, b] = zones;
+      if (u === 0 && th === 0 && m === 0 && b === 0) return "බිංදුව (0)";
+
+      let segments = [];
+      if (b > 0) {
+        const bText = b === 1 ? "එකයි" : threeDigitsToSinhala(b, true);
+        segments.push(`බිලියන ${bText}`);
+      }
+      if (m > 0) {
+        const mText = m === 1 ? "එකයි" : threeDigitsToSinhala(m, true);
+        segments.push(`මිලියන ${mText}`);
+      }
+      if (th > 0) {
+        if (th === 1) {
+          segments.push(u === 0 ? "එක්දහස" : "එක්දහස්");
+        } else {
+          const thPrefix = threeDigitsToSinhala(th, false);
+          segments.push(u === 0 ? `${thPrefix} දහස` : `${thPrefix} දහස්`);
+        }
+      }
+      if (u > 0) {
+        segments.push(threeDigitsToSinhala(u, true));
+      }
+      return segments.join(" ");
+    }
+
+    // ==========================================
+    // UI RENDERING
+    // ==========================================
+    function renderBoard(animatePop = false) {
+      const [u, th, m, b] = state.zones;
+
+      // Determine active zones based on maxDigits (or customMax)
+      const effectiveMax = state.useCustomRange
+        ? Math.max(1, String(Math.floor(state.customMax)).length)
+        : state.maxDigits;
+
+      const activeZoneCount = Math.ceil(effectiveMax / 3); // 1 = Units only, 2 = up to Thousands, 3 = Millions, 4 = Billions
+
+      // Update each box display:
+      // Higher zones that are 0 and have nothing to their left remain blank (matching the reference image's clean look)
+      // Lower zones pad with leading zeros (e.g., 045) if a higher zone is non-zero!
+      const hasB = b > 0;
+      const hasM = hasB || m > 0;
+      const hasTh = hasM || th > 0;
+
+      const displayStrings = [
+        hasTh ? String(u).padStart(3, '0') : String(u),
+        hasM ? String(th).padStart(3, '0') : (th > 0 ? String(th) : ''),
+        hasB ? String(m).padStart(3, '0') : (m > 0 ? String(m) : ''),
+        b > 0 ? String(b) : ''
+      ];
+
+      for (let z = 0; z < 4; z++) {
+        const valEl = document.getElementById(`val-${z}`);
+        const colEl = document.getElementById(`zoneCol-${z}`);
+        const boxEl = document.getElementById(`numBox-${z}`);
+
+        valEl.textContent = displayStrings[z];
+
+        // Dim inactive zones if outside chosen limit
+        const isZoneAllowed = z < activeZoneCount;
+        if (!isZoneAllowed && state.dimInactive) {
+          colEl.classList.add('opacity-30');
+        } else {
+          colEl.classList.remove('opacity-30');
+        }
+
+        if (animatePop && displayStrings[z] !== '') {
+          boxEl.classList.remove('animate-pop');
+          void boxEl.offsetWidth; // trigger reflow
+          boxEl.classList.add('animate-pop');
+        }
+      }
+
+      // Update Standard Number & Sinhala Words Answer Panel
+      const fullNum = getFullNumber();
+      const formattedWithSpaces = fullNum.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      const formattedWithCommas = fullNum.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      document.getElementById('standardNumberDisplay').textContent =
+        `${formattedWithSpaces}   (${formattedWithCommas})`;
+      document.getElementById('sinhalaWordsDisplay').textContent = numberToSinhalaWords(state.zones);
+    }
+
+    // ==========================================
+    // SHUFFLE ANIMATIONS (All Zones & Single Zone)
+    // ==========================================
+    function shuffleAll() {
+      if (state.isShuffling) return;
+      state.isShuffling = true;
+
+      const finalBigInt = generateTargetNumber();
+      const shuffleIcon = document.getElementById('shuffleIcon');
+      shuffleIcon.classList.add('rotate-180');
+
+      const totalSteps = 14;
+      let step = 0;
+
+      const interval = setInterval(() => {
+        step++;
+        if (step < totalSteps) {
+          // Intermediate rolling random numbers within current limit
+          const tempNum = generateTargetNumber();
+          setFromFullNumber(tempNum);
+          renderBoard(false);
+          playTickSound(420 + step * 18, 0.03, 0.05);
+        } else {
+          clearInterval(interval);
+          setFromFullNumber(finalBigInt);
+          renderBoard(true);
+          playLandSound();
+          shuffleIcon.classList.remove('rotate-180');
+          state.isShuffling = false;
+        }
+      }, 42);
+    }
+
+    function shuffleSingleZone(zoneIdx) {
+      if (state.isShuffling) return;
+
+      // Check how many digits are allowed in this specific zone
+      const effectiveMax = state.useCustomRange
+        ? Math.max(1, String(Math.floor(state.customMax)).length)
+        : state.maxDigits;
+
+      const zoneMinDigitPosition = zoneIdx * 3 + 1;
+      if (effectiveMax < zoneMinDigitPosition) {
+        // Automatically expand maxDigits to include this zone if user explicitly clicks it
+        updateMaxDigitsLimit(zoneIdx * 3 + 3);
+      }
+
+      const digitsAllowedInThisZone = Math.min(3, Math.max(1, (state.useCustomRange ? Math.max(1, String(Math.floor(state.customMax)).length) : state.maxDigits) - zoneIdx * 3));
+      const maxZoneVal = Math.pow(10, digitsAllowedInThisZone) - 1;
+
+      state.isShuffling = true;
+      const boxEl = document.getElementById(`numBox-${zoneIdx}`);
+      boxEl.classList.add('shuffling-pulse');
+
+      const finalZoneVal = Math.floor(Math.random() * (maxZoneVal + 1));
+      // Ensure at least non-zero if all other zones are zero
+      const safeFinalVal = (finalZoneVal === 0 && state.zones.every((v, idx) => idx === zoneIdx || v === 0))
+        ? Math.max(1, Math.floor(Math.random() * maxZoneVal) + 1)
+        : finalZoneVal;
+
+      let step = 0;
+      const totalSteps = 10;
+      const interval = setInterval(() => {
+        step++;
+        if (step < totalSteps) {
+          state.zones[zoneIdx] = Math.floor(Math.random() * (maxZoneVal + 1));
+          renderBoard(false);
+          playTickSound(500 + step * 20, 0.03, 0.05);
+        } else {
+          clearInterval(interval);
+          state.zones[zoneIdx] = safeFinalVal;
+          boxEl.classList.remove('shuffling-pulse');
+          renderBoard(true);
+          playLandSound();
+          state.isShuffling = false;
+        }
+      }, 40);
+    }
+
+    // ==========================================
+    // LIMIT CONTROLS & EVENT LISTENERS
+    // ==========================================
+    function updateMaxDigitsLimit(digits) {
+      state.useCustomRange = false;
+      state.maxDigits = Math.min(12, Math.max(1, Number(digits)));
+
+      document.getElementById('maxDigitsRange').value = state.maxDigits;
+      document.getElementById('maxDigitsBadge').textContent = state.maxDigits;
+
+      // Update preset button active styling
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const btnMax = Number(btn.dataset.maxDigits);
+        const isMatch =
+          (btnMax === 3 && state.maxDigits <= 3) ||
+          (btnMax === 6 && state.maxDigits >= 4 && state.maxDigits <= 6) ||
+          (btnMax === 9 && state.maxDigits >= 7 && state.maxDigits <= 9) ||
+          (btnMax === 12 && state.maxDigits >= 10);
+
+        if (isMatch) {
+          btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+          btn.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
+        } else {
+          btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+          btn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900');
+        }
+      });
+
+      // Sync custom range inputs for convenience
+      const maxForDigits = Math.pow(10, state.maxDigits) - 1;
+      document.getElementById('minValInput').value = 1;
+      document.getElementById('maxValInput').value = maxForDigits;
+    }
+
+    // Preset Buttons
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetDigits = Number(btn.dataset.maxDigits);
+        updateMaxDigitsLimit(targetDigits);
+        shuffleAll();
+      });
+    });
+
+    // Range Slider
+    document.getElementById('maxDigitsRange').addEventListener('input', (e) => {
+      updateMaxDigitsLimit(Number(e.target.value));
+      renderBoard(false);
+    });
+    document.getElementById('maxDigitsRange').addEventListener('change', () => {
+      shuffleAll();
+    });
+
+    // Custom Min-Max Toggle & Apply
+    document.getElementById('toggleCustomRangeBtn').addEventListener('click', () => {
+      const panel = document.getElementById('customRangePanel');
+      panel.classList.toggle('hidden');
+    });
+
+    document.getElementById('applyRangeBtn').addEventListener('click', () => {
+      const minVal = Math.max(0, Number(document.getElementById('minValInput').value) || 0);
+      const maxVal = Math.min(999999999999, Math.max(minVal, Number(document.getElementById('maxValInput').value) || 999));
+      document.getElementById('minValInput').value = minVal;
+      document.getElementById('maxValInput').value = maxVal;
+
+      state.useCustomRange = true;
+      state.customMin = minVal;
+      state.customMax = maxVal;
+
+      // Clear preset highlight
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+        btn.classList.remove('bg-slate-900', 'text-white', 'border-slate-900');
+      });
+
+      shuffleAll();
+    });
+
+    // Dim Inactive Zones Checkbox
+    document.getElementById('dimInactiveCheckbox').addEventListener('change', (e) => {
+      state.dimInactive = e.target.checked;
+      renderBoard(false);
+    });
+
+    // Main Shuffle Button
+    document.getElementById('shuffleAllBtn').addEventListener('click', shuffleAll);
+
+    // Spacebar Shortcut
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        shuffleAll();
+      }
+    });
+
+    // Sound Toggle
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundIconOn').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('soundIconOff').classList.toggle('hidden', state.soundEnabled);
+      if (state.soundEnabled) playTickSound(600, 0.05, 0.07);
+    });
+
+    // Answer / Sinhala Reading Reveal Toggle
+    document.getElementById('revealToggleBtn').addEventListener('click', () => {
+      state.showAnswer = !state.showAnswer;
+      const panel = document.getElementById('answerRevealPanel');
+      const btnText = document.getElementById('revealBtnText');
+      if (state.showAnswer) {
+        panel.classList.remove('hidden');
+        btnText.textContent = 'කියවීම සඟවන්න';
+      } else {
+        panel.classList.add('hidden');
+        btnText.textContent = 'කියවීම පෙන්වන්න';
+      }
+    });
+
+    // Fullscreen Toggle
+    document.getElementById('fullscreenBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // Initial Render with Reference Image Numbers (1 | 444 | 885 | 630)
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBoard(false);
+    });
+  </script>
+</body>
+</html>

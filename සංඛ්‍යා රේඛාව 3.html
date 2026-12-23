@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සංඛ්‍යා රේඛා වික්‍රමය - නිඛිල ඉගෙනුම් ක්‍රීඩාව</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Sinhala & Fredoka -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #ddd6fe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .num-font {
+            font-family: 'Fredoka', 'Noto Sans Sinhala', sans-serif;
+        }
+
+        /* Custom Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Game Buttons 3D Style */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        /* Canvas styling */
+        #gameCanvas {
+            touch-action: manipulation;
+            cursor: pointer;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between p-2 sm:p-4 text-slate-800">
+
+    <!-- Top Navigation & Controls Bar -->
+    <header class="w-full max-w-5xl bg-white/90 backdrop-blur-md rounded-2xl shadow-lg p-3 sm:px-6 flex flex-wrap items-center justify-between gap-3 border-2 border-white">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 bg-gradient-to-tr from-emerald-400 to-teal-500 rounded-xl flex items-center justify-center text-2xl shadow-md animate-float">
+                🐸
+            </div>
+            <div>
+                <h1 class="text-lg sm:text-xl font-extrabold text-slate-800 leading-tight">සංඛ්‍යා රේඛා වික්‍රමය</h1>
+                <p class="text-xs text-slate-500 font-semibold">නිඛිල ලකුණු කිරීම සහ සංසන්දනය</p>
+            </div>
+        </div>
+
+        <!-- Score & Stats Pill -->
+        <div id="statsBar" class="hidden flex items-center gap-2 sm:gap-4 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+            <div class="flex items-center gap-1" title="ලකුණු">
+                <span class="text-amber-500 text-lg">⭐</span>
+                <span id="scoreDisplay" class="num-font font-bold text-slate-700 text-base sm:text-lg">0</span>
+            </div>
+            <div class="h-4 w-[1px] bg-slate-300"></div>
+            <div class="flex items-center gap-1" title="අඛණ්ඩ නිවැරදි පිළිතුරු">
+                <span class="text-orange-500 text-lg">🔥</span>
+                <span id="streakDisplay" class="num-font font-bold text-slate-700 text-base sm:text-lg">0</span>
+            </div>
+            <div id="livesContainer" class="hidden flex items-center gap-1 border-l border-slate-300 pl-2 sm:pl-4">
+                <span id="livesDisplay" class="text-sm sm:text-base tracking-widest">❤️❤️❤️</span>
+            </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2">
+            <!-- Character Selector -->
+            <button id="charToggleBtn" onclick="cycleCharacter()" title="චරිතය මාරු කරන්න" class="p-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl font-bold text-sm transition flex items-center gap-1 border border-indigo-200">
+                <span id="currentCharIcon" class="text-lg">🐸</span>
+                <span class="hidden md:inline">චරිතය</span>
+            </button>
+
+            <!-- Sound Toggle -->
+            <button id="soundToggleBtn" onclick="toggleSound()" title="ශබ්දය සක්‍රිය/අක්‍රිය කරන්න" class="p-2.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-xl font-bold text-sm transition border border-amber-200">
+                🔊
+            </button>
+
+            <!-- Music Toggle -->
+            <button id="musicToggleBtn" onclick="toggleMusic()" title="පසුබිම් සංගීතය" class="p-2.5 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-xl font-bold text-sm transition border border-purple-200">
+                🎵
+            </button>
+
+            <!-- Home Button -->
+            <button id="homeBtn" onclick="showMenu()" class="hidden p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-sm transition border border-slate-300">
+                🏠 මුල් පිටුව
+            </button>
+
+            <!-- Download HTML Button -->
+            <button onclick="downloadGameHTML()" title="මෙම ක්‍රීඩාව පරිගණකයට බාගත කරන්න" class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-3 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Download (.html)</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main class="w-full max-w-5xl my-3 flex-grow flex flex-col justify-center">
+
+        <!-- 1. MAIN MENU SCREEN -->
+        <section id="menuScreen" class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-10 border-4 border-white animate-pop text-center">
+            <div class="inline-block bg-sky-100 text-sky-800 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-3">
+                6 & 7 ශ්‍රේණි ගණිතය - නිඛිල (Integers)
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-800 mb-3">
+                සංඛ්‍යා රේඛාව සමඟ සෙල්ලම් කරමු! 🎯
+            </h2>
+            <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base mb-8">
+                ධන (+) සහ ඍණ (-) නිඛිල සංඛ්‍යා රේඛාව මත නිවැරදිව ලකුණු කිරීමටත්, නිඛිල දෙකක් සංසන්දනය කිරීමටත් පහත ක්‍රීඩා ක්‍රමයන්ගෙන් එකක් තෝරන්න.
+            </p>
+
+            <!-- Game Mode Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
+                <!-- Mode 1: Marking on Number Line -->
+                <div onclick="startGame('mark')" class="cursor-pointer group bg-gradient-to-b from-emerald-50 to-teal-100 hover:from-emerald-100 hover:to-teal-200 border-2 border-emerald-300 rounded-2xl p-6 transition-all duration-200 hover:-translate-y-1.5 shadow-md flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        📍
+                    </div>
+                    <h3 class="text-lg font-extrabold text-emerald-900 mb-2">1. සංඛ්‍යා ලකුණු කිරීම</h3>
+                    <p class="text-xs sm:text-sm text-emerald-800/80 mb-4 flex-grow">
+                        දී ඇති නිඛිලය සංඛ්‍යා රේඛාව මත නිවැරදි ස්ථානය මත ක්ලික් කර චරිතය එතැනට පන්නන්න.
+                    </p>
+                    <span class="w-full py-2.5 bg-emerald-600 text-white rounded-xl font-bold text-sm shadow">ආරම්භ කරන්න ▶</span>
+                </div>
+
+                <!-- Mode 2: Comparing Integers -->
+                <div onclick="startGame('compare')" class="cursor-pointer group bg-gradient-to-b from-blue-50 to-indigo-100 hover:from-blue-100 hover:to-indigo-200 border-2 border-blue-300 rounded-2xl p-6 transition-all duration-200 hover:-translate-y-1.5 shadow-md flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        ⚖️
+                    </div>
+                    <h3 class="text-lg font-extrabold text-blue-900 mb-2">2. නිඛිල සංසන්දනය</h3>
+                    <p class="text-xs sm:text-sm text-blue-800/80 mb-4 flex-grow">
+                        සංඛ්‍යා රේඛාවේ පිහිටීම බලා නිඛිල දෙක අතරට නිවැරදි සලකුණ (<span class="font-bold">&lt; , &gt; , =</span>) යොදන්න.
+                    </p>
+                    <span class="w-full py-2.5 bg-blue-600 text-white rounded-xl font-bold text-sm shadow">ආරම්භ කරන්න ▶</span>
+                </div>
+
+                <!-- Mode 3: Mixed Challenge -->
+                <div onclick="startGame('challenge')" class="cursor-pointer group bg-gradient-to-b from-amber-50 to-orange-100 hover:from-amber-100 hover:to-orange-200 border-2 border-amber-300 rounded-2xl p-6 transition-all duration-200 hover:-translate-y-1.5 shadow-md flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-orange-500 text-white rounded-2xl flex items-center justify-center text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        🏆
+                    </div>
+                    <h3 class="text-lg font-extrabold text-orange-900 mb-2">3. මිශ්‍ර අභියෝගය</h3>
+                    <p class="text-xs sm:text-sm text-orange-800/80 mb-4 flex-grow">
+                        ලකුණු කිරීම සහ සංසන්දනය යන දෙකම මිශ්‍ර වූ අභියෝගාත්මක වටය! අවස්ථා 3ක් (❤️❤️❤️) ලැබේ.
+                    </p>
+                    <span class="w-full py-2.5 bg-orange-500 text-white rounded-xl font-bold text-sm shadow">අභියෝගයට එක්වන්න 🔥</span>
+                </div>
+            </div>
+
+            <!-- Quick Visual Concept Guide -->
+            <div class="mt-8 pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs sm:text-sm">
+                <div class="bg-rose-50 p-3 rounded-xl border border-rose-200 flex items-start gap-2.5">
+                    <span class="text-xl">⬅️</span>
+                    <div>
+                        <strong class="text-rose-800 block">ඍණ නිඛිල (-)</strong>
+                        <span class="text-rose-700">0 ට වම් පසින් පිහිටයි. වමට යන විට අගය කුඩා වේ. (උදා: -5 &lt; -2)</span>
+                    </div>
+                </div>
+                <div class="bg-slate-100 p-3 rounded-xl border border-slate-300 flex items-start gap-2.5">
+                    <span class="text-xl">0️⃣</span>
+                    <div>
+                        <strong class="text-slate-800 block">ශුන්‍යය (0)</strong>
+                        <span class="text-slate-700">ධන හෝ ඍණ නොවන මධ්‍ය ලක්ෂ්‍යයයි. සියලු ඍණ සංඛ්‍යාවලට වඩා විශාලයි.</span>
+                    </div>
+                </div>
+                <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 flex items-start gap-2.5">
+                    <span class="text-xl">➡️</span>
+                    <div>
+                        <strong class="text-emerald-800 block">ධන නිඛිල (+)</strong>
+                        <span class="text-emerald-700">0 ට දකුණු පසින් පිහිටයි. දකුණට යන විට අගය විශාල වේ. (උදා: +4 &gt; +1)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ACTIVE GAMEPLAY SCREEN -->
+        <section id="gameplayScreen" class="hidden flex flex-col gap-4 animate-pop">
+            
+            <!-- Question & Instruction Banner -->
+            <div id="questionCard" class="bg-white/95 backdrop-blur-md rounded-3xl shadow-lg p-5 sm:p-6 border-4 border-white text-center relative overflow-hidden">
+                <div class="flex items-center justify-between mb-2">
+                    <span id="modeBadge" class="bg-indigo-100 text-indigo-800 text-xs font-bold px-3 py-1 rounded-full">
+                        සංඛ්‍යා ලකුණු කිරීම
+                    </span>
+                    <span id="questionCounter" class="text-xs font-bold text-slate-400">
+                        ප්‍රශ්නය 1
+                    </span>
+                </div>
+
+                <!-- Dynamic Question Prompt -->
+                <div id="questionPromptContainer" class="my-2">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Comparison Buttons (Only visible in Compare mode) -->
+                <div id="compareControls" class="hidden flex items-center justify-center gap-4 sm:gap-6 mt-4">
+                    <button onclick="submitComparison('<')" class="btn-3d w-20 h-16 sm:w-24 sm:h-20 bg-gradient-to-b from-blue-500 to-blue-600 text-white rounded-2xl text-3xl sm:text-4xl font-extrabold flex flex-col items-center justify-center">
+                        <span>&lt;</span>
+                        <span class="text-[10px] font-normal opacity-90">කුඩායි</span>
+                    </button>
+                    <button onclick="submitComparison('=')" class="btn-3d w-20 h-16 sm:w-24 sm:h-20 bg-gradient-to-b from-purple-500 to-purple-600 text-white rounded-2xl text-3xl sm:text-4xl font-extrabold flex flex-col items-center justify-center">
+                        <span>=</span>
+                        <span class="text-[10px] font-normal opacity-90">සමානයි</span>
+                    </button>
+                    <button onclick="submitComparison('>')" class="btn-3d w-20 h-16 sm:w-24 sm:h-20 bg-gradient-to-b from-emerald-500 to-emerald-600 text-white rounded-2xl text-3xl sm:text-4xl font-extrabold flex flex-col items-center justify-center">
+                        <span>&gt;</span>
+                        <span class="text-[10px] font-normal opacity-90">විශාලයි</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Number Line Canvas Container -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl p-3 sm:p-5 border-4 border-white relative">
+                <div class="flex justify-between items-center text-xs font-bold text-slate-400 px-2 mb-1">
+                    <span class="text-rose-500">⬅️ ඍණ නිඛිල (කුඩා වේ)</span>
+                    <span id="canvasHintText" class="text-slate-600 bg-slate-100 px-3 py-1 rounded-full">සංඛ්‍යා රේඛාව මත නිවැරදි ඉලක්කම ක්ලික් කරන්න</span>
+                    <span class="text-emerald-600">ධන නිඛිල (විශාල වේ) ➡️</span>
+                </div>
+                
+                <div id="canvasWrapper" class="w-full h-56 sm:h-72 relative rounded-2xl overflow-hidden bg-gradient-to-b from-sky-50 to-emerald-50/40 border-2 border-slate-200">
+                    <canvas id="gameCanvas"></canvas>
+                </div>
+
+                <!-- Feedback & Next Question Bar -->
+                <div id="feedbackBanner" class="hidden mt-4 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 transition-all">
+                    <div class="flex items-center gap-3 text-left">
+                        <span id="feedbackIcon" class="text-3xl">🎉</span>
+                        <div>
+                            <h4 id="feedbackTitle" class="font-extrabold text-base sm:text-lg">ඉතා නිවැරදියි!</h4>
+                            <p id="feedbackExplanation" class="text-xs sm:text-sm font-medium opacity-90">පැහැදිලි කිරීම මෙහි දිස්වේ.</p>
+                        </div>
+                    </div>
+                    <button id="nextBtn" onclick="nextQuestion()" class="btn-3d w-full sm:w-auto px-6 py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold text-sm sm:text-base whitespace-nowrap">
+                        ඊළඟ ප්‍රශ්නය ➔
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GAME OVER / SUMMARY SCREEN -->
+        <section id="gameOverScreen" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-xl p-8 border-4 border-white text-center max-w-xl mx-auto animate-pop">
+            <div class="text-6xl mb-4">🏆</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-2">අභියෝගය අවසන්!</h2>
+            <p class="text-slate-600 text-sm sm:text-base mb-6">ඔබ ඉතා හොඳින් උත්සාහ කළා. ඔබේ ප්‍රතිඵල පහත දැක්වේ:</p>
+            
+            <div class="grid grid-cols-2 gap-4 bg-slate-100 p-4 rounded-2xl mb-6 border border-slate-200">
+                <div>
+                    <span class="text-xs text-slate-500 font-bold block">මුළු ලකුණු</span>
+                    <span id="finalScore" class="num-font text-3xl font-extrabold text-amber-500">0</span>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-500 font-bold block">උපරිම අඛණ්ඩ පිළිතුරු</span>
+                    <span id="finalStreak" class="num-font text-3xl font-extrabold text-orange-500">0</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="startGame(currentMode)" class="btn-3d px-6 py-3 bg-emerald-600 text-white rounded-xl font-bold text-base">
+                    නැවත සෙල්ලම් කරන්න 🔄
+                </button>
+                <button onclick="showMenu()" class="btn-3d px-6 py-3 bg-slate-200 text-slate-800 rounded-xl font-bold text-base">
+                    මුල් පිටුවට 🏠
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-5xl text-center text-xs text-slate-600/80 py-2 font-medium">
+        සංඛ්‍යා රේඛාව සහ නිඛිල ඉගෙනුම් ක්‍රීඩාව • ශබ්ද සහ සජීවීකරණ සහිතයි
+    </footer>
+
+    <!-- Toast Notification for Downloads / Alerts -->
+    <div id="toastMsg" class="fixed bottom-5 right-5 bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <span>✅</span>
+        <span id="toastText">පණිවිඩය</span>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. WEB AUDIO API SOUND SYNTHESIZER (No external audio files required)
+         * ============================================================================
+         */
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.soundEnabled = true;
+                this.musicEnabled = false;
+                this.musicInterval = null;
+                this.noteIndex = 0;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, duration, vol = 0.2, slideFreq = null) {
+                if (!this.soundEnabled) return;
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                if (slideFreq) {
+                    osc.frequency.exponentialRampToValueAtTime(slideFreq, this.ctx.currentTime + duration);
+                }
+                gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + duration);
+            }
+
+            playJump() {
+                // Cute upward boing sound
+                this.playTone(260, 'sine', 0.28, 0.25, 620);
+            }
+
+            playHover() {
+                this.playTone(520, 'sine', 0.05, 0.05);
+            }
+
+            playSuccess() {
+                if (!this.soundEnabled) return;
+                this.init();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    setTimeout(() => {
+                        this.playTone(freq, 'triangle', 0.25, 0.22);
+                    }, idx * 80);
+                });
+            }
+
+            playError() {
+                if (!this.soundEnabled) return;
+                this.init();
+                this.playTone(220, 'sawtooth', 0.25, 0.18, 140);
+                setTimeout(() => {
+                    this.playTone(170, 'sawtooth', 0.3, 0.18, 110);
+                }, 150);
+            }
+
+            playGameOver() {
+                if (!this.soundEnabled) return;
+                const notes = [440, 392, 349.23, 293.66];
+                notes.forEach((freq, idx) => {
+                    setTimeout(() => {
+                        this.playTone(freq, 'triangle', 0.35, 0.2);
+                    }, idx * 180);
+                });
+            }
+
+            toggleMusic() {
+                this.musicEnabled = !this.musicEnabled;
+                if (this.musicEnabled) {
+                    this.init();
+                    const melody = [
+                        261.63, 329.63, 392.00, 329.63,
+                        293.66, 349.23, 440.00, 349.23,
+                        329.63, 392.00, 493.88, 392.00,
+                        523.25, 392.00, 329.63, 261.63
+                    ];
+                    this.noteIndex = 0;
+                    this.musicInterval = setInterval(() => {
+                        if (!this.musicEnabled) return;
+                        const freq = melody[this.noteIndex % melody.length];
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                        gain.gain.setValueAtTime(0.045, this.ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.35);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start();
+                        osc.stop(this.ctx.currentTime + 0.35);
+                        this.noteIndex++;
+                    }, 380);
+                } else {
+                    clearInterval(this.musicInterval);
+                }
+                return this.musicEnabled;
+            }
+        }
+
+        const audio = new SoundManager();
+
+        /**
+         * ============================================================================
+         * 2. GAME STATE & CONFIGURATION
+         * ============================================================================
+         */
+        const MIN_NUM = -10;
+        const MAX_NUM = 10;
+        const characters = [
+            { emoji: '🐸', name: 'ගෙම්බා' },
+            { emoji: '🦘', name: 'කැන්ගරුවා' },
+            { emoji: '🚀', name: 'රොකට්ටුව' },
+            { emoji: '🐰', name: 'හාවා' }
+        ];
+        let charIdx = 0;
+
+        let currentMode = 'mark'; // 'mark' | 'compare' | 'challenge'
+        let activeQuestionType = 'mark'; // 'mark' | 'compare'
+        let score = 0;
+        let streak = 0;
+        let maxStreak = 0;
+        let lives = 3;
+        let questionCount = 0;
+        let isAnswered = false;
+
+        // Current Question Data
+        let targetNumber = 0;
+        let compareNumA = 0;
+        let compareNumB = 0;
+        let selectedNumber = null;
+        let hoveredNumber = null;
+
+        // Character & Animation State on Canvas
+        let charPos = 0; // Current number position on line
+        let jumpAnim = {
+            active: false,
+            startNum: 0,
+            endNum: 0,
+            progress: 0,
+            duration: 450, // ms
+            startTime: 0
+        };
+
+        // Confetti Particles
+        let particles = [];
+
+        // Canvas Setup
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const canvasWrapper = document.getElementById('canvasWrapper');
+
+        /**
+         * ============================================================================
+         * 3. UI & NAVIGATION CONTROLS
+         * ============================================================================
+         */
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            document.getElementById('toastText').innerText = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        function cycleCharacter() {
+            charIdx = (charIdx + 1) % characters.length;
+            document.getElementById('currentCharIcon').innerText = characters[charIdx].emoji;
+            audio.playJump();
+            showToast(`චරිතය: ${characters[charIdx].name} ${characters[charIdx].emoji}`);
+        }
+
+        function toggleSound() {
+            audio.soundEnabled = !audio.soundEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            btn.innerText = audio.soundEnabled ? '🔊' : '🔇';
+            if (audio.soundEnabled) audio.playHover();
+        }
+
+        function toggleMusic() {
+            const isPlaying = audio.toggleMusic();
+            const btn = document.getElementById('musicToggleBtn');
+            btn.innerText = isPlaying ? '🎶' : '🎵';
+            btn.classList.toggle('ring-2', isPlaying);
+            btn.classList.toggle('ring-purple-400', isPlaying);
+            showToast(isPlaying ? 'පසුබිම් සංගීතය සක්‍රියයි' : 'පසුබිම් සංගීතය අක්‍රියයි');
+        }
+
+        function showMenu() {
+            document.getElementById('menuScreen').classList.remove('hidden');
+            document.getElementById('gameplayScreen').classList.add('hidden');
+            document.getElementById('gameOverScreen').classList.add('hidden');
+            document.getElementById('statsBar').classList.add('hidden');
+            document.getElementById('homeBtn').classList.add('hidden');
+        }
+
+        function startGame(mode) {
+            audio.init();
+            audio.playHover();
+            currentMode = mode;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            lives = 3;
+            questionCount = 0;
+            charPos = 0;
+            particles = [];
+
+            // UI Updates
+            document.getElementById('menuScreen').classList.add('hidden');
+            document.getElementById('gameOverScreen').classList.add('hidden');
+            document.getElementById('gameplayScreen').classList.remove('hidden');
+            document.getElementById('statsBar').classList.remove('hidden');
+            document.getElementById('homeBtn').classList.remove('hidden');
+
+            const livesContainer = document.getElementById('livesContainer');
+            if (mode === 'challenge') {
+                livesContainer.classList.remove('hidden');
+            } else {
+                livesContainer.classList.add('hidden');
+            }
+
+            updateStatsUI();
+            resizeCanvas();
+            nextQuestion();
+        }
+
+        function updateStatsUI() {
+            document.getElementById('scoreDisplay').innerText = score;
+            document.getElementById('streakDisplay').innerText = streak;
+            if (currentMode === 'challenge') {
+                document.getElementById('livesDisplay').innerText = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives));
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 4. QUESTION GENERATION & GAME LOGIC
+         * ============================================================================
+         */
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function formatInteger(n) {
+            if (n > 0) return `+${n}`;
+            return `${n}`;
+        }
+
+        function nextQuestion() {
+            isAnswered = false;
+            selectedNumber = null;
+            questionCount++;
+            document.getElementById('questionCounter').innerText = `ප්‍රශ්නය ${questionCount}`;
+            document.getElementById('feedbackBanner').classList.add('hidden');
+
+            // Decide question type
+            if (currentMode === 'mark') {
+                activeQuestionType = 'mark';
+                document.getElementById('modeBadge').innerText = '📍 සංඛ්‍යා ලකුණු කිරීම';
+            } else if (currentMode === 'compare') {
+                activeQuestionType = 'compare';
+                document.getElementById('modeBadge').innerText = '⚖️ නිඛිල සංසන්දනය';
+            } else {
+                activeQuestionType = Math.random() < 0.5 ? 'mark' : 'compare';
+                document.getElementById('modeBadge').innerText = activeQuestionType === 'mark'
+                    ? '🏆 මිශ්‍ර අභියෝගය • ලකුණු කිරීම'
+                    : '🏆 මිශ්‍ර අභියෝගය • සංසන්දනය';
+            }
+
+            const promptContainer = document.getElementById('questionPromptContainer');
+            const compareControls = document.getElementById('compareControls');
+            const canvasHintText = document.getElementById('canvasHintText');
+
+            if (activeQuestionType === 'mark') {
+                compareControls.classList.add('hidden');
+                canvasHintText.innerText = 'සංඛ්‍යා රේඛාව මත නිවැරදි ස්ථානය ක්ලික් කරන්න';
+
+                // Generate target different from current charPos
+                let nextTarget;
+                do {
+                    nextTarget = getRandomInt(MIN_NUM, MAX_NUM);
+                } while (nextTarget === charPos);
+                targetNumber = nextTarget;
+
+                const colorClass = targetNumber > 0 ? 'text-emerald-600 bg-emerald-50 border-emerald-300' :
+                                   targetNumber < 0 ? 'text-rose-600 bg-rose-50 border-rose-300' :
+                                   'text-slate-700 bg-slate-100 border-slate-300';
+
+                promptContainer.innerHTML = `
+                    <p class="text-base sm:text-xl font-bold text-slate-700">
+                        සංඛ්‍යා රේඛාව මත 
+                        <span class="num-font inline-block px-4 py-1 mx-1 rounded-2xl border-2 text-2xl sm:text-3xl font-extrabold ${colorClass} shadow-sm">
+                            ${formatInteger(targetNumber)}
+                        </span> 
+                        ලකුණු කරන්න!
+                    </p>
+                `;
+            } else {
+                compareControls.classList.remove('hidden');
+                canvasHintText.innerText = 'සංඛ්‍යා රේඛාවේ දකුණු පසින් පිහිටි සංඛ්‍යාව සැමවිටම විශාල වේ';
+
+                // Generate two integers (occasionally equal for good practice)
+                compareNumA = getRandomInt(MIN_NUM, MAX_NUM);
+                if (Math.random() < 0.15) {
+                    compareNumB = compareNumA;
+                } else {
+                    do {
+                        compareNumB = getRandomInt(MIN_NUM, MAX_NUM);
+                    } while (compareNumB === compareNumA);
+                }
+
+                const colorA = compareNumA > 0 ? 'text-emerald-600 border-emerald-300 bg-emerald-50' :
+                               compareNumA < 0 ? 'text-rose-600 border-rose-300 bg-rose-50' :
+                               'text-slate-700 border-slate-300 bg-slate-100';
+
+                const colorB = compareNumB > 0 ? 'text-emerald-600 border-emerald-300 bg-emerald-50' :
+                               compareNumB < 0 ? 'text-rose-600 border-rose-300 bg-rose-50' :
+                               'text-slate-700 border-slate-300 bg-slate-100';
+
+                promptContainer.innerHTML = `
+                    <p class="text-sm sm:text-base font-bold text-slate-500 mb-2">නිවැරදි සංසන්දන සලකුණ තෝරන්න:</p>
+                    <div class="flex items-center justify-center gap-3 sm:gap-5">
+                        <span class="num-font w-20 sm:w-24 py-2 rounded-2xl border-2 text-2xl sm:text-3xl font-extrabold ${colorA} shadow-sm">
+                            ${formatInteger(compareNumA)}
+                        </span>
+                        <span id="compareBoxSlot" class="num-font w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 border-dashed border-indigo-400 bg-indigo-50/70 flex items-center justify-center text-2xl sm:text-3xl font-extrabold text-indigo-700">
+                            ?
+                        </span>
+                        <span class="num-font w-20 sm:w-24 py-2 rounded-2xl border-2 text-2xl sm:text-3xl font-extrabold ${colorB} shadow-sm">
+                            ${formatInteger(compareNumB)}
+                        </span>
+                    </div>
+                `;
+            }
+        }
+
+        function handleNumberLineClick(clickedNum) {
+            if (isAnswered || activeQuestionType !== 'mark') return;
+
+            isAnswered = true;
+            selectedNumber = clickedNum;
+
+            // Trigger Jump Animation
+            triggerJump(charPos, clickedNum);
+
+            const isCorrect = (clickedNum === targetNumber);
+            let explanation = '';
+
+            if (isCorrect) {
+                if (targetNumber === 0) {
+                    explanation = `0 යනු සංඛ්‍යා රේඛාවේ මධ්‍ය ලක්ෂ්‍යයයි.`;
+                } else if (targetNumber > 0) {
+                    explanation = `${formatInteger(targetNumber)} යනු 0 ට දකුණු පසින් පියවර ${targetNumber}ක් දුරින් පිහිටි ධන නිඛිලයකි.`;
+                } else {
+                    explanation = `${formatInteger(targetNumber)} යනු 0 ට වම් පසින් පියවර ${Math.abs(targetNumber)}ක් දුරින් පිහිටි ඍණ නිඛිලයකි.`;
+                }
+            } else {
+                explanation = `ඔබ ලකුණු කළේ ${formatInteger(clickedNum)} ය. නිවැරදි පිළිතුර ${formatInteger(targetNumber)} වේ (${targetNumber < 0 ? '0 ට වම් පසින්' : targetNumber > 0 ? '0 ට දකුණු පසින්' : 'මධ්‍යයේ'}).`;
+            }
+
+            setTimeout(() => {
+                processAnswerResult(isCorrect, explanation);
+            }, 400);
+        }
+
+        function submitComparison(operator) {
+            if (isAnswered || activeQuestionType !== 'compare') return;
+            isAnswered = true;
+
+            const slot = document.getElementById('compareBoxSlot');
+            if (slot) {
+                slot.innerText = operator;
+                slot.classList.remove('border-dashed');
+            }
+
+            let correctOp = '=';
+            if (compareNumA < compareNumB) correctOp = '<';
+            else if (compareNumA > compareNumB) correctOp = '>';
+
+            const isCorrect = (operator === correctOp);
+            let explanation = '';
+
+            if (compareNumA === compareNumB) {
+                explanation = `${formatInteger(compareNumA)} සහ ${formatInteger(compareNumB)} සංඛ්‍යා රේඛාවේ එකම ස්ථානයේ පිහිටන බැවින් සමාන (=) වේ.`;
+            } else if (compareNumA > compareNumB) {
+                explanation = `සංඛ්‍යා රේඛාවේ ${formatInteger(compareNumA)} පිහිටන්නේ ${formatInteger(compareNumB)} ට දකුණු පසින් බැවින් ${formatInteger(compareNumA)} > ${formatInteger(compareNumB)} වේ.`;
+            } else {
+                explanation = `සංඛ්‍යා රේඛාවේ ${formatInteger(compareNumA)} පිහිටන්නේ ${formatInteger(compareNumB)} ට වම් පසින් බැවින් ${formatInteger(compareNumA)} < ${formatInteger(compareNumB)} වේ.`;
+            }
+
+            // Animate character jumping to the greater number
+            const greaterNum = Math.max(compareNumA, compareNumB);
+            triggerJump(charPos, greaterNum);
+
+            processAnswerResult(isCorrect, explanation);
+        }
+
+        function processAnswerResult(isCorrect, explanation) {
+            const banner = document.getElementById('feedbackBanner');
+            const icon = document.getElementById('feedbackIcon');
+            const title = document.getElementById('feedbackTitle');
+            const desc = document.getElementById('feedbackExplanation');
+            const card = document.getElementById('questionCard');
+
+            banner.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'border-emerald-300', 'bg-rose-100', 'text-rose-900', 'border-rose-300');
+            banner.classList.add('border-2');
+
+            if (isCorrect) {
+                score += 10 + (streak * 2);
+                streak++;
+                if (streak > maxStreak) maxStreak = streak;
+                audio.playSuccess();
+                spawnConfetti();
+
+                banner.classList.add('bg-emerald-100', 'text-emerald-900', 'border-emerald-300');
+                icon.innerText = '🎉';
+                title.innerText = streak >= 3 ? `විශිෂ්ටයි! අඛණ්ඩව ${streak}ක් නිවැරදියි! 🔥` : 'ඉතා නිවැරදියි! 🌟';
+                desc.innerText = explanation;
+            } else {
+                streak = 0;
+                audio.playError();
+                card.classList.add('animate-shake');
+                setTimeout(() => card.classList.remove('animate-shake'), 450);
+
+                banner.classList.add('bg-rose-100', 'text-rose-900', 'border-rose-300');
+                icon.innerText = '💡';
+                title.innerText = 'නැවත සිතා බලන්න!';
+                desc.innerText = explanation;
+
+                if (currentMode === 'challenge') {
+                    lives--;
+                }
+            }
+
+            updateStatsUI();
+
+            // Check Game Over in Challenge Mode
+            if (currentMode === 'challenge' && lives <= 0) {
+                document.getElementById('nextBtn').innerText = 'ප්‍රතිඵල බලන්න 🏆';
+                document.getElementById('nextBtn').onclick = () => {
+                    audio.playGameOver();
+                    document.getElementById('gameplayScreen').classList.add('hidden');
+                    document.getElementById('gameOverScreen').classList.remove('hidden');
+                    document.getElementById('finalScore').innerText = score;
+                    document.getElementById('finalStreak').innerText = maxStreak;
+                };
+            } else {
+                document.getElementById('nextBtn').innerText = 'ඊළඟ ප්‍රශ්නය ➔';
+                document.getElementById('nextBtn').onclick = nextQuestion;
+            }
+        }
+
+        function triggerJump(fromNum, toNum) {
+            audio.playJump();
+            jumpAnim = {
+                active: true,
+                startNum: fromNum,
+                endNum: toNum,
+                progress: 0,
+                duration: 420,
+                startTime: performance.now()
+            };
+            charPos = toNum;
+        }
+
+        /**
+         * ============================================================================
+         * 5. HTML5 CANVAS RENDERING ENGINE (Number Line, Arcs, Character, Confetti)
+         * ============================================================================
+         */
+        function resizeCanvas() {
+            const rect = canvasWrapper.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        function getXForNumber(num, width) {
+            const padding = Math.max(28, width * 0.045);
+            const usableWidth = width - padding * 2;
+            const totalSteps = MAX_NUM - MIN_NUM; // 20
+            return padding + ((num - MIN_NUM) / totalSteps) * usableWidth;
+        }
+
+        function getNumberForX(x, width) {
+            const padding = Math.max(28, width * 0.045);
+            const usableWidth = width - padding * 2;
+            const totalSteps = MAX_NUM - MIN_NUM;
+            const raw = MIN_NUM + ((x - padding) / usableWidth) * totalSteps;
+            const rounded = Math.round(raw);
+            if (rounded < MIN_NUM) return MIN_NUM;
+            if (rounded > MAX_NUM) return MAX_NUM;
+            return rounded;
+        }
+
+        // Mouse & Touch Interaction on Canvas
+        canvas.addEventListener('mousemove', (e) => {
+            if (activeQuestionType !== 'mark' || isAnswered) {
+                hoveredNumber = null;
+                return;
+            }
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const num = getNumberForX(x, rect.width);
+            if (hoveredNumber !== num) {
+                hoveredNumber = num;
+            }
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            hoveredNumber = null;
+        });
+
+        canvas.addEventListener('click', (e) => {
+            if (activeQuestionType !== 'mark' || isAnswered) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const clickedNum = getNumberForX(x, rect.width);
+            handleNumberLineClick(clickedNum);
+        });
+
+        function spawnConfetti() {
+            const rect = canvasWrapper.getBoundingClientRect();
+            const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'];
+            for (let i = 0; i < 45; i++) {
+                particles.push({
+                    x: rect.width / 2,
+                    y: rect.height / 2,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: (Math.random() - 0.8) * 11,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rotation: Math.random() * 360
+                });
+            }
+        }
+
+        function drawGame(timestamp) {
+            const rect = canvasWrapper.getBoundingClientRect();
+            const width = rect.width;
+            const height = rect.height;
+
+            if (width === 0 || height === 0) {
+                requestAnimationFrame(drawGame);
+                return;
+            }
+
+            ctx.clearRect(0, 0, width, height);
+
+            const lineY = height * 0.65;
+            const zeroX = getXForNumber(0, width);
+
+            // 1. Subtle Background Zones (Left = Negative Rose tint, Right = Positive Emerald tint)
+            ctx.fillStyle = 'rgba(244, 63, 94, 0.05)';
+            ctx.fillRect(0, 0, zeroX, height);
+
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.05)';
+            ctx.fillRect(zeroX, 0, width - zeroX, height);
+
+            // 2. Compare Mode Visual Range Highlight
+            if (activeQuestionType === 'compare') {
+                const xA = getXForNumber(compareNumA, width);
+                const xB = getXForNumber(compareNumB, width);
+
+                // Draw connecting bridge between A and B
+                if (compareNumA !== compareNumB) {
+                    const leftX = Math.min(xA, xB);
+                    const rightX = Math.max(xA, xB);
+                    ctx.save();
+                    ctx.fillStyle = 'rgba(99, 102, 241, 0.14)';
+                    ctx.fillRect(leftX, lineY - 22, rightX - leftX, 44);
+
+                    // Draw directional arrow pointing to the larger number
+                    ctx.strokeStyle = '#6366f1';
+                    ctx.lineWidth = 2.5;
+                    ctx.setLineDash([5, 4]);
+                    ctx.beginPath();
+                    ctx.moveTo(leftX, lineY - 28);
+                    ctx.lineTo(rightX, lineY - 28);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+
+            // 3. Draw Main Number Line Axis & Arrows
+            const startX = getXForNumber(MIN_NUM, width) - 18;
+            const endX = getXForNumber(MAX_NUM, width) + 18;
+
+            ctx.save();
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(startX, lineY);
+            ctx.lineTo(endX, lineY);
+            ctx.stroke();
+
+            // Left Arrowhead
+            ctx.beginPath();
+            ctx.moveTo(startX + 9, lineY - 7);
+            ctx.lineTo(startX, lineY);
+            ctx.lineTo(startX + 9, lineY + 7);
+            ctx.stroke();
+
+            // Right Arrowhead
+            ctx.beginPath();
+            ctx.moveTo(endX - 9, lineY - 7);
+            ctx.lineTo(endX, lineY);
+            ctx.lineTo(endX - 9, lineY + 7);
+            ctx.stroke();
+            ctx.restore();
+
+            // 4. Draw Ticks, Labels & Interactive Nodes
+            const isSmallScreen = width < 540;
+            for (let n = MIN_NUM; n <= MAX_NUM; n++) {
+                const x = getXForNumber(n, width);
+                const isZero = (n === 0);
+                const isHovered = (hoveredNumber === n && !isAnswered && activeQuestionType === 'mark');
+
+                // Tick mark
+                ctx.beginPath();
+                ctx.strokeStyle = isZero ? '#0f172a' : (n < 0 ? '#e11d48' : '#059669');
+                ctx.lineWidth = isZero ? 4 : 2.5;
+                const tickHalf = isZero ? 14 : 9;
+                ctx.moveTo(x, lineY - tickHalf);
+                ctx.lineTo(x, lineY + tickHalf);
+                ctx.stroke();
+
+                // Hover Target Ring
+                if (isHovered) {
+                    ctx.beginPath();
+                    ctx.arc(x, lineY, isSmallScreen ? 12 : 16, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(59, 130, 246, 0.25)';
+                    ctx.fill();
+                    ctx.strokeStyle = '#2563eb';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                // Highlight Markers in Compare Mode
+                if (activeQuestionType === 'compare' && (n === compareNumA || n === compareNumB)) {
+                    ctx.beginPath();
+                    ctx.arc(x, lineY, isSmallScreen ? 11 : 14, 0, Math.PI * 2);
+                    ctx.fillStyle = n === compareNumA ? '#3b82f6' : '#8b5cf6';
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                }
+
+                // Highlight Correct / Wrong Markers after Answering in Mark Mode
+                if (activeQuestionType === 'mark' && isAnswered) {
+                    if (n === targetNumber) {
+                        ctx.beginPath();
+                        ctx.arc(x, lineY, isSmallScreen ? 12 : 15, 0, Math.PI * 2);
+                        ctx.fillStyle = '#10b981';
+                        ctx.fill();
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 2.5;
+                        ctx.stroke();
+                    } else if (n === selectedNumber && selectedNumber !== targetNumber) {
+                        ctx.beginPath();
+                        ctx.arc(x, lineY, isSmallScreen ? 12 : 15, 0, Math.PI * 2);
+                        ctx.fillStyle = '#f43f5e';
+                        ctx.fill();
+                    }
+                }
+
+                // Number Text Label
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'top';
+                const fontSize = isZero ? (isSmallScreen ? 15 : 18) : (isSmallScreen ? 11 : 14);
+                ctx.font = `700 ${fontSize}px 'Fredoka', sans-serif`;
+                ctx.fillStyle = isZero ? '#0f172a' : (n < 0 ? '#be123c' : '#047857');
+
+                // On very small screens, slightly stagger labels if needed or keep compact
+                const labelText = n > 0 ? `+${n}` : `${n}`;
+                ctx.fillText(labelText, x, lineY + 18);
+                ctx.restore();
+            }
+
+            // 5. Draw Jump Arc & Character
+            let drawX = getXForNumber(charPos, width);
+            let drawY = lineY - 32;
+
+            if (jumpAnim.active) {
+                const elapsed = timestamp - jumpAnim.startTime;
+                let t = Math.min(1, elapsed / jumpAnim.duration);
+                // Ease out quad
+                const easeT = 1 - (1 - t) * (1 - t);
+
+                const startJumpX = getXForNumber(jumpAnim.startNum, width);
+                const endJumpX = getXForNumber(jumpAnim.endNum, width);
+
+                drawX = startJumpX + (endJumpX - startJumpX) * easeT;
+                const arcHeight = Math.min(75, Math.abs(endJumpX - startJumpX) * 0.35 + 30);
+                drawY = (lineY - 32) - Math.sin(t * Math.PI) * arcHeight;
+
+                // Draw Dotted Jump Trail Arc
+                ctx.save();
+                ctx.strokeStyle = 'rgba(16, 185, 129, 0.5)';
+                ctx.lineWidth = 3;
+                ctx.setLineDash([6, 6]);
+                ctx.beginPath();
+                ctx.moveTo(startJumpX, lineY - 12);
+                ctx.quadraticCurveTo(
+                    (startJumpX + endJumpX) / 2,
+                    (lineY - 12) - arcHeight * 1.4,
+                    endJumpX,
+                    lineY - 12
+                );
+                ctx.stroke();
+                ctx.restore();
+
+                if (t >= 1) {
+                    jumpAnim.active = false;
+                }
+            } else {
+                // Gentle idle bounce
+                drawY += Math.sin(timestamp / 280) * 3;
+            }
+
+            // Character Shadow
+            ctx.beginPath();
+            ctx.ellipse(drawX, lineY - 4, 14, 4, 0, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.18)';
+            ctx.fill();
+
+            // Draw Character Emoji
+            ctx.save();
+            ctx.font = isSmallScreen ? '30px serif' : '38px serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(characters[charIdx].emoji, drawX, drawY);
+            ctx.restore();
+
+            // 6. Draw Confetti Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.35; // gravity
+                p.alpha -= 0.018;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(drawGame);
+        }
+
+        /**
+         * ============================================================================
+         * 6. ONE-CLICK SELF-CONTAINED HTML DOWNLOAD FUNCTION
+         * ============================================================================
+         */
+        function downloadGameHTML() {
+            try {
+                // Capture complete current HTML document
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'sankhya_rekhawa_game.html';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                audio.playSuccess();
+                showToast('ක්‍රීඩාව (sankhya_rekhawa_game.html) බාගත වෙමින් පවතී!');
+            } catch (err) {
+                console.error('Download failed:', err);
+                showToast('බාගත කිරීමේ දෝෂයකි. කරුණාකර නැවත උත්සාහ කරන්න.');
+            }
+        }
+
+        // Start Render Loop on Window Load
+        window.onload = function () {
+            resizeCanvas();
+            requestAnimationFrame(drawGame);
+        };
+    </script>
+</body>
+</html>

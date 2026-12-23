@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>නිධන් දූපතේ ගණිත වික්‍රමය - Math Adventure</title>
+    <!-- Tailwind CSS -->
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=wvp45j9jzNwynrvT4EfdDorsdl1W14wZSe5TO9GjeY-ZSHLD5FMY_YVc6QDRetOb4HaaXglQNuYlgawt1CvbtW50I7G2_j_nF01dOhA6pP87vyFdw3bt4ZpfPlm9OcsI9emLxxoZhaPhR1tuhMkm6_xRzp2gGtMdFx4ykcxKuv36Io-MahPNp5Q0_8go5Z1O9hK9SSObg83O8tH-mEqhHn3r9OZMApU0hbvHJxTkuQ3jNtzBik9wZyg23SsCzht1w_u0LnpCQN__ITZ0lc6422ZXyp9NTcs6fBnodLVidy8pwnP3vda4f5dNQsG1DD8XoM30CYeEhxi-mtRgwbDvh3N3IqgwEpzrrJNHjILXJJNtks9Ewr58OblUuh8SQS5aNvucdAm5sbicoYhDVniCjAyHYhKPJkbq-t-plnDfMG8-peRMyjO_VFSLOtyDuXrVDvIQJDjXnwN2JQZ7Gf10bylvaLWenBbiwQvcE21aLjZV8AjguCLHxRwwF4LZ0FNUoQkxFqBSF9mS7jcduaFZ1ilAiK0qLYLLvBnwvQ8isaMoTbc2CgN00ACnMAwxzhEZ7Q-1jr3V1BEDr74UswWZE17bLthPuAX6DWGg4QwhdW3MjS7JQA6jAUslKDAOGZ1-AX8HiAOzt6RLzFhaNF1xZ5sxdOOdDRjhUgaBo2GBixefkiktYydcygcFm9XkUV1l-9OgmfZbHPjfP3BXyydG86WqGRHvLBy1RW1gvuKCOWfibE_AZMN4EDFxSD_M3_NCANQwtO5U674_3UIa0QBH_Isl9CHnpdxSzXvCsAdYJX2YL-T3U3gF6WDIjPI_q8EcedtxOxZm5SrslHuXkV0MzjfDLrinlqBsD888Hq-lc-mk6wwEZcJFc5UEYiOQbm0m7arAvVMag203DzIkNOkH8ftEa9dUDJ96mwnBEQ0Tttqh6CA7B8yUdkdA-i4m18mSWeKnpIMwbPtLrcrxHopQmIhIxPSGyqv1Kz7zEQFjBykreD-DZaQUr-a75z62JMbt84of1XQVs44yyX6_hCsrjvvHSKcR5iKlYa7urtyY_65642FOh-usFVT8SVtPYLSye7ba9iNO_MYVxa1zaArMfoSnDbu2BFhyPXUogUuKyuoaBsXQmA2QQx_agfYqyjgCzFIP3DuG1M2e58XohDBOatZ6ckQyQqTU0AHYyLy8XZfgCnlVosr1VvjOpw7Ryk6izyVnPXghmnIYWDd1UH6xiKsN_Lnsd7uI0rUPEijoq10w2LlEcyEqLAnOXmebsx0Z6uMxUNLlEL9TR4SwUg_xJIspRFxTpAC4jJQIkxE29GbWhHxZeIPqj9TFheb1H_Br4mO4Rte_BLwf8OsfCA3Ct-mOMpTqOJfP6j8cjzdlfpg8EngCpKjgtL8lpZOgH3vd0atJFu2NZFlFUEW-zIewFyP-eM747nqP50pw6gO4Peer9IxzN82SHaWktmSAo8m8-RYy8hyG7CFh0BMjpMH8Hq51H8hZ7ilnuAPxcoqvVtThrRuMx61ufs0ScPNhLUhMHjIT-jvwR3tirIyQE1JW9Cddd26abWBGUMHkjgt87YGeHplzDEtOFphIVQJKa5YNr0mSJiwSqEIaap1QAy7O1aDp-vRMHzHFHJMqvD7bXwGjIaBFtme0azsbF5Xf-XhKzBuwcnGLFMWl2sgIOJa6QK9ITKoAvKgHeMBsckPiLPDAhcx5Zc10HWNmarODBH0tNJhA7htX0-NeCssPAk312y9H2sCA-O9I08e0UavjPM5N9uNtvRNximOBCU5X9bzk" nonce="e95b0185590ccda8f9f2d46a21aacbe8" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9tYWlsLWF0dGFjaG1lbnQuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2F0dGFjaG1lbnQvdS8wLz91aT0yJmlrPTZmZDI4NDU1NTMmYXR0aWQ9MC4xJnBlcm1tc2dpZD1tc2ctZjoxODgzOTg5NzA1Nzk5MjE4Njk4JnRoPTFhMjU0NmE3ZDZhN2I2MGEmdmlldz1hdHQmZGlzcD1zYWZlJnJlYWxhdHRpZD0xYTI1NDZhNDAwYWQxMGQ2OTU1MSZ6dyZzYWRkYmF0PUFOR2pkSi0xMktRbmNDVGtSNl8tU2w4Y1RJWm1WNHpGZ0tnOXRuUmt2el9pUHlTTDN0R29LaENjbUdRQmkwTjBmWU9BU1M1VWtnT3AzeVFOOUhlT21SV1RwbkYtNEhDOEdjdGIxaFdqVkNJaldoNGhZNDJnRXFnbnJrQ0l0bHROX3EwR0NmVm1MVm1UNFZvc2tUUXU1ZGNkYk8yVEVfS0pCUWNNR2tzLV9xX3Q3Y1hmNG9GZFNpclU0Q1NDdVJPalZvajc0ZFlCdjhmUGJacDBSSlFpM25sbWlfZFFLSndXU2l2MnB5dWJITTZiWFEtVjQyeEFQM2EwNERTelBZaGphSVRKZURwS3ZhZUNqWEJPR2VDSk1oZzQ1aDJFNll2ZFRsRTVWaXF1VDNlR005aEdDRDhZYVA0SVFzZEdkdmhmM2RDdzVnVU1MaHozM2Y3cVJCZVpYVlhBakVaRlc0Sk1fLXVaaUpXVUc4RUhLZ0Jpcm94Y2FubVk0ZGtmWUdPalNMMm8waDJ2SUtJNVFkY21DV1R1eGdXNkY0NmNYYk5FM3hoVVlDRi1FMXZpMkFINnRNRV9mUFR1bkZndzVJcUNIRDJ2dEZtLVZ1by1KbE02S1ZLNGh6V0ZGRjRNVW92VmR2dVphVWVYdFpHOVdRbHQ1dGozbGk3RjBZRTBjd05NWlJoS1NiVFVBUG1vck1mdENQajhoYXpKT0tDdjZxZDcxbHdSS09YZzVHbmlja0VuZGVKRHJrMG1KZ015M3RPSGpLWF9iQ0p4d19tdlcxRzJwalRVU3NvUmotcWgyMUxXdTNQWTliMlpQdDB5dWpiVGJGRlk1Nzg3RTI0QWw5RGhycGNBWnhJY0M4OWlTbzZ5aXlGQUlUekNJTzlBZ2lsUEw0NkZXX0R2NGdYYW1TeERCQ0dJc3VlUDNaZEs4d2ItRUdLY1llNUZCOTlPWHBLQzR2bHM3LVdTX3dKelNRQ2VzN1VRX2NMLURyZ3V4bnBkejAwQzFuS2MwVWV0LUMxa3NGLTQtYnRhNFpNZ2h6a1FEOTlvU3JaR0dJdWdlc0lVdkF6SlVwVHBvMWRPTTdSZDZxNl9ORWZxUDFfY1dhazUtX0xQOUliZlhUSFA3ai1qOGFIWVZpS3NZZWdIOEZLZmRVM0lIbXRvQ1JSUWt2VWs1bDZLamc0dHdQcWlOSlIxOXg1cnhXWUdieWUtaHp1OVhzRXdMZnFaZENhTzdzeG0xOWo1TTFQWmVqSnNmSGRULVB5MUhPMkw0M19aZnNTLU1JQVFoY2dLcnZQSlVNXzRGWmNGSVpOejg0a1VhUFhIbHVOQ2FJQjdQSDlQTDRyNE45YUt0aXlES05kaWdDZk9KQUJ5aVl3OTA2ZFF6bHNzYk9CZHAtaG8wSXhId01LQmFEakFmWWZYdUh4WmdFWDRfbndYbi1qZ1ZDbkNsTWxjYkVXT3pKRm5hRWJpUkRWUVVleVk"/><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Sinhala & Rounded UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles & animations for the Sinhala Math Adventure Game */
+        * {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 40%, #34d399 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Floating & Bouncing Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+            50% { box-shadow: 0 0 20px 8px rgba(250, 204, 21, 0.4); }
+        }
+
+        @keyframes bounceCelebrate {
+            0%, 100% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-18px) scale(1.08); }
+            60% { transform: translateY(-6px) scale(0.98); }
+        }
+
+        @keyframes shakeWrong {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-7px); }
+            80% { transform: translateX(7px); }
+        }
+
+        @keyframes cloudMove {
+            0% { transform: translateX(-120px); }
+            100% { transform: translateX(100vw); }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+
+        .animate-celebrate {
+            animation: bounceCelebrate 0.65s ease;
+        }
+
+        .animate-shake {
+            animation: shakeWrong 0.45s ease;
+        }
+
+        /* 3D Game Button Style */
+        .game-btn {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+        }
+        .game-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+        .game-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+        }
+        .game-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.7);
+            border-radius: 10px;
+        }
+
+        /* Particle Canvas */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-between p-2 sm:p-4">
+
+    <!-- Particle Celebration Overlay -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Decorative Moving Clouds -->
+    <div class="fixed top-6 left-0 pointer-events-none opacity-40 z-0" style="animation: cloudMove 45s linear infinite;">
+        <svg width="140" height="60" viewBox="0 0 140 60" fill="white">
+            <path d="M35 50h75a20 20 0 0 0 0-40 25 25 0 0 0-47-6A22 22 0 0 0 35 50z"/>
+        </svg>
+    </div>
+    <div class="fixed top-20 left-0 pointer-events-none opacity-30 z-0" style="animation: cloudMove 65s linear infinite; animation-delay: -20s;">
+        <svg width="110" height="45" viewBox="0 0 140 60" fill="white">
+            <path d="M35 50h75a20 20 0 0 0 0-40 25 25 0 0 0-47-6A22 22 0 0 0 35 50z"/>
+        </svg>
+    </div>
+
+    <!-- TOP HUD HEADER -->
+    <header id="gameHud" class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-4 border-amber-300 px-4 py-2.5 sm:px-6 sm:py-3 flex flex-wrap items-center justify-between gap-2 z-20 mb-3">
+        <!-- Brand / Map Return -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <button id="btnBackToMap" onclick="showScreen('map')" class="hidden game-btn bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold px-3 py-1.5 rounded-2xl text-sm flex items-center gap-1.5" title="සිතියමට යන්න">
+                <span>🗺️</span>
+                <span class="hidden sm:inline">සිතියම</span>
+            </button>
+            <div class="flex items-center gap-2">
+                <span class="text-2xl sm:text-3xl">🏝️</span>
+                <div>
+                    <h1 class="text-sm sm:text-lg font-extrabold text-emerald-800 leading-tight">නිධන් දූපතේ ගණිත වික්‍රමය</h1>
+                    <p id="hudSubtitle" class="text-xs text-amber-700 font-semibold">නිමානය සහ ආසන්න 10ට / 100ට වැටයීම</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats: Hearts, Gems, Streak, Audio -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Lives -->
+            <div class="bg-rose-50 border-2 border-rose-200 px-2.5 py-1 rounded-2xl flex items-center gap-1" title="ජීවිත">
+                <span id="heartsDisplay" class="text-base sm:text-lg tracking-wider">❤️❤️❤️</span>
+            </div>
+
+            <!-- Score / Gems -->
+            <div class="bg-amber-50 border-2 border-amber-300 px-3 py-1 rounded-2xl flex items-center gap-1.5" title="ලකුණු">
+                <span class="text-base sm:text-lg">💎</span>
+                <span id="scoreDisplay" class="font-extrabold text-amber-800 text-sm sm:text-base">0</span>
+            </div>
+
+            <!-- Sound Toggle -->
+            <button id="btnToggleSound" onclick="toggleAudio()" class="game-btn bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 text-sky-800 p-2 rounded-2xl text-base sm:text-lg flex items-center justify-center" title="ශබ්දය">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN GAME CONTAINER -->
+    <main class="w-full max-w-4xl flex-1 flex flex-col items-center justify-center z-10">
+
+        <!-- ==================== 1. START / WELCOME SCREEN ==================== -->
+        <section id="screenStart" class="w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-emerald-400 p-6 sm:p-10 text-center flex flex-col items-center">
+            <!-- Hero Illustration SVG -->
+            <div class="relative w-44 h-44 sm:w-52 sm:h-52 mb-4 animate-float">
+                <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-lg">
+                    <!-- Sun / Halo -->
+                    <circle cx="110" cy="110" r="95" fill="#FEF3C7" stroke="#F59E0B" stroke-width="4" stroke-dasharray="10 6"/>
+                    <!-- Island Mound -->
+                    <path d="M25 165 Q110 125 195 165 Z" fill="#10B981"/>
+                    <path d="M20 175 Q110 155 200 175 L190 190 Q110 180 30 190 Z" fill="#FBBF24"/>
+                    <!-- Palm Tree -->
+                    <path d="M55 152 Q48 115 62 85" stroke="#92400E" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <path d="M62 85 Q35 75 28 92" stroke="#059669" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M62 85 Q42 62 60 52" stroke="#10B981" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M62 85 Q88 68 92 88" stroke="#059669" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <!-- Cute Explorer Character -->
+                    <g transform="translate(88, 68)">
+                        <!-- Hat -->
+                        <ellipse cx="32" cy="24" rx="28" ry="8" fill="#D97706"/>
+                        <path d="M14 24 Q16 6 32 6 Q48 6 50 24 Z" fill="#F59E0B"/>
+                        <rect x="14" y="19" width="36" height="4" fill="#B45309"/>
+                        <!-- Face -->
+                        <circle cx="32" cy="38" r="16" fill="#FDBA74"/>
+                        <!-- Eyes -->
+                        <circle cx="26" cy="36" r="2.5" fill="#1E293B"/>
+                        <circle cx="38" cy="36" r="2.5" fill="#1E293B"/>
+                        <circle cx="27" cy="35" r="0.8" fill="#FFF"/>
+                        <circle cx="39" cy="35" r="0.8" fill="#FFF"/>
+                        <!-- Smile -->
+                        <path d="M26 43 Q32 49 38 43" stroke="#9A3412" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Body -->
+                        <rect x="20" y="54" width="24" height="26" rx="8" fill="#0284C7"/>
+                        <!-- Arms -->
+                        <path d="M20 58 L8 46" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M44 58 L56 46" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                    <!-- Treasure Chest -->
+                    <g transform="translate(148, 128)">
+                        <rect x="0" y="12" width="34" height="22" rx="4" fill="#B45309" stroke="#78350F" stroke-width="2"/>
+                        <path d="M0 12 Q17 0 34 12 Z" fill="#D97706" stroke="#78350F" stroke-width="2"/>
+                        <rect x="13" y="10" width="8" height="10" rx="2" fill="#FACC15"/>
+                    </g>
+                </svg>
+            </div>
+
+            <span class="bg-amber-100 text-amber-800 border border-amber-300 text-xs sm:text-sm font-bold px-4 py-1 rounded-full mb-2">
+                🌟 3, 4 සහ 5 ශ්‍රේණි ගණිත වික්‍රමය 🌟
+            </span>
+
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-emerald-900 mb-3">
+                නිධන් දූපතේ ගණිත වික්‍රමය
+            </h2>
+
+            <p class="text-slate-700 text-sm sm:text-base max-w-xl mb-6 leading-relaxed">
+                ආයුබෝවන් පුංචි ගවේෂකයා! නිධන් මාලිගාවට යන ගමනේදී ඔබට අභියෝග 6ක් ජය ගැනීමට තිබෙනවා.
+                <br>
+                <strong class="text-emerald-700">1. ගණිය හැකි කට්ටලයක අවයව සංඛ්‍යාව ආසන්න අගයක් ලෙස නිමානය කිරීම</strong>
+                <br>
+                <strong class="text-sky-700">2. 1000ට අඩු සංඛ්‍යාවක් ආසන්න 10ට සහ ආසන්න 100ට වැටයීම</strong>
+            </p>
+
+            <!-- Character Selector -->
+            <div class="mb-6">
+                <p class="text-xs sm:text-sm font-bold text-slate-600 mb-2">ඔබේ ගවේෂකයා තෝරන්න:</p>
+                <div class="flex items-center justify-center gap-4">
+                    <button id="charBoy" onclick="selectCharacter('boy')" class="game-btn bg-sky-100 border-4 border-sky-500 px-4 py-2 rounded-2xl flex items-center gap-2 font-bold text-sky-900">
+                        <span class="text-2xl">👦🏽</span>
+                        <span>කවිඳු</span>
+                    </button>
+                    <button id="charGirl" onclick="selectCharacter('girl')" class="game-btn bg-pink-50 border-4 border-transparent px-4 py-2 rounded-2xl flex items-center gap-2 font-bold text-pink-900">
+                        <span class="text-2xl">👧🏽</span>
+                        <span>සෙනුරි</span>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="game-btn bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-lg sm:text-xl font-extrabold px-8 py-4 rounded-3xl flex items-center gap-3 animate-pulse-glow">
+                <span>🚀</span>
+                <span>වික්‍රමය අරඹන්න!</span>
+            </button>
+        </section>
+
+        <!-- ==================== 2. ADVENTURE MAP SCREEN ==================== -->
+        <section id="screenMap" class="hidden w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-amber-400 p-4 sm:p-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between mb-4 gap-2">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-900 flex items-center gap-2">
+                        <span>🗺️</span>
+                        <span>නිධන් දූපතේ ගමන් මග</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600">ඊළඟ අදියර තෝරා ගණිත අභියෝගය විසඳන්න!</p>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-300 px-4 py-1.5 rounded-2xl text-xs sm:text-sm font-bold text-emerald-800">
+                    සම්පූර්ණ කළ අදියර: <span id="mapProgressText">0 / 6</span>
+                </div>
+            </div>
+
+            <!-- Interactive SVG Island Map -->
+            <div class="relative w-full rounded-2xl overflow-hidden border-4 border-sky-300 bg-sky-200 shadow-inner">
+                <svg id="islandMapSvg" viewBox="0 0 800 420" class="w-full h-auto block">
+                    <!-- Ocean Waves -->
+                    <rect width="800" height="420" fill="#38BDF8"/>
+                    <path d="M40 60 Q70 50 100 60 T160 60" stroke="#BAE6FD" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M620 80 Q650 70 680 80 T740 80" stroke="#BAE6FD" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M80 350 Q110 340 140 350 T200 350" stroke="#BAE6FD" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M600 360 Q630 350 660 360 T720 360" stroke="#BAE6FD" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+                    <!-- Sandy Beach & Main Island -->
+                    <path d="M110 210 C90 110, 230 50, 400 65 C570 80, 710 110, 695 220 C680 330, 560 375, 400 365 C240 355, 130 310, 110 210 Z" fill="#FDE68A"/>
+                    <path d="M135 210 C120 125, 240 70, 400 82 C555 95, 680 125, 670 218 C655 315, 545 352, 400 345 C250 338, 150 295, 135 210 Z" fill="#4ADE80"/>
+
+                    <!-- Decorative River & Mountains -->
+                    <path d="M360 80 Q395 165 350 230 T390 348" stroke="#0EA5E9" stroke-width="18" fill="none" stroke-linecap="round"/>
+                    <!-- Mountains -->
+                    <polygon points="480,145 530,75 580,145" fill="#94A3B8"/>
+                    <polygon points="512,100 530,75 548,100" fill="#F8FAFC"/>
+                    <polygon points="545,155 585,95 625,155" fill="#64748B"/>
+                    <polygon points="571,115 585,95 599,115" fill="#F8FAFC"/>
+
+                    <!-- Trees -->
+                    <g fill="#15803D">
+                        <circle cx="195" cy="140" r="18"/>
+                        <circle cx="215" cy="148" r="15"/>
+                        <circle cx="260" cy="295" r="20"/>
+                        <circle cx="470" cy="290" r="18"/>
+                    </g>
+
+                    <!-- Dotted Adventure Trail -->
+                    <path d="M185 235 Q245 175 295 155 T415 160 T445 265 T565 250 T615 165"
+                          stroke="#92400E" stroke-width="6" stroke-dasharray="10 10" fill="none" stroke-linecap="round"/>
+
+                    <!-- Stage Nodes Container (Populated dynamically by JS) -->
+                    <g id="mapNodesGroup"></g>
+
+                    <!-- Explorer Avatar Marker on Map -->
+                    <g id="mapAvatarMarker" transform="translate(185, 200)" class="transition-all duration-700">
+                        <circle cx="0" cy="-18" r="20" fill="#FFF" stroke="#F59E0B" stroke-width="3"/>
+                        <text id="mapAvatarEmoji" x="0" y="-11" font-size="22" text-anchor="middle">👦🏽</text>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Stage Cards Legend / Quick Select -->
+            <div id="stageListGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-4">
+                <!-- Filled via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== 3. CHALLENGE / GAMEPLAY SCREEN ==================== -->
+        <section id="screenPlay" class="hidden w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-sky-400 p-4 sm:p-6 flex flex-col">
+            <!-- Stage Header & Question Progress -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span id="stageIcon" class="text-2xl sm:text-3xl bg-amber-100 p-2 rounded-2xl">🥭</span>
+                    <div>
+                        <span id="stageBadge" class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">අදියර 1</span>
+                        <h2 id="stageTitle" class="text-lg sm:text-xl font-extrabold text-slate-800">අඹ වත්තේ නිමානය</h2>
+                    </div>
+                </div>
+
+                <!-- Question Dots (e.g., 3 questions per stage) -->
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-500">ප්‍රශ්නය:</span>
+                    <div id="questionDots" class="flex items-center gap-1.5">
+                        <!-- Dots generated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Prompt Box -->
+            <div class="my-3 bg-gradient-to-r from-amber-50 to-yellow-50 border-2 border-amber-300 rounded-2xl p-3 sm:p-4 flex items-center gap-3">
+                <div id="playAvatarBox" class="text-3xl sm:text-4xl bg-white p-2 rounded-2xl shadow-sm border border-amber-200 shrink-0">
+                    👦🏽
+                </div>
+                <div>
+                    <p id="questionInstruction" class="text-base sm:text-lg font-extrabold text-slate-800 leading-snug">
+                        පහත කූඩයේ ඇති අඹ ගෙඩි සංඛ්‍යාව ආසන්න අගයක් ලෙස නිමානය කරන්න.
+                    </p>
+                    <p id="questionSubHint" class="text-xs sm:text-sm text-amber-800 font-semibold mt-0.5">
+                        💡 ඉඟිය: වම් පස ඇති 10ක කණ්ඩායම සමඟ සසඳා බලන්න!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Visual Workspace (Estimation Canvas/SVG OR Number Line SVG) -->
+            <div id="visualArena" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl p-3 sm:p-4 min-h-[210px] sm:min-h-[240px] flex flex-col items-center justify-center relative overflow-hidden">
+                <!-- Dynamic Visual Content Injected Here -->
+            </div>
+
+            <!-- Multiple Choice Answer Buttons -->
+            <div id="optionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+                <!-- 4 Answer Buttons Generated via JS -->
+            </div>
+
+            <!-- Educational Feedback & Next Button Panel -->
+            <div id="feedbackPanel" class="hidden mt-4 rounded-2xl p-4 border-2 flex flex-col sm:flex-row items-center justify-between gap-3 transition-all">
+                <div class="flex items-start gap-3">
+                    <span id="feedbackIcon" class="text-3xl">🎉</span>
+                    <div>
+                        <h3 id="feedbackTitle" class="font-extrabold text-base sm:text-lg">නිවැරදියි! අපූරුයි!</h3>
+                        <p id="feedbackExplanation" class="text-xs sm:text-sm font-medium mt-0.5"></p>
+                    </div>
+                </div>
+                <button id="btnNextQuestion" onclick="nextQuestion()" class="game-btn bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-6 py-3 rounded-2xl text-sm sm:text-base shrink-0 flex items-center gap-2">
+                    <span>ඊළඟට</span>
+                    <span>➡️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 4. STAGE COMPLETE / VICTORY / GAME OVER MODAL ==================== -->
+        <section id="screenResult" class="hidden w-full bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-amber-400 p-6 sm:p-10 text-center flex flex-col items-center">
+            <div id="resultBadgeEmoji" class="text-6xl sm:text-7xl mb-3 animate-bounce">🏆</div>
+            <h2 id="resultTitle" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mb-2">
+                අදියර ජයගත්තා!
+            </h2>
+            <p id="resultMessage" class="text-slate-700 text-sm sm:text-base max-w-lg mb-5">
+                ඔබ ඉතා දක්ෂ ලෙස ගණිත අභියෝගය සම්පූර්ණ කළා!
+            </p>
+
+            <!-- Summary Stats Card -->
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-6 py-4 mb-6 flex items-center justify-center gap-6 sm:gap-10">
+                <div>
+                    <p class="text-xs text-amber-800 font-bold">මුළු මැණික්</p>
+                    <p class="text-2xl font-extrabold text-amber-600">💎 <span id="resultScore">0</span></p>
+                </div>
+                <div class="h-10 w-0.5 bg-amber-200"></div>
+                <div>
+                    <p class="text-xs text-emerald-800 font-bold">සම්පූර්ණ අදියර</p>
+                    <p class="text-2xl font-extrabold text-emerald-600">⭐ <span id="resultStages">1/6</span></p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="btnResultPrimary" onclick="handleResultPrimaryAction()" class="game-btn bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-extrabold px-7 py-3.5 rounded-2xl text-base sm:text-lg flex items-center gap-2">
+                    <span>🗺️</span>
+                    <span>සිතියමට යන්න</span>
+                </button>
+                <button onclick="resetFullGame()" class="game-btn bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-5 py-3.5 rounded-2xl text-sm sm:text-base">
+                    🔄 මුල සිට අරඹන්න
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="w-full max-w-4xl text-center text-white/90 text-xs font-semibold mt-3 pb-1 drop-shadow">
+        ගණිය හැකි කට්ටලයක අවයව නිමානය කිරීම සහ 1000ට අඩු සංඛ්‍යා ආසන්න 10ට / 100ට වැටයීම • අන්තර්ක්‍රියාකාරී ගණිත ක්‍රීඩාව
+    </footer>
+
+    <!-- JAVASCRIPT GAME ENGINE & AUDIO SYNTHESIZER -->
+    <script>
+        /* =========================================================================
+           1. WEB AUDIO API SOUND ENGINE (Offline-Safe Procedural Music & SFX)
+           ========================================================================= */
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.isMuted = false;
+                this.bgmInterval = null;
+                this.bgmStep = 0;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggleMute() {
+                this.isMuted = !this.isMuted;
+                const btn = document.getElementById('btnToggleSound');
+                btn.textContent = this.isMuted ? '🔇' : '🔊';
+                if (this.isMuted) {
+                    this.stopBGM();
+                } else {
+                    this.init();
+                    this.playClick();
+                    this.startBGM();
+                }
+            }
+
+            playTone(freq, type = 'sine', duration = 0.2, volume = 0.15, delay = 0) {
+                if (this.isMuted) return;
+                this.init();
+                const now = this.ctx.currentTime + delay;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            }
+
+            playClick() {
+                this.playTone(520, 'triangle', 0.09, 0.14);
+            }
+
+            playCorrect() {
+                // Cheerful rising arpeggio
+                this.playTone(523.25, 'sine', 0.18, 0.18, 0);      // C5
+                this.playTone(659.25, 'sine', 0.18, 0.18, 0.09);   // E5
+                this.playTone(783.99, 'sine', 0.18, 0.18, 0.18);   // G5
+                this.playTone(1046.50, 'triangle', 0.35, 0.22, 0.27); // C6
+            }
+
+            playWrong() {
+                // Gentle low boing
+                this.playTone(240, 'sawtooth', 0.22, 0.12, 0);
+                this.playTone(185, 'sawtooth', 0.30, 0.12, 0.15);
+            }
+
+            playStageWin() {
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                const times = [0, 0.12, 0.24, 0.36, 0.52, 0.66];
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', 0.28, 0.2, times[i]);
+                });
+            }
+
+            startBGM() {
+                if (this.isMuted || this.bgmInterval) return;
+                this.init();
+                // Gentle tropical marimba-like pentatonic adventure loop
+                const melody = [
+                    261.63, 329.63, 392.00, 329.63,
+                    293.66, 349.23, 440.00, 349.23,
+                    329.63, 392.00, 523.25, 392.00,
+                    293.66, 392.00, 329.63, 261.63
+                ];
+                this.bgmInterval = setInterval(() => {
+                    if (this.isMuted) return;
+                    const freq = melody[this.bgmStep % melody.length];
+                    this.playTone(freq, 'sine', 0.25, 0.035);
+                    this.bgmStep++;
+                }, 480);
+            }
+
+            stopBGM() {
+                if (this.bgmInterval) {
+                    clearInterval(this.bgmInterval);
+                    this.bgmInterval = null;
+                }
+            }
+        }
+
+        const sound = new SoundEngine();
+
+        function toggleAudio() {
+            sound.toggleMute();
+        }
+
+        /* =========================================================================
+           2. PARTICLE CONFETTI SYSTEM
+           ========================================================================= */
+        const particleCanvas = document.getElementById('particleCanvas');
+        const pCtx = particleCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeParticleCanvas() {
+            particleCanvas.width = window.innerWidth;
+            particleCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeParticleCanvas);
+        resizeParticleCanvas();
+
+        function spawnConfetti(count = 45) {
+            const colors = ['#FACC15', '#10B981', '#38BDF8', '#F43F5E', '#A855F7', '#FB923C'];
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: window.innerWidth * (0.25 + Math.random() * 0.5),
+                    y: window.innerHeight * 0.45,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: -Math.random() * 11 - 3,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    rot: Math.random() * 360
+                });
+            }
+        }
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.35; // gravity
+                p.alpha -= 0.015;
+                p.rot += 6;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                pCtx.save();
+                pCtx.globalAlpha = p.alpha;
+                pCtx.translate(p.x, p.y);
+                pCtx.rotate((p.rot * Math.PI) / 180);
+                pCtx.fillStyle = p.color;
+                pCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                pCtx.restore();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        window.onload = function () {
+            animateParticles();
+        };
+
+        /* =========================================================================
+           3. GAME DATA & CURRICULUM STAGES (SINHALA)
+           ========================================================================= */
+        const STAGES = [
+            {
+                id: 1,
+                title: "අඹ වත්තේ නිමානය",
+                shortTitle: "1. අඹ වත්ත",
+                topic: "නිමානය කිරීම",
+                type: "estimate",
+                icon: "🥭",
+                x: 185,
+                y: 235,
+                questionsCount: 3,
+                itemConfigs: [
+                    { name: "අඹ ගෙඩි", emoji: "🥭", refCount: 10, bg: "#FEF3C7", border: "#F59E0B" },
+                    { name: "දොඩම් ගෙඩි", emoji: "🍊", refCount: 10, bg: "#FFEDD5", border: "#EA580C" },
+                    { name: "කෙසෙල් ඇවරි", emoji: "🍌", refCount: 10, bg: "#FEF9C3", border: "#CA8A04" }
+                ]
+            },
+            {
+                id: 2,
+                title: "ගල් පාලම - ආසන්න 10ට",
+                shortTitle: "2. ගල් පාලම",
+                topic: "ආසන්න 10ට වැටයීම",
+                type: "round10",
+                icon: "🪨",
+                x: 285,
+                y: 155,
+                questionsCount: 3
+            },
+            {
+                id: 3,
+                title: "මැණික් ගුහාවේ නිමානය",
+                shortTitle: "3. මැණික් ගුහාව",
+                topic: "නිමානය කිරීම",
+                type: "estimate",
+                icon: "💎",
+                x: 415,
+                y: 160,
+                questionsCount: 3,
+                itemConfigs: [
+                    { name: "නිල් මැණික්", emoji: "💎", refCount: 10, bg: "#E0F2FE", border: "#0284C7" },
+                    { name: "රන් කාසි", emoji: "🪙", refCount: 10, bg: "#FEF3C7", border: "#D97706" },
+                    { name: "මුතු ඇට", emoji: "🔮", refCount: 10, bg: "#F3E8FF", border: "#9333EA" }
+                ]
+            },
+            {
+                id: 4,
+                title: "ගංගා තරණය - ආසන්න 100ට",
+                shortTitle: "4. ගංගා තරණය",
+                topic: "ආසන්න 100ට වැටයීම",
+                type: "round100",
+                icon: "⛵",
+                x: 445,
+                y: 265,
+                questionsCount: 3
+            },
+            {
+                id: 5,
+                title: "තරු කඳු මුදුන",
+                shortTitle: "5. තරු කන්ද",
+                topic: "ආසන්න 10ට සහ 100ට",
+                type: "mixed_round",
+                icon: "⭐",
+                x: 565,
+                y: 250,
+                questionsCount: 4
+            },
+            {
+                id: 6,
+                title: "නිධන් මාලිගාව (අවසන් අභියෝගය)",
+                shortTitle: "6. නිධන් මාලිගාව",
+                topic: "සියලු කුසලතා",
+                type: "boss_mixed",
+                icon: "👑",
+                x: 615,
+                y: 160,
+                questionsCount: 4
+            }
+        ];
+
+        /* =========================================================================
+           4. GAME STATE
+           ========================================================================= */
+        let gameState = {
+            character: 'boy', // 'boy' or 'girl'
+            score: 0,
+            hearts: 3,
+            maxHearts: 3,
+            unlockedStage: 1,
+            completedStages: [],
+            currentStageId: 1,
+            currentQuestionIndex: 0,
+            stageQuestions: [],
+            answeredCurrent: false,
+            lastOutcome: 'stage_win' // 'stage_win', 'game_win', 'game_over'
+        };
+
+        function getAvatarEmoji() {
+            return gameState.character === 'boy' ? '👦🏽' : '👧🏽';
+        }
+
+        function selectCharacter(charType) {
+            sound.playClick();
+            gameState.character = charType;
+            const boyBtn = document.getElementById('charBoy');
+            const girlBtn = document.getElementById('charGirl');
+
+            if (charType === 'boy') {
+                boyBtn.className = "game-btn bg-sky-100 border-4 border-sky-500 px-4 py-2 rounded-2xl flex items-center gap-2 font-bold text-sky-900";
+                girlBtn.className = "game-btn bg-pink-50 border-4 border-transparent px-4 py-2 rounded-2xl flex items-center gap-2 font-bold text-pink-900";
+            } else {
+                girlBtn.className = "game-btn bg-pink-100 border-4 border-pink-500 px-4 py-2 rounded-2xl flex items-center gap-2 font-bold text-pink-900";
+                boyBtn.className = "game-btn bg-sky-50 border-4 border-transparent px-4 py-2 rounded-2xl flex items-center gap-2 font-bold text-sky-900";
+            }
+        }
+
+        function updateHUD() {
+            document.getElementById('scoreDisplay').textContent = gameState.score;
+            let heartsStr = '';
+            for (let i = 0; i < gameState.maxHearts; i++) {
+                heartsStr += i < gameState.hearts ? '❤️' : '🤍';
+            }
+            document.getElementById('heartsDisplay').textContent = heartsStr;
+            document.getElementById('mapAvatarEmoji').textContent = getAvatarEmoji();
+            document.getElementById('playAvatarBox').textContent = getAvatarEmoji();
+        }
+
+        function showScreen(screenName) {
+            ['screenStart', 'screenMap', 'screenPlay', 'screenResult'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+
+            const backBtn = document.getElementById('btnBackToMap');
+            if (screenName === 'play') {
+                backBtn.classList.remove('hidden');
+            } else {
+                backBtn.classList.add('hidden');
+            }
+
+            if (screenName === 'start') {
+                document.getElementById('screenStart').classList.remove('hidden');
+            } else if (screenName === 'map') {
+                renderMap();
+                document.getElementById('screenMap').classList.remove('hidden');
+            } else if (screenName === 'play') {
+                document.getElementById('screenPlay').classList.remove('hidden');
+            } else if (screenName === 'result') {
+                document.getElementById('screenResult').classList.remove('hidden');
+            }
+        }
+
+        function startGame() {
+            sound.init();
+            sound.playClick();
+            sound.startBGM();
+            updateHUD();
+            showScreen('map');
+        }
+
+        function resetFullGame() {
+            sound.playClick();
+            gameState.score = 0;
+            gameState.hearts = 3;
+            gameState.unlockedStage = 1;
+            gameState.completedStages = [];
+            gameState.currentStageId = 1;
+            updateHUD();
+            showScreen('map');
+        }
+
+        /* =========================================================================
+           5. ADVENTURE MAP RENDERING
+           ========================================================================= */
+        function renderMap() {
+            document.getElementById('mapProgressText').textContent = `${gameState.completedStages.length} / ${STAGES.length}`;
+            const nodesGroup = document.getElementById('mapNodesGroup');
+            const stageGrid = document.getElementById('stageListGrid');
+            nodesGroup.innerHTML = '';
+            stageGrid.innerHTML = '';
+
+            STAGES.forEach(stage => {
+                const isCompleted = gameState.completedStages.includes(stage.id);
+                const isUnlocked = stage.id <= gameState.unlockedStage;
+
+                // 1. SVG Map Node
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.setAttribute('transform', `translate(${stage.x}, ${stage.y})`);
+                g.style.cursor = isUnlocked ? 'pointer' : 'not-allowed';
+
+                const circleColor = isCompleted ? '#10B981' : (isUnlocked ? '#F59E0B' : '#94A3B8');
+                const strokeColor = isCompleted ? '#065F46' : (isUnlocked ? '#B45309' : '#475569');
+
+                g.innerHTML = `
+                    <circle cx="0" cy="4" r="26" fill="rgba(0,0,0,0.2)"/>
+                    <circle cx="0" cy="0" r="26" fill="${circleColor}" stroke="${strokeColor}" stroke-width="4"/>
+                    <text x="0" y="7" font-size="22" text-anchor="middle">${isUnlocked ? stage.icon : '🔒'}</text>
+                    <rect x="-52" y="30" width="104" height="22" rx="11" fill="white" stroke="${strokeColor}" stroke-width="2"/>
+                    <text x="0" y="45" font-size="11" font-weight="bold" fill="#1E293B" text-anchor="middle">${stage.shortTitle}</text>
+                    ${isCompleted ? '<text x="20" y="-16" font-size="16">✅</text>' : ''}
+                `;
+
+                if (isUnlocked) {
+                    g.addEventListener('click', () => enterStage(stage.id));
+                }
+                nodesGroup.appendChild(g);
+
+                // 2. Stage Card below Map
+                const card = document.createElement('button');
+                card.disabled = !isUnlocked;
+                card.onclick = () => enterStage(stage.id);
+                card.className = `game-btn p-3 rounded-2xl border-2 text-left flex items-center gap-2.5 ${
+                    isCompleted
+                        ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+                        : isUnlocked
+                            ? 'bg-amber-50 border-amber-400 text-amber-950 ring-2 ring-amber-300'
+                            : 'bg-slate-100 border-slate-300 text-slate-400'
+                }`;
+
+                card.innerHTML = `
+                    <span class="text-2xl shrink-0">${isUnlocked ? stage.icon : '🔒'}</span>
+                    <div class="min-w-0">
+                        <div class="font-extrabold text-xs sm:text-sm truncate">${stage.shortTitle}</div>
+                        <div class="text-[11px] font-semibold opacity-80 truncate">${stage.topic}</div>
+                    </div>
+                    <span class="ml-auto text-sm">${isCompleted ? '⭐' : (isUnlocked ? '▶️' : '')}</span>
+                `;
+                stageGrid.appendChild(card);
+            });
+
+            // Position Avatar Marker on the latest unlocked stage
+            const activeStage = STAGES.find(s => s.id === gameState.unlockedStage) || STAGES[STAGES.length - 1];
+            const avatarMarker = document.getElementById('mapAvatarMarker');
+            avatarMarker.setAttribute('transform', `translate(${activeStage.x}, ${activeStage.y - 26})`);
+        }
+
+        /* =========================================================================
+           6. QUESTION GENERATOR (ESTIMATION & ROUNDING < 1000)
+           ========================================================================= */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function generateEstimationQuestion(stage, qIndex) {
+            const configs = stage.itemConfigs || [
+                { name: "තරු", emoji: "⭐", refCount: 10, bg: "#FEF9C3", border: "#EAB308" },
+                { name: "මල්", emoji: "🌺", refCount: 10, bg: "#FCE7F3", border: "#EC4899" }
+            ];
+            const itemCfg = configs[qIndex % configs.length];
+
+            // Pick a clean approximate target between 20 and 80 (e.g., 20, 30, 40, 50, 60)
+            const possibleTargets = [20, 30, 40, 50, 60];
+            const approxAnswer = possibleTargets[Math.floor(Math.random() * possibleTargets.length)];
+            // Actual count is within +/- 2 of the multiple of 10 so estimation makes clear visual sense
+            const offset = Math.floor(Math.random() * 5) - 2; // -2 to +2
+            const actualCount = approxAnswer + offset;
+
+            // Generate 3 distinct plausible multiple-of-10 distractors
+            const distractors = new Set([approxAnswer]);
+            while (distractors.size < 4) {
+                const candidate = (Math.floor(Math.random() * 8) + 1) * 10; // 10 to 80
+                if (Math.abs(candidate - approxAnswer) >= 10) {
+                    distractors.add(candidate);
+                }
+            }
+
+            return {
+                mode: 'estimate',
+                itemCfg,
+                refCount: 10,
+                actualCount,
+                correctAnswer: approxAnswer,
+                options: shuffleArray(Array.from(distractors)),
+                instruction: `කූඩය තුළ ඇති ${itemCfg.name} සංඛ්‍යාව ආසන්න අගයක් ලෙස නිමානය කරන්න.`,
+                subHint: `💡 වම් පස ඇති 10ක කණ්ඩායම දෙස බලා මුළු ගණන කීයක් පමණ වේදැයි සිතන්න.`,
+                explanation: `මෙහි ${itemCfg.name} ${actualCount}ක් ඇත. 10ක කණ්ඩායම් ${Math.round(actualCount / 10)}ක් පමණ ඇති බැවින් ආසන්න අගය ${approxAnswer}කි!`
+            };
+        }
+
+        function generateRoundingQuestion(roundTo) {
+            // Generate a 3-digit number < 1000 (112 to 988) avoiding exact multiples
+            let num;
+            do {
+                num = Math.floor(Math.random() * 870) + 112;
+            } while (num % roundTo === 0);
+
+            const lowerBound = Math.floor(num / roundTo) * roundTo;
+            const upperBound = lowerBound + roundTo;
+            const midpoint = lowerBound + roundTo / 2;
+
+            const correctAnswer = Math.round(num / roundTo) * roundTo;
+
+            // Build 4 smart options
+            const optionsSet = new Set([lowerBound, upperBound]);
+            if (roundTo === 10) {
+                optionsSet.add(lowerBound - 10 > 0 ? lowerBound - 10 : upperBound + 10);
+                optionsSet.add(upperBound + 10 < 1000 ? upperBound + 10 : lowerBound - 20);
+            } else {
+                optionsSet.add(lowerBound - 100 >= 0 ? lowerBound - 100 : upperBound + 100);
+                optionsSet.add(upperBound + 100 <= 1000 ? upperBound + 100 : lowerBound - 200);
+            }
+
+            const onesDigit = num % 10;
+            const tensDigit = Math.floor((num % 100) / 10);
+
+            let explanation = '';
+            if (roundTo === 10) {
+                explanation = `${num} යන සංඛ්‍යාව ${lowerBound} සහ ${upperBound} අතර පිහිටයි. එකස්ථානයේ අංකය ${onesDigit} බැවින් (${onesDigit >= 5 ? '5 හෝ ඊට වැඩි නිසා ඉහළට' : '5ට අඩු නිසා පහළට'}) ආසන්න 10ට වැටයූ විට පිළිතුර ${correctAnswer} වේ.`;
+            } else {
+                explanation = `${num} යන සංඛ්‍යාව ${lowerBound} සහ ${upperBound} අතර පිහිටයි. දශකස්ථානයේ අංකය ${tensDigit} බැවින් (${tensDigit >= 5 ? '5 හෝ ඊට වැඩි නිසා ඉහළට' : '5ට අඩු නිසා පහළට'}) ආසන්න 100ට වැටයූ විට පිළිතුර ${correctAnswer} වේ.`;
+            }
+
+            return {
+                mode: roundTo === 10 ? 'round10' : 'round100',
+                number: num,
+                roundTo,
+                lowerBound,
+                upperBound,
+                midpoint,
+                correctAnswer,
+                options: shuffleArray(Array.from(optionsSet)).slice(0, 4),
+                instruction: `${num} යන සංඛ්‍යාව ආසන්න ${roundTo}ට වටයන්න.`,
+                subHint: roundTo === 10
+                    ? `💡 එකස්ථානයේ අංකය 5ට අඩු නම් පහළ 10ටත්, 5 හෝ වැඩි නම් ඉහළ 10ටත් වටයන්න.`
+                    : `💡 දශකස්ථානයේ අංකය 5ට අඩු නම් පහළ 100ටත්, 5 හෝ වැඩි නම් ඉහළ 100ටත් වටයන්න.`,
+                explanation
+            };
+        }
+
+        function buildQuestionsForStage(stage) {
+            const list = [];
+            for (let i = 0; i < stage.questionsCount; i++) {
+                if (stage.type === 'estimate') {
+                    list.push(generateEstimationQuestion(stage, i));
+                } else if (stage.type === 'round10') {
+                    list.push(generateRoundingQuestion(10));
+                } else if (stage.type === 'round100') {
+                    list.push(generateRoundingQuestion(100));
+                } else if (stage.type === 'mixed_round') {
+                    list.push(generateRoundingQuestion(i % 2 === 0 ? 10 : 100));
+                } else if (stage.type === 'boss_mixed') {
+                    if (i === 0) list.push(generateEstimationQuestion(stage, 0));
+                    else if (i === 1) list.push(generateRoundingQuestion(10));
+                    else if (i === 2) list.push(generateRoundingQuestion(100));
+                    else list.push(generateEstimationQuestion(stage, 1));
+                }
+            }
+            return list;
+        }
+
+        /* =========================================================================
+           7. GAMEPLAY & VISUAL RENDERING (ESTIMATION JAR + NUMBER LINE)
+           ========================================================================= */
+        function enterStage(stageId) {
+            sound.playClick();
+            const stage = STAGES.find(s => s.id === stageId);
+            if (!stage) return;
+
+            gameState.currentStageId = stageId;
+            gameState.currentQuestionIndex = 0;
+            gameState.stageQuestions = buildQuestionsForStage(stage);
+            gameState.answeredCurrent = false;
+
+            document.getElementById('stageIcon').textContent = stage.icon;
+            document.getElementById('stageBadge').textContent = `අදියර ${stage.id}`;
+            document.getElementById('stageTitle').textContent = stage.title;
+
+            showScreen('play');
+            renderCurrentQuestion();
+        }
+
+        function renderQuestionDots() {
+            const dotsEl = document.getElementById('questionDots');
+            dotsEl.innerHTML = '';
+            gameState.stageQuestions.forEach((_, idx) => {
+                const dot = document.createElement('span');
+                if (idx < gameState.currentQuestionIndex) {
+                    dot.className = 'w-4 h-4 rounded-full bg-emerald-500 border-2 border-emerald-700 inline-block';
+                } else if (idx === gameState.currentQuestionIndex) {
+                    dot.className = 'w-5 h-5 rounded-full bg-amber-400 border-2 border-amber-700 inline-block animate-pulse';
+                } else {
+                    dot.className = 'w-4 h-4 rounded-full bg-slate-200 border-2 border-slate-300 inline-block';
+                }
+                dotsEl.appendChild(dot);
+            });
+        }
+
+        function renderCurrentQuestion() {
+            gameState.answeredCurrent = false;
+            const q = gameState.stageQuestions[gameState.currentQuestionIndex];
+            renderQuestionDots();
+
+            document.getElementById('questionInstruction').textContent = q.instruction;
+            document.getElementById('questionSubHint').textContent = q.subHint;
+
+            // Hide feedback panel
+            const feedbackPanel = document.getElementById('feedbackPanel');
+            feedbackPanel.classList.add('hidden');
+
+            const arena = document.getElementById('visualArena');
+            arena.innerHTML = '';
+
+            if (q.mode === 'estimate') {
+                renderEstimationArena(arena, q, false);
+            } else {
+                renderNumberLineArena(arena, q, false);
+            }
+
+            // Render Answer Option Buttons
+            const optionsDiv = document.getElementById('optionsContainer');
+            optionsDiv.innerHTML = '';
+            q.options.forEach(optVal => {
+                const btn = document.createElement('button');
+                btn.className = 'game-btn bg-white hover:bg-sky-50 border-4 border-sky-400 text-slate-800 font-extrabold text-xl sm:text-2xl py-3.5 px-4 rounded-2xl shadow-md';
+                btn.textContent = q.mode === 'estimate' ? `${optVal} ක් පමණ` : `${optVal}`;
+                btn.onclick = () => submitAnswer(optVal, btn);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        // Visual Estimation Box: Left = Benchmark 10 items, Right = Mystery Basket of N items
+        function renderEstimationArena(container, q, revealGrouped) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'w-full grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch';
+
+            // Left: Reference Benchmark (10 items)
+            const refBox = document.createElement('div');
+            refBox.className = 'md:col-span-4 bg-white border-2 border-emerald-400 rounded-2xl p-3 flex flex-col items-center justify-between shadow-sm';
+            let refIconsHtml = '<div class="grid grid-cols-5 gap-1.5 my-2">';
+            for (let i = 0; i < 10; i++) {
+                refIconsHtml += `<span class="text-xl sm:text-2xl">${q.itemCfg.emoji}</span>`;
+            }
+            refIconsHtml += '</div>';
+
+            refBox.innerHTML = `
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                    📏 මිනුම් කණ්ඩායම (10ක්)
+                </span>
+                ${refIconsHtml}
+                <p class="text-xs font-bold text-slate-600 text-center">මෙහි ${q.itemCfg.name} 10ක් ඇත</p>
+            `;
+
+            // Right: Target Basket to Estimate
+            const targetBox = document.createElement('div');
+            targetBox.style.backgroundColor = q.itemCfg.bg;
+            targetBox.style.borderColor = q.itemCfg.border;
+            targetBox.className = 'md:col-span-8 border-4 rounded-2xl p-3 flex flex-col items-center justify-between shadow-inner relative';
+
+            let itemsHtml = '';
+            if (!revealGrouped) {
+                // Scattered natural cluster before answering
+                itemsHtml = '<div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 my-2 max-w-md">';
+                for (let i = 0; i < q.actualCount; i++) {
+                    const rot = ((i * 37) % 30) - 15;
+                    itemsHtml += `<span style="transform: rotate(${rot}deg);" class="text-xl sm:text-2xl inline-block transition-transform">${q.itemCfg.emoji}</span>`;
+                }
+                itemsHtml += '</div>';
+            } else {
+                // Grouped into clusters of 10 after answering so student visually learns why!
+                itemsHtml = '<div class="flex flex-wrap items-center justify-center gap-2 my-2">';
+                let remaining = q.actualCount;
+                let groupIdx = 1;
+                while (remaining > 0) {
+                    const take = Math.min(10, remaining);
+                    remaining -= take;
+                    let groupContent = '';
+                    for (let k = 0; k < take; k++) {
+                        groupContent += `<span class="text-base sm:text-lg">${q.itemCfg.emoji}</span>`;
+                    }
+                    itemsHtml += `
+                        <div class="bg-white/90 border-2 border-emerald-500 rounded-xl px-2 py-1 flex flex-col items-center">
+                            <div class="grid grid-cols-5 gap-0.5">${groupContent}</div>
+                            <span class="text-[10px] font-extrabold text-emerald-700">${take}</span>
+                        </div>
+                    `;
+                    groupIdx++;
+                }
+                itemsHtml += '</div>';
+            }
+
+            targetBox.innerHTML = `
+                <span class="bg-white/90 text-slate-800 text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">
+                    🧺 නිමානය කළ යුතු කූඩය ${revealGrouped ? `(සැබෑ ගණන: ${q.actualCount})` : ''}
+                </span>
+                ${itemsHtml}
+                <p class="text-xs font-bold text-slate-700">
+                    ${revealGrouped ? `10ක කණ්ඩායම් බවට වෙන් කළ විට ආසන්න අගය ${q.correctAnswer} බව පැහැදිලිය!` : 'මෙහි ඇති මුළු ගණන කීයට ආසන්න ද?'}
+                </p>
+            `;
+
+            wrapper.appendChild(refBox);
+            wrapper.appendChild(targetBox);
+            container.appendChild(wrapper);
+        }
+
+        // Visual Number Line SVG for Rounding to Nearest 10 or 100
+        function renderNumberLineArena(container, q, revealMarker) {
+            const ratio = (q.number - q.lowerBound) / q.roundTo; // 0.0 to 1.0
+            const startX = 90;
+            const endX = 510;
+            const widthX = endX - startX;
+            const midX = startX + widthX * 0.5;
+            const markerX = startX + widthX * ratio;
+            const targetX = q.correctAnswer === q.lowerBound ? startX : endX;
+
+            const svgHtml = `
+                <div class="w-full flex flex-col items-center">
+                    <div class="mb-2 flex items-center gap-2">
+                        <span class="bg-sky-100 text-sky-900 border border-sky-300 text-xs sm:text-sm font-extrabold px-4 py-1 rounded-full">
+                            🎯 ඉලක්ක සංඛ්‍යාව: <span class="text-lg text-rose-600">${q.number}</span> (ආසන්න ${q.roundTo}ට)
+                        </span>
+                    </div>
+                    <svg viewBox="0 0 600 165" class="w-full max-w-xl h-auto overflow-visible">
+                        <!-- Curved Jump Arc when revealed -->
+                        ${revealMarker ? `
+                            <path d="M ${markerX} 68 Q ${(markerX + targetX) / 2} 15 ${targetX} 75"
+                                  stroke="#10B981" stroke-width="4" stroke-dasharray="6 4" fill="none"/>
+                        ` : ''}
+
+                        <!-- Main Number Line -->
+                        <line x1="${startX}" y1="95" x2="${endX}" y2="95" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+
+                        <!-- Minor Ticks -->
+                        ${[0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9].map(t => `
+                            <line x1="${startX + widthX * t}" y1="88" x2="${startX + widthX * t}" y2="102" stroke="#94A3B8" stroke-width="2"/>
+                        `).join('')}
+
+                        <!-- Midpoint Tick -->
+                        <line x1="${midX}" y1="80" x2="${midX}" y2="110" stroke="#F59E0B" stroke-width="4"/>
+                        <text x="${midX}" y="128" font-size="13" font-weight="bold" fill="#B45309" text-anchor="middle">${q.midpoint}</text>
+                        <text x="${midX}" y="143" font-size="10" font-weight="bold" fill="#D97706" text-anchor="middle">(මැද අගය)</text>
+
+                        <!-- Lower Bound Endpoint -->
+                        <circle cx="${startX}" cy="95" r="14" fill="${revealMarker && q.correctAnswer === q.lowerBound ? '#10B981' : '#0284C7'}" stroke="#FFF" stroke-width="3"/>
+                        <text x="${startX}" y="132" font-size="18" font-weight="800" fill="#0F172A" text-anchor="middle">${q.lowerBound}</text>
+
+                        <!-- Upper Bound Endpoint -->
+                        <circle cx="${endX}" cy="95" r="14" fill="${revealMarker && q.correctAnswer === q.upperBound ? '#10B981' : '#0284C7'}" stroke="#FFF" stroke-width="3"/>
+                        <text x="${endX}" y="132" font-size="18" font-weight="800" fill="#0F172A" text-anchor="middle">${q.upperBound}</text>
+
+                        <!-- Target Number Pin -->
+                        <g transform="translate(${markerX}, 68)">
+                            <rect x="-28" y="-34" width="56" height="26" rx="8" fill="#F43F5E"/>
+                            <text x="0" y="-16" font-size="15" font-weight="800" fill="#FFF" text-anchor="middle">${q.number}</text>
+                            <polygon points="-6,-8 6,-8 0,4" fill="#F43F5E"/>
+                            <circle cx="0" cy="27" r="7" fill="#F43F5E" stroke="#FFF" stroke-width="2"/>
+                        </g>
+                    </svg>
+                </div>
+            `;
+            container.innerHTML = svgHtml;
+        }
+
+        function submitAnswer(selectedValue, clickedBtn) {
+            if (gameState.answeredCurrent) return;
+            gameState.answeredCurrent = true;
+
+            const q = gameState.stageQuestions[gameState.currentQuestionIndex];
+            const isCorrect = selectedValue === q.correctAnswer;
+
+            // Disable all option buttons and highlight correct/wrong
+            const allBtns = document.getElementById('optionsContainer').querySelectorAll('button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                const btnVal = parseInt(btn.textContent, 10);
+                if (btnVal === q.correctAnswer) {
+                    btn.className = 'game-btn bg-emerald-500 border-4 border-emerald-700 text-white font-extrabold text-xl sm:text-2xl py-3.5 px-4 rounded-2xl shadow-md';
+                }
+            });
+
+            // Re-render visual arena with educational reveal (grouped tens or jump arc)
+            const arena = document.getElementById('visualArena');
+            arena.innerHTML = '';
+            if (q.mode === 'estimate') {
+                renderEstimationArena(arena, q, true);
+            } else {
+                renderNumberLineArena(arena, q, true);
+            }
+
+            const feedbackPanel = document.getElementById('feedbackPanel');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackExplanation = document.getElementById('feedbackExplanation');
+            const avatarBox = document.getElementById('playAvatarBox');
+
+            feedbackPanel.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-rose-50', 'border-rose-400', 'text-rose-950');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                spawnConfetti(35);
+                gameState.score += 10;
+                updateHUD();
+
+                avatarBox.classList.remove('animate-celebrate');
+                void avatarBox.offsetWidth;
+                avatarBox.classList.add('animate-celebrate');
+
+                feedbackPanel.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+                feedbackIcon.textContent = '🎉';
+                feedbackTitle.textContent = 'නිවැරදියි! +10 මැණික් ලැබුණා!';
+                feedbackExplanation.textContent = q.explanation;
+            } else {
+                sound.playWrong();
+                clickedBtn.className = 'game-btn bg-rose-500 border-4 border-rose-700 text-white font-extrabold text-xl sm:text-2xl py-3.5 px-4 rounded-2xl shadow-md animate-shake';
+
+                gameState.hearts = Math.max(0, gameState.hearts - 1);
+                updateHUD();
+
+                feedbackPanel.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-950');
+                feedbackIcon.textContent = '💡';
+                feedbackTitle.textContent = `වැරදියි! නිවැරදි පිළිතුර ${q.correctAnswer} වේ.`;
+                feedbackExplanation.textContent = q.explanation;
+            }
+
+            // Update Next Button label if Game Over or Last Question
+            const nextBtn = document.getElementById('btnNextQuestion');
+            if (gameState.hearts === 0) {
+                nextBtn.innerHTML = '<span>ප්‍රතිඵල බලන්න</span> <span>➡️</span>';
+            } else if (gameState.currentQuestionIndex + 1 >= gameState.stageQuestions.length) {
+                nextBtn.innerHTML = '<span>අදියර අවසන් කරන්න</span> <span>🏆</span>';
+            } else {
+                nextBtn.innerHTML = '<span>ඊළඟ ප්‍රශ්නය</span> <span>➡️</span>';
+            }
+        }
+
+        function nextQuestion() {
+            sound.playClick();
+
+            // Check if out of lives
+            if (gameState.hearts === 0) {
+                showOutcomeScreen('game_over');
+                return;
+            }
+
+            gameState.currentQuestionIndex++;
+            if (gameState.currentQuestionIndex < gameState.stageQuestions.length) {
+                renderCurrentQuestion();
+            } else {
+                // Completed current stage!
+                if (!gameState.completedStages.includes(gameState.currentStageId)) {
+                    gameState.completedStages.push(gameState.currentStageId);
+                    gameState.score += 20; // Stage completion bonus
+                }
+                if (gameState.currentStageId === gameState.unlockedStage && gameState.unlockedStage < STAGES.length) {
+                    gameState.unlockedStage++;
+                }
+                // Restore 1 heart as a reward if below max
+                if (gameState.hearts < gameState.maxHearts) {
+                    gameState.hearts++;
+                }
+                updateHUD();
+
+                if (gameState.completedStages.length === STAGES.length) {
+                    showOutcomeScreen('game_win');
+                } else {
+                    showOutcomeScreen('stage_win');
+                }
+            }
+        }
+
+        function showOutcomeScreen(outcome) {
+            gameState.lastOutcome = outcome;
+            const badge = document.getElementById('resultBadgeEmoji');
+            const title = document.getElementById('resultTitle');
+            const msg = document.getElementById('resultMessage');
+            const primaryBtn = document.getElementById('btnResultPrimary');
+
+            document.getElementById('resultScore').textContent = gameState.score;
+            document.getElementById('resultStages').textContent = `${gameState.completedStages.length} / ${STAGES.length}`;
+
+            if (outcome === 'game_win') {
+                sound.playStageWin();
+                spawnConfetti(90);
+                badge.textContent = '👑🏆🎉';
+                title.textContent = 'සුබ පැතුම්! ඔබ නිධානය දිනා ගත්තා!';
+                msg.textContent = 'නිධන් දූපතේ අදියර 6ම ජයගෙන ඔබ සැබෑ ගණිත ශූරයෙකු බව ඔප්පු කළා!';
+                primaryBtn.innerHTML = '<span>🗺️</span> <span>සිතියම බලන්න</span>';
+            } else if (outcome === 'stage_win') {
+                sound.playStageWin();
+                spawnConfetti(55);
+                badge.textContent = '⭐🎖️⭐';
+                title.textContent = `අදියර ${gameState.currentStageId} සාර්ථකව ජයගත්තා!`;
+                msg.textContent = 'අපූරුයි! ඔබට ප්‍රසාද මැණික් 20ක් සහ අමතර ජීවිතයක් ලැබුණා. ඊළඟ අදියරට යමු!';
+                primaryBtn.innerHTML = '<span>🗺️</span> <span>ඊළඟ අදියරට යන්න</span>';
+            } else {
+                sound.playWrong();
+                badge.textContent = '💔🧭';
+                title.textContent = 'ජීවිත අවසන් වුණා!';
+                msg.textContent = 'කණගාටු නොවන්න පුංචි ගවේෂකයා! නැවත උත්සාහ කර නිධන් මාලිගාව ජය ගනිමු!';
+                primaryBtn.innerHTML = '<span>🔄</span> <span>නැවත උත්සාහ කරන්න</span>';
+            }
+
+            showScreen('result');
+        }
+
+        function handleResultPrimaryAction() {
+            sound.playClick();
+            if (gameState.lastOutcome === 'game_over') {
+                // Restore hearts and retry current stage
+                gameState.hearts = 3;
+                updateHUD();
+                enterStage(gameState.currentStageId);
+            } else {
+                showScreen('map');
+            }
+        }
+    </script>
+</body>
+</html>

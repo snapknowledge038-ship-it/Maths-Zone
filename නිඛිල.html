@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>නිඛිල ගවේෂකය - Integers Math Game (v2)</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=i4K4ar5LNDM6lbaJisJOQuKsCVEizYvCX99gcdq-h4SN3BQM3yii6wjrm6RLM7Z-KpA4nyez8tj3E1xVM_hR3lNh8ZNWEEP1fyxCi_rAxGTSgqZ-llB6tGXWEoY5LfYc1ShQiuqaWwfCs8s4MP37-fQmr9EzgGsdkZOiBNTcPMZC5KdWExmKe7aqZ2VrxKbXOIax1oVPAoNI02uKOI9pLHf39bFfnwEUvXjvqNeqPeScwMCKdn36oVa9Dzuog9nysBX9iEfBHEDGsMnhxMQbp3Ryi-PL_sau2kwK9hkhXBGWbHEkZh0TB5Rkk5cNeARBLXHRMTIXxV0cRx3pC8FjlsetDrUn-anSgZ_b070_XSrmQqqBfnRX6AlSo9XnIGIhwcTAayDVS_KwBzcRNGN1whCYiTMcpNNWzBIBWyshNhlPdSdnnso-PR9WzVtKTgyhoj_rkH4hMAAwD11VEX6DopDz8yLv6I10MnxihJo2cweOnRAnHwMzS8Wf-6wEySYy3yMecpjsnEjgSPlWo52FlJHR0Afi_vPnJcChzqsMYtCXhUyej_TN6A8hr-mGuMtU36cOCYN7uiPK4D5-vJsPl5RWdYgWivIpDi7lWJXeK5MQgNG_qH-SObO09wPv6KOghKXR4TxXSFnADGYVkaWjtrM4kYJIC3gIJ135OUmDKLC0jzqUB-w-3rY34jsBk74F-gCF8WNfhBrUMTns455kF0fuO0gOw0-ki6jbeTx8xAUylY0OxrRtmN-w1U65knMhgmQx35MeXOCG0nWqaVqW9b1Fub_jztRTcHfYuLHZcvujFXN9h-2L54ABFQK3ZsMCpMbaDuIDnMdVFWy4W9q_6lYy2OhQHYr_nncWiZO_AlrLk7vn72UU0KdSCEbWZ5bGSmPEzJk8dl_462TtQ5Y59el4JHKNGlSpyff8r-DfbtxbfBjWiHOPiOn6SKPP8ClRVUAtAbZuuVbnQ9LB5VxEQo_7c17S-k8iXhdRFR3or0QWTBAIkdX2Zmo5BHOXY-T5D3xwIOVE4vNVdNP-kqIvQJLznfnHPDJIafiEYMMgbGbcouC2GisM-enE2nFHfulTl2LNF42Y66sGQ_LlYJvNhElih-uTiKO8pLCkIeLCvpb7FaEeFXYVAmPxrxR-CbEnlo2CuE_5lW6Dp3zQZ8nzNE91Tqa_9OUTTFPd3RxwSRXMK2GUrbeD9NrmPBO6Pr_ExR6uN3swdJi0828nnZQMmGY5JpnqM7TY_MqYDudleyPSrP8EpZpvg8-ZpCxr_Td2iO6in3Y3O8KSqFyyVJ-tWjleDwxlR1ZcSQrNXD3SDTY2Pf5jT9POK04DpQWHhMrPQ5qW4XAlw6oVUPK7rWwP_wRZYzM4ijQSNJpsDVUzu_lg0OOp66pNY50_UMPERE0Nk7L_dj8INS-z80MHuTmbu8YnqSM41Y7uVMDiMJA10l08g_Jn0ZMCl19yIFJG1invaaUlU8sRB_V6-KN8M6cuckNQMqBRPY_CcWg_cI3wYhyqmTLpbj0O7_9mINzVsvWA8txL4yWSDFkjctbUzeSNz-NBsdYpwUTxPQXhACAYEIYM5_0Ih1i4MPOE2333Csk9RY7Al6DAi0f9orMLVNjk5rkfIcdz51U76LEEskbM8pcfxQvcIWkAyCin1hXq9SlUN-bVygSVjp3NhvUO0XB2Xh6yKXPGHokRFGsQlbw9A3ZopR-btVSoTpXKUlHpREtnpMfv4XFOdMF7eVJZP7xFbD28gKNocir0p4NYG6KICwmzQLzhST4fubXu1_XoADJz" nonce="0de2f59ada695479fe9e29b99c5fd983" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9tYWlsLWF0dGFjaG1lbnQuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2F0dGFjaG1lbnQvdS8wLz91aT0yJmlrPTZmZDI4NDU1NTMmYXR0aWQ9MC4xJnBlcm1tc2dpZD1tc2ctZjoxODgzNDQ3NjE5NTUxNTI3NzQ3JnRoPTFhMjM1OWExOGM2YzgzNDMmdmlldz1hdHQmZGlzcD1zYWZlJnJlYWxhdHRpZD0xYTIzNTk5Nzk5OTNkM2YyYTEzMiZ6dyZzYWRkYmF0PUFOR2pkSjhCYlpaMzJydnRBc0xFZ3FfdlNFSUVOM0E0N1JhS1pXYVp6cWVxdWJPRlVrdGtiNzkxWS1TYkpKZGktal9QaWxBRlA3blFBSnhrZno3S2xmbWpNRXhXQmZ0TkV5UC1KU3p4OV9vODdnWXFhUEdKSlZXcmRINUFCYmI3ZER1anNvNjl1dWZmOThYSG9ucnh4eFZkVWNxa25FUDFGQ19fbWhoRVRPODlZMF92YVpFb3U1dTYxUndxLW5xczZ6NXFQdFZxcjZNNmRWQWF6eHVLOVFQUkdvYXJPWi1YSkZsVnYwWTRwd1NIWG5QdDlXdERFTDZ2NmhCYzlia3VxUFlxZU9UTk5MZ1drdFV2bm5QMzhpWGJMd1pGb0g0UXNGaURabzU3cFpxMlRLY3NySFZ0WUdDcUFBdXUzZW95a2FhbGNhblE1Zml1YW5hM0dRcFFIMC1CbHhab3ByNWNUVUhYRzZKUGdGOUVubG5qS0h4RUdGaE4tQW5IVmpjTExyc1pDckxjUi1YbW8xQVlCUkc3UElUdmRPV000ZndpZ3luMUxSRXk2UEdxWEVYRkt1NlhhRThOdHVzdGFwVkJ5MnBhTVBBRlBCR201NlNXc0tBbWV2aldHeTNjLWZnT0FVSGZzeU05aEVnRFFMY01YcjZSUmZQUi1OeWIwQUFNX3JSS2NpZjJaWkhWczJ5UUt5VnM1ejR0NThQcGRpaVBFQzVXbUlLR2Y3OWdublUtRWpzV3JLc0tlZ3NEVF9acUFodTR0VjQtMXNkS2hxS3BwWHc5SFRTcVF2QUxXcW9oSzdZQ2JjM0pRODlzZmFpbDhUcjRZdXVzbklsS2pCRWZRUUtXWVpNYV9lQ2ZoSVZNSmo1Q1hfaHhQNmlSQWswX19aQlN3amxaMjNLc2dCa2VkQjhiQUIySlF3X1k1QnEzZnlsTGpZLS1TY0hjZVhTRkE3SHpMVnBSR3o0RzhGenFHRTA5X2V3NVo0YVZBaUhoZkp1eTE0VWEwYlFYcDlOYnE2UDBZOFZESVREVVl5VWpnTlBkVW9tMjNoMjBOWTVlMWtHYkZJQUc4dmhweUw0ejZxWXYwbjBQYS02VFlzeVpNTFRVazQ2OWRWQlRxaVV0enFLUXlxajZMMXhKelhWUjlJd3B1bWtOVEJkVWtDLVoxQk43cDZKOGRFTWpvdGw2T1J2aHBramctZHI1aVlyOVpkNVBKTFRWSk8xN25HdEJ6WkJTSldVbDF0WllEYTdkUnlEVG1MVUF2UTF6MTQ5R2dpRG5KRFlJZ1hFQWlNa2xGV2lmZ2FyVHZFdkdId2g2cE05U2xDaVdSSGVYUGZnUUlWTkpZMmg0Q3hDRGRKeVJaeEhnclE3Z0wxQWQwQ2hEQnF2UHRhYk5uYmE1akpHZmM3bU5NcnVKNmZzQkZVeXllZkQzd09iaDAxNG02OHlNekxNWjUxRE4yR0IxQ1lBanlfMm4"/><style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Poppins:wght@500;700&display=swap');
+
+  :root {
+    --primary: #4F46E5;
+    --primary-dark: #3730A3;
+    --secondary: #0EA5E9;
+    --accent: #F59E0B;
+    --success: #10B981;
+    --danger: #EF4444;
+    --bg: #F0F9FF;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #E0F2FE 0%, #EDE9FE 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+  }
+
+  header {
+    width: 100%;
+    max-width: 960px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 15px 25px;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 4px solid var(--primary);
+  }
+
+  .title-area h1 {
+    font-size: 1.5rem;
+    color: var(--primary-dark);
+    font-weight: 800;
+  }
+
+  .title-area p {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .stats {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .stat-badge {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stat-badge span.val {
+    color: var(--primary);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+  }
+
+  .sound-btn {
+    background: #EEF2FF;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .sound-btn:hover {
+    background: #E0E7FF;
+    transform: scale(1.05);
+  }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 960px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 220px;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .tab-btn:hover {
+    background: #FFFFFF;
+    color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+  }
+
+  /* Main Game Card */
+  .game-container {
+    width: 100%;
+    max-width: 960px;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mode-section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .mode-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-box {
+    background: linear-gradient(135deg, #F8FAFC, #EEF2FF);
+    border: 2px dashed #C7D2FE;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .question-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .highlight-num {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 12px;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    margin: 0 4px;
+    box-shadow: 0 3px 0 #D97706;
+  }
+
+  /* SVG Number Line Canvas */
+  .canvas-wrapper {
+    width: 100%;
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 15px 10px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow-x: auto;
+  }
+
+  svg.number-line {
+    width: 100%;
+    min-width: 720px;
+    height: 195px;
+    display: block;
+    user-select: none;
+  }
+
+  .tick-group {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .tick-group:hover circle.hit-area {
+    fill: rgba(79, 70, 229, 0.12);
+  }
+
+  .tick-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    fill: #334155;
+    text-anchor: middle;
+  }
+
+  .tick-label.zero {
+    fill: #EF4444;
+    font-size: 17px;
+  }
+
+  /* Pulse animation for marked points */
+  @keyframes pulseMarker {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+
+  .marked-pin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulseMarker 1.8s infinite ease-in-out;
+  }
+
+  /* Controls & Inputs */
+  .controls-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 0 var(--primary-dark);
+  }
+
+  .btn-primary:hover {
+    background: #4338CA;
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--primary-dark);
+  }
+
+  .btn-option {
+    background: #FFFFFF;
+    color: var(--text);
+    border: 2px solid #CBD5E1;
+    min-width: 110px;
+    justify-content: center;
+    font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 0 #CBD5E1;
+  }
+
+  .btn-option:hover {
+    border-color: var(--primary);
+    background: #EEF2FF;
+    transform: translateY(-2px);
+  }
+
+  .compare-symbol-btn {
+    width: 85px;
+    height: 75px;
+    font-size: 2.2rem;
+    font-family: 'Poppins', sans-serif;
+    background: #FFFFFF;
+    border: 3px solid #CBD5E1;
+    border-radius: 18px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--primary-dark);
+    box-shadow: 0 5px 0 #CBD5E1;
+    transition: all 0.2s;
+  }
+
+  .compare-symbol-btn:hover {
+    border-color: var(--secondary);
+    background: #E0F2FE;
+    transform: translateY(-3px);
+  }
+
+  .compare-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 15px 0;
+  }
+
+  .num-card {
+    width: 115px;
+    height: 115px;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transition: transform 0.3s;
+  }
+
+  .num-card.left {
+    background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+  }
+
+  .num-card.right {
+    background: linear-gradient(135deg, #EC4899, #BE185D);
+  }
+
+  .num-card small {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    opacity: 0.95;
+  }
+
+  .symbol-slot {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #F1F5F9;
+    border: 3px dashed #94A3B8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Feedback Banner */
+  .feedback {
+    margin-top: 18px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.08rem;
+    display: none;
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .feedback.correct {
+    display: block;
+    background: #D1FAE5;
+    color: #065F46;
+    border: 2px solid #34D399;
+  }
+
+  .feedback.wrong {
+    display: block;
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 2px solid #F87171;
+  }
+
+  .visual-hint {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    color: #92400E;
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @media (max-width: 600px) {
+    .title-area h1 { font-size: 1.25rem; }
+    .question-text { font-size: 1.08rem; }
+    .num-card { width: 88px; height: 88px; font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header>
+  <div class="title-area">
+    <h1>🧭 නිඛිල ගවේෂකය (Integers Explorer)</h1>
+    <p>සංඛ්‍යා රේඛාව ඇසුරින් නිඛිල හඳුනා ගනිමු, කියවමු සහ සංසන්දනය කරමු!</p>
+  </div>
+  <div class="stats">
+    <div class="stat-badge">⭐ ලකුණු: <span class="val" id="score">0</span></div>
+    <div class="stat-badge">🔥 අඛණ්ඩව: <span class="val" id="streak">0</span></div>
+    <button class="sound-btn" id="soundToggle" title="ශබ්දය (Sound On/Off)">🔊</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchMode('plot', this)">
+    📍 1. නිඛිල ලකුණු කිරීම
+  </button>
+  <button class="tab-btn" onclick="switchMode('read', this)">
+    🔍 2. ලකුණු කළ නිඛිල ඇසුරින් ප්‍රශ්න
+  </button>
+  <button class="tab-btn" onclick="switchMode('compare', this)">
+    ⚖️ 3. නිඛිල සංසන්දනය
+  </button>
+</div>
+
+<div class="game-container">
+
+  <!-- MODE 1: PLOT INTEGERS -->
+  <div id="mode-plot" class="mode-section active">
+    <div class="question-box">
+      <span class="question-tag">අභ්‍යාසය 1 : නිඛිල ලකුණු කිරීම</span>
+      <div class="question-text" id="plot-question">
+        සංඛ්‍යා රේඛාව මත <span class="highlight-num" id="plot-target">-4</span> ලකුණු කරන්න (එම ස්ථානය මත ක්ලික් කරන්න).
+      </div>
+    </div>
+
+    <div class="canvas-wrapper">
+      <svg id="svg-plot" class="number-line" viewBox="0 0 880 195"></svg>
+    </div>
+
+    <div class="visual-hint">
+      💡 <b>ඉඟිය:</b> 0 ට <b>දකුණු</b> පසින් ධන (+) නිඛිල ද, 0 ට <b>වම්</b> පසින් සෘණ (-) නිඛිල ද පිහිටයි.
+    </div>
+
+    <div id="plot-feedback" class="feedback"></div>
+    <div class="controls-area">
+      <button class="btn btn-primary" id="plot-next-btn" style="display:none;" onclick="newPlotQuestion()">ඊළඟ ගැටලුව ➡️</button>
+    </div>
+  </div>
+
+  <!-- MODE 2: QUESTIONS BASED ON MARKED INTEGERS ON NUMBER LINE -->
+  <div id="mode-read" class="mode-section">
+    <div class="question-box">
+      <span class="question-tag">අභ්‍යාසය 2 : සංඛ්‍යා රේඛාවේ ලකුණු කළ නිඛිල නිරීක්ෂණය</span>
+      <div class="question-text" id="read-question"></div>
+    </div>
+
+    <div class="canvas-wrapper">
+      <svg id="svg-read" class="number-line" viewBox="0 0 880 195"></svg>
+    </div>
+
+    <div class="controls-area" id="read-options"></div>
+
+    <div class="visual-hint" id="read-hint">
+      💡 <b>ඉඟිය:</b> සංඛ්‍යා රේඛාව මත වර්ණවත් තිත් (A, B, C, D) පිහිටා ඇති ස්ථාන සහ ඒවා අතර ඇති ඒකක පරතරය හොඳින් නිරීක්ෂණය කරන්න.
+    </div>
+
+    <div id="read-feedback" class="feedback"></div>
+    <div class="controls-area">
+      <button class="btn btn-primary" id="read-next-btn" style="display:none;" onclick="newReadQuestion()">ඊළඟ ගැටලුව ➡️</button>
+    </div>
+  </div>
+
+  <!-- MODE 3: COMPARE INTEGERS -->
+  <div id="mode-compare" class="mode-section">
+    <div class="question-box">
+      <span class="question-tag">අභ්‍යාසය 3 : නිඛිල සංසන්දනය</span>
+      <div class="question-text">පහත නිඛිල දෙක සංසන්දනය කර නිවැරදි සංකේතය තෝරන්න (&lt;, &gt;, =)</div>
+
+      <div class="compare-cards">
+        <div class="num-card left">
+          <small>වම් සංඛ්‍යාව</small>
+          <span id="comp-left">-3</span>
+        </div>
+        <div class="symbol-slot" id="comp-slot">?</div>
+        <div class="num-card right">
+          <small>දකුණු සංඛ්‍යාව</small>
+          <span id="comp-right">2</span>
+        </div>
+      </div>
+
+      <div class="controls-area">
+        <button class="compare-symbol-btn" onclick="checkCompare('<')" title="කුඩා වේ">&lt;</button>
+        <button class="compare-symbol-btn" onclick="checkCompare('=')" title="සමාන වේ">=</button>
+        <button class="compare-symbol-btn" onclick="checkCompare('>')" title="විශාල වේ">&gt;</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrapper">
+      <svg id="svg-compare" class="number-line" viewBox="0 0 880 195"></svg>
+    </div>
+
+    <div class="visual-hint">
+      💡 <b>මතක තබා ගන්න:</b> සංඛ්‍යා රේඛාවේ <b>දකුණු පසින්</b> පිහිටි සංඛ්‍යාව සැමවිටම වම් පසින් පිහිටි සංඛ්‍යාවට වඩා <b>විශාල</b> වේ!
+    </div>
+
+    <div id="compare-feedback" class="feedback"></div>
+    <div class="controls-area">
+      <button class="btn btn-primary" id="compare-next-btn" style="display:none;" onclick="newCompareQuestion()">ඊළඟ ගැටලුව ➡️</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // --- SOUND ENGINE (Web Audio API) ---
+  let soundEnabled = true;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+
+  function initAudio() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playTone(freq, type, duration, delay = 0) {
+    if (!soundEnabled) return;
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  }
+
+  function playSound(effect) {
+    if (!soundEnabled) return;
+    if (effect === 'click') {
+      playTone(520, 'sine', 0.08);
+    } else if (effect === 'scan') {
+      playTone(440, 'sine', 0.1, 0);
+      playTone(587.33, 'sine', 0.14, 0.08);
+    } else if (effect === 'correct') {
+      playTone(523.25, 'triangle', 0.15, 0);     // C5
+      playTone(659.25, 'triangle', 0.15, 0.1);   // E5
+      playTone(783.99, 'triangle', 0.25, 0.2);   // G5
+      playTone(1046.50, 'triangle', 0.35, 0.32); // C6
+    } else if (effect === 'wrong') {
+      playTone(240, 'sawtooth', 0.18, 0);
+      playTone(190, 'sawtooth', 0.28, 0.15);
+    }
+  }
+
+  document.getElementById('soundToggle').addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    document.getElementById('soundToggle').textContent = soundEnabled ? '🔊' : '🔇';
+    if (soundEnabled) playSound('click');
+  });
+
+  // --- CONFETTI ANIMATION ---
+  const confettiCanvas = document.getElementById('confetti-canvas');
+  const cCtx = confettiCanvas.getContext('2d');
+  let particles = [];
+
+  function resizeConfetti() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeConfetti);
+  resizeConfetti();
+
+  function launchConfetti() {
+    const colors = ['#4F46E5', '#10B981', '#F59E0B', '#EC4899', '#0EA5E9'];
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: window.innerWidth / 2,
+        y: window.innerHeight / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.7) * 14,
+        size: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1
+      });
+    }
+  }
+
+  function animateConfetti() {
+    cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    particles.forEach((p, index) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.35;
+      p.alpha -= 0.018;
+      cCtx.globalAlpha = Math.max(0, p.alpha);
+      cCtx.fillStyle = p.color;
+      cCtx.fillRect(p.x, p.y, p.size, p.size);
+      if (p.alpha <= 0) particles.splice(index, 1);
+    });
+    requestAnimationFrame(animateConfetti);
+  }
+  animateConfetti();
+
+  // --- GAME STATE ---
+  let score = 0;
+  let streak = 0;
+  const MIN_NUM = -10;
+  const MAX_NUM = 10;
+
+  function fmtInt(n) {
+    return n > 0 ? `+${n}` : `${n}`;
+  }
+
+  function updateScore(isCorrect) {
+    if (isCorrect) {
+      score += 10 + (streak * 2);
+      streak++;
+      playSound('correct');
+      launchConfetti();
+    } else {
+      streak = 0;
+      playSound('wrong');
+    }
+    document.getElementById('score').textContent = score;
+    document.getElementById('streak').textContent = streak;
+  }
+
+  function switchMode(mode, btnEl) {
+    playSound('click');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.mode-section').forEach(s => s.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    document.getElementById('mode-' + mode).classList.add('active');
+
+    if (mode === 'plot') newPlotQuestion();
+    if (mode === 'read') newReadQuestion();
+    if (mode === 'compare') newCompareQuestion();
+  }
+
+  // --- HELPER: DRAW NUMBER LINE SVG ---
+  function getX(num) {
+    return 60 + ((num - MIN_NUM) / (MAX_NUM - MIN_NUM)) * 760;
+  }
+
+  function drawBaseNumberLine(svgId, onTickClick = null, hideSomeLabels = []) {
+    const svg = document.getElementById(svgId);
+    svg.innerHTML = '';
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const lineY = 132;
+
+    const defs = document.createElementNS(ns, 'defs');
+    defs.innerHTML = `
+      <marker id="arrow-${svgId}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+      </marker>
+    `;
+    svg.appendChild(defs);
+
+    const axis = document.createElementNS(ns, 'line');
+    axis.setAttribute('x1', 25);
+    axis.setAttribute('y1', lineY);
+    axis.setAttribute('x2', 855);
+    axis.setAttribute('y2', lineY);
+    axis.setAttribute('stroke', '#334155');
+    axis.setAttribute('stroke-width', '3.5');
+    axis.setAttribute('marker-start', `url(#arrow-${svgId})`);
+    axis.setAttribute('marker-end', `url(#arrow-${svgId})`);
+    svg.appendChild(axis);
+
+    // Direction labels
+    const leftHint = document.createElementNS(ns, 'text');
+    leftHint.setAttribute('x', 80);
+    leftHint.setAttribute('y', 182);
+    leftHint.setAttribute('fill', '#EF4444');
+    leftHint.setAttribute('font-size', '12');
+    leftHint.setAttribute('font-weight', '700');
+    leftHint.textContent = '← සෘණ නිඛිල (කුඩා වේ)';
+    svg.appendChild(leftHint);
+
+    const rightHint = document.createElementNS(ns, 'text');
+    rightHint.setAttribute('x', 660);
+    rightHint.setAttribute('y', 182);
+    rightHint.setAttribute('fill', '#10B981');
+    rightHint.setAttribute('font-size', '12');
+    rightHint.setAttribute('font-weight', '700');
+    rightHint.textContent = 'ධන නිඛිල (විශාල වේ) →';
+    svg.appendChild(rightHint);
+
+    // Ticks
+    for (let n = MIN_NUM; n <= MAX_NUM; n++) {
+      const x = getX(n);
+      const g = document.createElementNS(ns, 'g');
+      g.setAttribute('class', 'tick-group');
+      g.setAttribute('data-val', n);
+
+      const hit = document.createElementNS(ns, 'circle');
+      hit.setAttribute('cx', x);
+      hit.setAttribute('cy', lineY);
+      hit.setAttribute('r', 17);
+      hit.setAttribute('fill', 'transparent');
+      hit.setAttribute('class', 'hit-area');
+      g.appendChild(hit);
+
+      const tick = document.createElementNS(ns, 'line');
+      tick.setAttribute('x1', x);
+      tick.setAttribute('y1', n === 0 ? lineY - 14 : lineY - 9);
+      tick.setAttribute('x2', x);
+      tick.setAttribute('y2', n === 0 ? lineY + 14 : lineY + 9);
+      tick.setAttribute('stroke', n === 0 ? '#EF4444' : '#475569');
+      tick.setAttribute('stroke-width', n === 0 ? '3.5' : '2.5');
+      g.appendChild(tick);
+
+      if (!hideSomeLabels.includes(n)) {
+        const label = document.createElementNS(ns, 'text');
+        label.setAttribute('x', x);
+        label.setAttribute('y', lineY + 30);
+        label.setAttribute('class', n === 0 ? 'tick-label zero' : 'tick-label');
+        label.textContent = fmtInt(n);
+        g.appendChild(label);
+      } else {
+        // Show a subtle '?' below hidden number ticks
+        const qLabel = document.createElementNS(ns, 'text');
+        qLabel.setAttribute('x', x);
+        qLabel.setAttribute('y', lineY + 30);
+        qLabel.setAttribute('class', 'tick-label');
+        qLabel.setAttribute('fill', '#94A3B8');
+        qLabel.textContent = '?';
+        g.appendChild(qLabel);
+      }
+
+      if (onTickClick) {
+        g.addEventListener('click', () => onTickClick(n, x, lineY));
+      }
+
+      svg.appendChild(g);
+    }
+
+    return svg;
+  }
+
+  // ==========================================
+  // MODE 1: PLOT INTEGERS
+  // ==========================================
+  let plotTarget = 0;
+  let plotAnswered = false;
+
+  function newPlotQuestion() {
+    plotAnswered = false;
+    document.getElementById('plot-feedback').style.display = 'none';
+    document.getElementById('plot-next-btn').style.display = 'none';
+
+    let nextNum;
+    do {
+      nextNum = Math.floor(Math.random() * 21) - 10;
+    } while (nextNum === plotTarget);
+    plotTarget = nextNum;
+
+    document.getElementById('plot-target').textContent = fmtInt(plotTarget);
+    drawBaseNumberLine('svg-plot', handlePlotClick);
+  }
+
+  function handlePlotClick(val, x, y) {
+    if (plotAnswered) return;
+    plotAnswered = true;
+
+    const svg = document.getElementById('svg-plot');
+    const ns = 'http://www.w3.org/2000/svg';
+
+    const isCorrect = val === plotTarget;
+    const pinColor = isCorrect ? '#10B981' : '#EF4444';
+
+    const circle = document.createElementNS(ns, 'circle');
+    circle.setAttribute('cx', x);
+    circle.setAttribute('cy', y);
+    circle.setAttribute('r', 10);
+    circle.setAttribute('fill', pinColor);
+    circle.setAttribute('stroke', '#fff');
+    circle.setAttribute('stroke-width', '3');
+    svg.appendChild(circle);
+
+    if (val !== 0) {
+      const startX = getX(0);
+      const midX = (startX + x) / 2;
+      const arcHeight = 45 + Math.abs(val) * 3;
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', `M ${startX} ${y - 12} Q ${midX} ${y - arcHeight} ${x} ${y - 14}`);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', pinColor);
+      path.setAttribute('stroke-width', '3');
+      path.setAttribute('stroke-dasharray', '6,4');
+      svg.appendChild(path);
+    }
+
+    const fb = document.getElementById('plot-feedback');
+    if (isCorrect) {
+      fb.className = 'feedback correct';
+      fb.innerHTML = `🎉 ඉතා නිවැරදියි! <b>${fmtInt(plotTarget)}</b> සංඛ්‍යා රේඛාවේ නියමිත ස්ථානයේ ලකුණු කළා.`;
+      updateScore(true);
+    } else {
+      const correctX = getX(plotTarget);
+      const cPin = document.createElementNS(ns, 'circle');
+      cPin.setAttribute('cx', correctX);
+      cPin.setAttribute('cy', y);
+      cPin.setAttribute('r', 10);
+      cPin.setAttribute('fill', '#10B981');
+      cPin.setAttribute('stroke', '#fff');
+      cPin.setAttribute('stroke-width', '3');
+      svg.appendChild(cPin);
+
+      const cText = document.createElementNS(ns, 'text');
+      cText.setAttribute('x', correctX);
+      cText.setAttribute('y', y - 20);
+      cText.setAttribute('text-anchor', 'middle');
+      cText.setAttribute('fill', '#065F46');
+      cText.setAttribute('font-weight', 'bold');
+      cText.setAttribute('font-size', '13');
+      cText.textContent = 'නිවැරදි ස්ථානය';
+      svg.appendChild(cText);
+
+      fb.className = 'feedback wrong';
+      fb.innerHTML = `❌ වැරදියි! ඔබ ලකුණු කළේ <b>${fmtInt(val)}</b> ය. නිවැරදි ස්ථානය කොළ පැහැයෙන් පෙන්වා ඇත.`;
+      updateScore(false);
+    }
+
+    document.getElementById('plot-next-btn').style.display = 'inline-flex';
+  }
+
+  // ==========================================
+  // MODE 2: QUESTIONS BASED ON MARKED INTEGERS (NO ARITHMETIC SIMPLIFICATION)
+  // ==========================================
+  let readAnswer = null;
+  let readExplanation = '';
+  let readHighlightData = null;
+  let readAnswered = false;
+
+  const POINT_COLORS = [
+    { name: 'A', color: '#2563EB' }, // Blue
+    { name: 'B', color: '#DB2777' }, // Pink
+    { name: 'C', color: '#D97706' }, // Amber
+    { name: 'D', color: '#059669' }  // Emerald
+  ];
+
+  function drawMarkedPoints(svg, points) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const y = 132;
+
+    points.forEach((pt, idx) => {
+      const x = getX(pt.val);
+      const g = document.createElementNS(ns, 'g');
+      g.setAttribute('class', 'marked-pin');
+      g.style.animationDelay = `${idx * 0.25}s`;
+
+      // Marker Badge above the tick
+      const badge = document.createElementNS(ns, 'rect');
+      badge.setAttribute('x', x - 14);
+      badge.setAttribute('y', y - 48);
+      badge.setAttribute('width', 28);
+      badge.setAttribute('height', 24);
+      badge.setAttribute('rx', 7);
+      badge.setAttribute('fill', pt.color);
+      g.appendChild(badge);
+
+      // Pointer triangle
+      const tri = document.createElementNS(ns, 'polygon');
+      tri.setAttribute('points', `${x - 5},${y - 24} ${x + 5},${y - 24} ${x},${y - 16}`);
+      tri.setAttribute('fill', pt.color);
+      g.appendChild(tri);
+
+      // Letter inside badge
+      const letter = document.createElementNS(ns, 'text');
+      letter.setAttribute('x', x);
+      letter.setAttribute('y', y - 31);
+      letter.setAttribute('text-anchor', 'middle');
+      letter.setAttribute('fill', '#FFFFFF');
+      letter.setAttribute('font-family', 'Poppins, sans-serif');
+      letter.setAttribute('font-weight', '700');
+      letter.setAttribute('font-size', '14');
+      letter.textContent = pt.name;
+      g.appendChild(letter);
+
+      // Dot right on the number line
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      dot.setAttribute('r', 9);
+      dot.setAttribute('fill', pt.color);
+      dot.setAttribute('stroke', '#FFFFFF');
+      dot.setAttribute('stroke-width', '2.5');
+      g.appendChild(dot);
+
+      svg.appendChild(g);
+    });
+  }
+
+  function newReadQuestion() {
+    readAnswered = false;
+    readHighlightData = null;
+    document.getElementById('read-feedback').style.display = 'none';
+    document.getElementById('read-next-btn').style.display = 'none';
+
+    // Pick 4 distinct non-zero integers between -9 and 9
+    const chosenVals = [];
+    while (chosenVals.length < 4) {
+      const r = Math.floor(Math.random() * 19) - 9;
+      if (r !== 0 && !chosenVals.includes(r)) {
+        chosenVals.push(r);
+      }
+    }
+    chosenVals.sort((a, b) => a - b); // Keep A, B, C, D in logical left-to-right order
+
+    const points = POINT_COLORS.map((p, i) => ({
+      name: p.name,
+      color: p.color,
+      val: chosenVals[i]
+    }));
+
+    // Choose one of 5 conceptual question types based ONLY on marked points (no arithmetic equations)
+    const qType = Math.floor(Math.random() * 5);
+    let qText = '';
+    let options = [];
+    let hideLabels = [];
+
+    if (qType === 0) {
+      // Type 1: Identify the integer represented by a marked letter (with that tick label hidden)
+      const targetPt = points[Math.floor(Math.random() * points.length)];
+      hideLabels = [targetPt.val];
+      qText = `සංඛ්‍යා රේඛාව මත <span class="highlight-num" style="background:${targetPt.color}">${targetPt.name}</span> අක්ෂරයෙන් ලකුණු කර ඇති නිඛිලය කුමක්ද?`;
+      readAnswer = fmtInt(targetPt.val);
+      readExplanation = `0 සිට ගණන් කර බැලූ විට <b>${targetPt.name}</b> ලකුණු කර ඇත්තේ <b>${fmtInt(targetPt.val)}</b> ස්ථානයේය.`;
+      readHighlightData = { type: 'point', val: targetPt.val, color: targetPt.color };
+
+      const optSet = new Set([targetPt.val]);
+      // Include opposite sign as a smart distractor
+      if (targetPt.val !== 0) optSet.add(-targetPt.val);
+      while (optSet.size < 4) {
+        const fake = targetPt.val + (Math.floor(Math.random() * 5) - 2);
+        if (fake >= -10 && fake <= 10) optSet.add(fake);
+      }
+      options = Array.from(optSet).sort(() => Math.random() - 0.5).map(v => fmtInt(v));
+
+    } else if (qType === 1) {
+      // Type 2: Which letter represents a given integer?
+      const targetPt = points[Math.floor(Math.random() * points.length)];
+      qText = `සංඛ්‍යා රේඛාවේ <span class="highlight-num">${fmtInt(targetPt.val)}</span> යන නිඛිලය නිරූපණය කරන ලක්ෂ්‍යය කුමක්ද?`;
+      readAnswer = targetPt.name;
+      readExplanation = `සංඛ්‍යා රේඛාවේ <b>${fmtInt(targetPt.val)}</b> මත ලකුණු කර ඇත්තේ <b>${targetPt.name}</b> ලක්ෂ්‍යයයි.`;
+      readHighlightData = { type: 'point', val: targetPt.val, color: targetPt.color };
+      options = points.map(p => p.name);
+
+    } else if (qType === 2) {
+      // Type 3: Distance (number of units) between two marked points
+      const idx1 = Math.floor(Math.random() * 3);
+      const idx2 = idx1 + 1 + Math.floor(Math.random() * (3 - idx1));
+      const p1 = points[idx1];
+      const p2 = points[idx2];
+      const dist = Math.abs(p2.val - p1.val);
+
+      qText = `සංඛ්‍යා රේඛාවේ ලකුණු කර ඇති <b>${p1.name}</b> (${fmtInt(p1.val)}) සහ <b>${p2.name}</b> (${fmtInt(p2.val)}) ලක්ෂ්‍ය දෙක අතර ඇති <b>ඒකක ගණන (පරතරය)</b> කීයද?`;
+      readAnswer = `ඒකක ${dist}`;
+      readExplanation = `<b>${p1.name}</b> සිට <b>${p2.name}</b> දක්වා සංඛ්‍යා රේඛාවේ පියවර ගණන් කළ විට <b>ඒකක ${dist}</b> ක් ඇත.`;
+      readHighlightData = { type: 'span', from: p1.val, to: p2.val, label: `ඒකක ${dist}` };
+
+      const distSet = new Set([dist]);
+      while (distSet.size < 4) {
+        const fakeD = Math.max(1, dist + (Math.floor(Math.random() * 5) - 2));
+        distSet.add(fakeD);
+      }
+      options = Array.from(distSet).sort((a, b) => a - b).map(d => `ඒකක ${d}`);
+
+    } else if (qType === 3) {
+      // Type 4: Largest or Smallest marked integer
+      const askLargest = Math.random() > 0.5;
+      const targetPt = askLargest ? points[points.length - 1] : points[0];
+      qText = askLargest
+        ? `සංඛ්‍යා රේඛාවේ ලකුණු කර ඇති A, B, C, D නිඛිල අතරින් <b>විශාලතම</b> නිඛිලය කුමක්ද?`
+        : `සංඛ්‍යා රේඛාවේ ලකුණු කර ඇති A, B, C, D නිඛිල අතරින් <b>කුඩාම</b> නිඛිලය කුමක්ද?`;
+
+      readAnswer = `${targetPt.name} (${fmtInt(targetPt.val)})`;
+      readExplanation = askLargest
+        ? `සියලුම ලකුණු කළ සංඛ්‍යා අතරින් වඩාත්ම <b>දකුණු පසින්</b> පිහිටන්නේ <b>${targetPt.name} (${fmtInt(targetPt.val)})</b> බැවින් එය විශාලතම නිඛිලයයි.`
+        : `සියලුම ලකුණු කළ සංඛ්‍යා අතරින් වඩාත්ම <b>වම් පසින්</b> පිහිටන්නේ <b>${targetPt.name} (${fmtInt(targetPt.val)})</b> බැවින් එය කුඩාම නිඛිලයයි.`;
+      readHighlightData = { type: 'point', val: targetPt.val, color: targetPt.color };
+      options = points.map(p => `${p.name} (${fmtInt(p.val)})`);
+
+    } else {
+      // Type 5: Which marked point is closest to 0?
+      // Ensure unique closest point to 0
+      let minAbs = 99;
+      let closestPt = points[0];
+      let tie = false;
+      points.forEach(p => {
+        const d = Math.abs(p.val);
+        if (d < minAbs) {
+          minAbs = d;
+          closestPt = p;
+          tie = false;
+        } else if (d === minAbs) {
+          tie = true;
+        }
+      });
+
+      if (tie) {
+        // Fallback to relative position question if there's a tie for distance to 0
+        const pRight = points[2];
+        const pLeft = points[1];
+        const diff = pRight.val - pLeft.val;
+        qText = `සංඛ්‍යා රේඛාවේ <b>${pLeft.name}</b> සිට <b>${pRight.name}</b> වෙත යාමට කුමන දිශාවට ඒකක කීයක් ගමන් කළ යුතුද?`;
+        readAnswer = `දකුණට ඒකක ${diff}`;
+        readExplanation = `<b>${pRight.name}</b> පිහිටා ඇත්තේ <b>${pLeft.name}</b> ට <b>දකුණු පසින් ඒකක ${diff}</b> ක් දුරිනි.`;
+        readHighlightData = { type: 'span', from: pLeft.val, to: pRight.val, label: `දකුණට ${diff}` };
+        options = [
+          `දකුණට ඒකක ${diff}`,
+          `වමට ඒකක ${diff}`,
+          `දකුණට ඒකක ${diff + 1}`,
+          `වමට ඒකක ${Math.max(1, diff - 1)}`
+        ];
+      } else {
+        qText = `සංඛ්‍යා රේඛාවේ ලකුණු කර ඇති A, B, C, D ලක්ෂ්‍ය අතරින් <b>0 ට වඩාත්ම ආසන්නයෙන්</b> පිහිටි නිඛිලය කුමක්ද?`;
+        readAnswer = `${closestPt.name} (${fmtInt(closestPt.val)})`;
+        readExplanation = `0 සිට <b>${closestPt.name} (${fmtInt(closestPt.val)})</b> දක්වා ඇත්තේ <b>ඒකක ${minAbs}</b> ක් පමණක් බැවින් 0 ට වඩාත්ම ආසන්න නිඛිලය එයයි.`;
+        readHighlightData = { type: 'span', from: 0, to: closestPt.val, label: `ඒකක ${minAbs}` };
+        options = points.map(p => `${p.name} (${fmtInt(p.val)})`);
+      }
+    }
+
+    document.getElementById('read-question').innerHTML = qText;
+
+    const svg = drawBaseNumberLine('svg-read', null, hideLabels);
+    drawMarkedPoints(svg, points);
+
+    const optContainer = document.getElementById('read-options');
+    optContainer.innerHTML = '';
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-option';
+      btn.textContent = opt;
+      btn.onclick = () => checkReadAnswer(opt);
+      optContainer.appendChild(btn);
+    });
+  }
+
+  function showReadVisualProof() {
+    if (!readHighlightData) return;
+    const svg = document.getElementById('svg-read');
+    const ns = 'http://www.w3.org/2000/svg';
+    const y = 132;
+
+    playSound('scan');
+
+    if (readHighlightData.type === 'span') {
+      const x1 = getX(readHighlightData.from);
+      const x2 = getX(readHighlightData.to);
+      const midX = (x1 + x2) / 2;
+
+      const arc = document.createElementNS(ns, 'path');
+      arc.setAttribute('d', `M ${x1} ${y - 12} Q ${midX} ${y - 82} ${x2} ${y - 12}`);
+      arc.setAttribute('fill', 'none');
+      arc.setAttribute('stroke', '#10B981');
+      arc.setAttribute('stroke-width', '3.5');
+      arc.setAttribute('stroke-dasharray', '6,4');
+      svg.appendChild(arc);
+
+      const lbl = document.createElementNS(ns, 'text');
+      lbl.setAttribute('x', midX);
+      lbl.setAttribute('y', y - 55);
+      lbl.setAttribute('text-anchor', 'middle');
+      lbl.setAttribute('fill', '#065F46');
+      lbl.setAttribute('font-weight', '800');
+      lbl.setAttribute('font-size', '14');
+      lbl.textContent = readHighlightData.label;
+      svg.appendChild(lbl);
+    } else if (readHighlightData.type === 'point') {
+      const x = getX(readHighlightData.val);
+      const ring = document.createElementNS(ns, 'circle');
+      ring.setAttribute('cx', x);
+      ring.setAttribute('cy', y);
+      ring.setAttribute('r', 16);
+      ring.setAttribute('fill', 'none');
+      ring.setAttribute('stroke', '#10B981');
+      ring.setAttribute('stroke-width', '3.5');
+      svg.appendChild(ring);
+    }
+  }
+
+  function checkReadAnswer(selected) {
+    if (readAnswered) return;
+    readAnswered = true;
+
+    showReadVisualProof();
+
+    const fb = document.getElementById('read-feedback');
+    if (selected === readAnswer) {
+      fb.className = 'feedback correct';
+      fb.innerHTML = `🎉 ඉතා නිවැරදියි! ${readExplanation}`;
+      updateScore(true);
+    } else {
+      fb.className = 'feedback wrong';
+      fb.innerHTML = `❌ වැරදියි! නිවැරදි පිළිතුර <b>${readAnswer}</b> වේ. ${readExplanation}`;
+      updateScore(false);
+    }
+
+    document.getElementById('read-next-btn').style.display = 'inline-flex';
+  }
+
+  // ==========================================
+  // MODE 3: COMPARE INTEGERS
+  // ==========================================
+  let compLeft = 0;
+  let compRight = 0;
+  let compAnswered = false;
+
+  function newCompareQuestion() {
+    compAnswered = false;
+    document.getElementById('compare-feedback').style.display = 'none';
+    document.getElementById('compare-next-btn').style.display = 'none';
+    document.getElementById('comp-slot').textContent = '?';
+    document.getElementById('comp-slot').style.background = '#F1F5F9';
+    document.getElementById('comp-slot').style.color = '#4F46E5';
+
+    compLeft = Math.floor(Math.random() * 21) - 10;
+    if (Math.random() < 0.15) {
+      compRight = compLeft;
+    } else {
+      do {
+        compRight = Math.floor(Math.random() * 21) - 10;
+      } while (compRight === compLeft);
+    }
+
+    document.getElementById('comp-left').textContent = fmtInt(compLeft);
+    document.getElementById('comp-right').textContent = fmtInt(compRight);
+
+    drawBaseNumberLine('svg-compare');
+  }
+
+  function checkCompare(symbol) {
+    if (compAnswered) return;
+    compAnswered = true;
+
+    const correctSymbol = compLeft < compRight ? '<' : (compLeft > compRight ? '>' : '=');
+    const isCorrect = symbol === correctSymbol;
+
+    const slot = document.getElementById('comp-slot');
+    slot.textContent = symbol;
+    slot.style.background = isCorrect ? '#D1FAE5' : '#FEE2E2';
+    slot.style.color = isCorrect ? '#065F46' : '#991B1B';
+
+    const svg = document.getElementById('svg-compare');
+    const ns = 'http://www.w3.org/2000/svg';
+    const y = 132;
+
+    const x1 = getX(compLeft);
+    const x2 = getX(compRight);
+
+    const c1 = document.createElementNS(ns, 'circle');
+    c1.setAttribute('cx', x1);
+    c1.setAttribute('cy', y);
+    c1.setAttribute('r', 11);
+    c1.setAttribute('fill', '#2563EB');
+    c1.setAttribute('stroke', '#fff');
+    c1.setAttribute('stroke-width', '3');
+    svg.appendChild(c1);
+
+    const t1 = document.createElementNS(ns, 'text');
+    t1.setAttribute('x', x1);
+    t1.setAttribute('y', y - 22);
+    t1.setAttribute('text-anchor', 'middle');
+    t1.setAttribute('fill', '#1D4ED8');
+    t1.setAttribute('font-weight', 'bold');
+    t1.setAttribute('font-size', '14');
+    t1.textContent = `වම් (${fmtInt(compLeft)})`;
+    svg.appendChild(t1);
+
+    const c2 = document.createElementNS(ns, 'circle');
+    c2.setAttribute('cx', x2);
+    c2.setAttribute('cy', y - (compLeft === compRight ? 18 : 0));
+    c2.setAttribute('r', 11);
+    c2.setAttribute('fill', '#DB2777');
+    c2.setAttribute('stroke', '#fff');
+    c2.setAttribute('stroke-width', '3');
+    svg.appendChild(c2);
+
+    const t2 = document.createElementNS(ns, 'text');
+    t2.setAttribute('x', x2);
+    t2.setAttribute('y', y - (compLeft === compRight ? 40 : 22));
+    t2.setAttribute('text-anchor', 'middle');
+    t2.setAttribute('fill', '#BE185D');
+    t2.setAttribute('font-weight', 'bold');
+    t2.setAttribute('font-size', '14');
+    t2.textContent = `දකුණ (${fmtInt(compRight)})`;
+    svg.appendChild(t2);
+
+    const fb = document.getElementById('compare-feedback');
+    let explanation = '';
+    if (compLeft < compRight) {
+      explanation = `සංඛ්‍යා රේඛාවේ <b>${fmtInt(compRight)}</b> පිහිටා ඇත්තේ <b>${fmtInt(compLeft)}</b> ට දකුණු පසින් බැවින් <b>${fmtInt(compLeft)} &lt; ${fmtInt(compRight)}</b> වේ.`;
+    } else if (compLeft > compRight) {
+      explanation = `සංඛ්‍යා රේඛාවේ <b>${fmtInt(compLeft)}</b> පිහිටා ඇත්තේ <b>${fmtInt(compRight)}</b> ට දකුණු පසින් බැවින් <b>${fmtInt(compLeft)} &gt; ${fmtInt(compRight)}</b> වේ.`;
+    } else {
+      explanation = `නිඛිල දෙකම සංඛ්‍යා රේඛාවේ එකම ස්ථානයේ පිහිටන බැවින් <b>${fmtInt(compLeft)} = ${fmtInt(compRight)}</b> වේ.`;
+    }
+
+    if (isCorrect) {
+      fb.className = 'feedback correct';
+      fb.innerHTML = `🎉 නිවැරදියි! ${explanation}`;
+      updateScore(true);
+    } else {
+      fb.className = 'feedback wrong';
+      fb.innerHTML = `❌ වැරදියි! නිවැරදි සංකේතය <b>${correctSymbol}</b> වේ. ${explanation}`;
+      updateScore(false);
+    }
+
+    document.getElementById('compare-next-btn').style.display = 'inline-flex';
+  }
+
+  // Initialize first question
+  newPlotQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Number Quest – අංක ලෝකය</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg1:#1b1464;--bg2:#6a2c91;--card:rgba(255,255,255,.13);--ink:#fff;--ok:#2ecc71;--bad:#ff5e6c;--gold:#ffd54a}
+html,body{margin:0;min-height:100%}
+body{font-family:"Segoe UI",system-ui,"Noto Sans Sinhala",sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2) 60%,#c2377d);background-attachment:fixed;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);overflow-x:hidden}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.stars span{position:absolute;font-size:22px;opacity:.25;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-24px) rotate(15deg)}}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:16px;backdrop-filter:blur(6px);margin-bottom:12px}
+h1{font-size:2.2rem;margin:.2em 0;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sub{text-align:center;opacity:.85;margin-bottom:14px}
+.mascot{font-size:4.5rem;text-align:center;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;color:#fff;border:0;border-radius:14px;padding:12px 16px;cursor:pointer;font-weight:700;background:#7b4bd6;box-shadow:0 5px 0 #4a2a94;transition:transform .08s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #4a2a94}
+button.big{font-size:1.15rem;padding:14px 22px;background:#ff8a2b;box-shadow:0 5px 0 #b85a0b}
+button.sel{background:#1fb86b;box-shadow:0 5px 0 #0d7a45}
+.lbl{font-weight:700;margin:10px 0 6px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;flex-wrap:wrap}
+.pill{background:rgba(0,0,0,.25);padding:5px 12px;border-radius:99px}
+.bar{height:10px;background:rgba(0,0,0,.25);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd54a,#ff8a2b);width:0;transition:width .4s}
+.prompt{text-align:center;font-size:1rem;opacity:.9}
+.bignum{font-size:clamp(1.7rem,8vw,2.6rem);font-weight:800;text-align:center;letter-spacing:1px;color:var(--gold);word-break:break-all;margin:6px 0}
+.words{font-size:1.25rem;font-weight:700;text-align:center;line-height:1.4;margin:6px 0}
+.chart{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.per{flex:1;background:color-mix(in srgb,var(--c) 28%,#0006);border:2px solid var(--c);border-radius:12px;padding:6px 4px;text-align:center;min-width:0}
+.per b{display:block;font-size:.72rem}
+.per small{display:block;font-weight:400;opacity:.85;font-size:.65rem}
+.per .cells{display:flex;gap:3px;justify-content:center;margin:4px 0}
+.per .cells span{flex:1;max-width:34px;height:34px;line-height:34px;background:rgba(0,0,0,.35);border-radius:8px;font-size:1.2rem;font-weight:800}
+.per i{font-size:.6rem;opacity:.7;font-style:normal;letter-spacing:6px}
+.opts{display:grid;gap:8px}
+.opts button{background:#3d3a9e;box-shadow:0 4px 0 #26236b;text-align:left;font-size:.95rem;line-height:1.3}
+.opts button.right{background:var(--ok);box-shadow:0 4px 0 #17803f}
+.opts button.wrong{background:var(--bad);box-shadow:0 4px 0 #a02634}
+.typed{min-height:56px;background:rgba(0,0,0,.35);border-radius:14px;font-size:2rem;font-weight:800;text-align:center;line-height:56px;letter-spacing:2px;color:var(--gold);word-break:break-all}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pad button{font-size:1.4rem;padding:12px 0;text-align:center}
+.pad .go{background:#1fb86b;box-shadow:0 5px 0 #0d7a45}
+.fb{text-align:center;font-weight:700;font-size:1.05rem;padding:10px;border-radius:14px;margin-top:10px}
+.fb.ok{background:rgba(46,204,113,.3)} .fb.no{background:rgba(255,94,108,.3)}
+.hidden{display:none}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:9;pointer-events:none;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.end .stars3{font-size:3rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="stars" id="bg"></div>
+<div class="wrap">
+
+<div id="home">
+  <div class="mascot">🦉</div>
+  <h1>Number Quest 🚀</h1>
+  <div class="sub">අංක ලෝකය – සංඛ්‍යා කියවමු, ලියමු!</div>
+  <div class="card">
+    <div class="lbl">මට්ටම / Level</div>
+    <div class="row" id="lv">
+      <button data-v="1" class="sel">⭐ දහස් / Thousands</button>
+      <button data-v="2">⭐⭐ මිලියන / Millions</button>
+      <button data-v="3">⭐⭐⭐ බිලියන / Billions</button>
+    </div>
+    <div class="lbl">ක්‍රීඩා ආකාරය / Mode</div>
+    <div class="row" id="md">
+      <button data-v="read" class="sel">📖 කියවන්න (Read)</button>
+      <button data-v="write">✏️ ලියන්න (Write)</button>
+      <button data-v="mix">🎲 දෙකම (Mixed)</button>
+    </div>
+    <div class="row" style="margin-top:18px"><button class="big" id="start">▶ පටන් ගන්න!</button></div>
+    <div class="row" style="margin-top:12px"><button id="mute">🔊 Sound ON</button></div>
+  </div>
+  <div class="card prompt">10 ප්‍රශ්න • ජීවිත 3 ❤️ • නිවැරදි පිළිතුරු දිගටම දුන්නොත් bonus ලකුණු 🔥</div>
+</div>
+
+<div id="game" class="hidden">
+  <div class="top">
+    <span class="pill" id="hearts"></span>
+    <span class="pill" id="lvl"></span>
+    <span class="pill">⭐ <span id="score">0</span></span>
+    <span class="pill" id="streak">🔥 0</span>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="card">
+    <div class="mascot" id="mas" style="font-size:3rem">🦉</div>
+    <div class="prompt" id="prompt"></div>
+    <div id="qbody"></div>
+    <div class="chart" id="chart"></div>
+    <div id="ans"></div>
+    <div id="fb"></div>
+    <div class="row" style="margin-top:10px"><button class="big hidden" id="next">ඊළඟ ➜</button></div>
+  </div>
+</div>
+
+<div id="end" class="hidden end">
+  <div class="card">
+    <div class="mascot" id="emas">🏆</div>
+    <h1 id="etitle"></h1>
+    <div class="stars3" id="estars"></div>
+    <div class="bignum" id="escore"></div>
+    <div class="prompt" id="edet"></div>
+    <div class="row" style="margin-top:16px"><button class="big" id="again">🔁 නැවත ක්‍රීඩා කරන්න</button><button id="menu">🏠 Menu</button></div>
+  </div>
+</div>
+
+</div>
+<script>
+const $=s=>document.querySelector(s);
+// background floaters
+(()=>{const e=['⭐','🔢','✨','➕','🔟','💯','🎈'];let h='';for(let i=0;i<14;i++)h+=`<span style="left:${Math.random()*95}%;top:${Math.random()*95}%;animation-delay:${Math.random()*6}s">${e[i%e.length]}</span>`;$('#bg').innerHTML=h})();
+
+// ---------- sound (WebAudio, no files) ----------
+let ac=null,muted=false;
+function A(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function tone(f,t0,d,type='sine',v=.15){if(muted)return;try{const c=A(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(c.destination);const s=c.currentTime+t0;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d+.05)}catch(e){}}
+const sfx={
+ tap:()=>tone(700,0,.06,'triangle',.08),
+ ok:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.25)),
+ bad:()=>{tone(200,0,.3,'sawtooth',.09);tone(140,.16,.4,'sawtooth',.09)},
+ win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.12,.32)),
+ lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,i*.2,.35,'triangle',.12))
+};
+function confetti(n=26){const em=['⭐','🎉','✨','🎈','🌟','💫'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='conf';d.textContent=em[i%em.length];d.style.left=Math.random()*100+'vw';d.style.animationDuration=(1.5+Math.random()*1.5)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}}
+
+// ---------- number helpers ----------
+const O=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const T=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function h3(n){const s=[];if(n>=100){s.push(O[Math.floor(n/100)]+' hundred');n%=100}if(n>=20)s.push(T[Math.floor(n/10)]+(n%10?'-'+O[n%10]:''));else if(n>0)s.push(O[n]);return s.join(' ')}
+function words(n){if(n===0)return'zero';const p=[];[[1e9,'billion'],[1e6,'million'],[1e3,'thousand'],[1,'']].forEach(([v,nm])=>{const q=Math.floor(n/v);n%=v;if(q)p.push(h3(q)+(nm?' '+nm:''))});return p.join(' ')}
+const fmt=s=>String(s).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function randNum(L){const d=ri([4,7,10][L-1],[6,9,12][L-1]);let s=String(ri(1,9));for(let i=1;i<d;i++)s+=Math.random()<.28?'0':String(ri(0,9));return s}
+function mutate(s){const a=s.split('');const t=ri(0,3);const i=ri(1,a.length-1);
+ if(t===0){const j=ri(0,a.length-2);[a[j],a[j+1]]=[a[j+1],a[j]]}
+ else if(t===1){a[i]=String((+a[i]+ri(1,9))%10)}
+ else if(t===2){const z=a.indexOf('0',1);if(z>0)a[z]=String(ri(1,9));else a[i]='0'}
+ else{if(a.length<12&&Math.random()<.5)a.splice(i,0,'0');else if(a.includes('0',1)){a.splice(a.indexOf('0',1),1)}else a[i]=String((+a[i]+1)%10)}
+ if(a[0]==='0')a[0]=String(ri(1,9));return a.join('')}
+
+// ---------- state ----------
+const G={level:1,mode:'read',q:0,score:0,lives:3,streak:0,right:0,cur:null,locked:false,typed:'',best:0};
+const sel=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sfx.tap();[...$(id).children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');fn(b.dataset.v)});
+sel('#lv',v=>G.level=+v);sel('#md',v=>G.mode=v);
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇 Sound OFF':'🔊 Sound ON';sfx.tap()};
+$('#start').onclick=()=>{A();sfx.tap();begin()};
+$('#again').onclick=()=>{sfx.tap();begin()};
+$('#menu').onclick=()=>{sfx.tap();show('home')};
+$('#next').onclick=()=>{sfx.tap();nextQ()};
+function show(id){['home','game','end'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id))}
+function begin(){Object.assign(G,{q:0,score:0,lives:3,streak:0,right:0});show('game');nextQ()}
+
+function chart(str){const np=[2,3,4][G.level-1],nm=['ඒකක','දහස්','මිලියන','බිලියන'],en=['Ones','Thousands','Millions','Billions'],col=['#60a5fa','#34d399','#ffb142','#ff6b9d'];
+ const pad=str.padStart(np*3,' ');let h='';
+ for(let p=np-1;p>=0;p--){h+=`<div class="per" style="--c:${col[p]}"><b>${en[p]}<small>${nm[p]}</small></b><div class="cells">`;
+  for(let k=0;k<3;k++)h+=`<span>${pad[(np-1-p)*3+k].trim()}</span>`;h+='</div><i>HTO</i></div>'}
+ $('#chart').innerHTML=h}
+function hud(){$('#hearts').textContent='❤️'.repeat(G.lives)+'🖤'.repeat(3-G.lives);$('#lvl').textContent='Level '+G.level;$('#score').textContent=G.score;$('#streak').textContent='🔥 '+G.streak;$('#prog').style.width=(G.q/10*100)+'%'}
+function mas(e){$('#mas').textContent=e}
+
+function nextQ(){
+ if(G.q>=10||G.lives<=0)return endGame();
+ G.q++;G.locked=false;G.typed='';$('#fb').innerHTML='';$('#next').classList.add('hidden');mas('🦉');hud();
+ const type=G.mode==='mix'?(Math.random()<.5?'read':'write'):G.mode;
+ const s=randNum(G.level);G.cur={type,s};
+ if(type==='read'){
+  $('#prompt').textContent=`ප්‍රශ්නය ${G.q}/10 • මෙම සංඛ්‍යාව කියවන්න (Read it)`;
+  $('#qbody').innerHTML=`<div class="bignum">${fmt(s)}</div>`;chart(s);
+  const set=new Map([[words(+s),s]]);let g=0;
+  while(set.size<4&&g++<60){const m=mutate(s);const w=words(+m);if(!set.has(w))set.set(w,m)}
+  const opts=[...set.keys()].sort(()=>Math.random()-.5);
+  $('#ans').className='opts';$('#ans').innerHTML=opts.map(w=>`<button data-w="${w}">${w}</button>`).join('');
+  $('#ans').onclick=e=>{const b=e.target.closest('button');if(b&&!G.locked)answer(b.dataset.w===words(+s),b)};
+ }else{
+  $('#prompt').textContent=`ප්‍රශ්නය ${G.q}/10 • මෙය ඉලක්කමෙන් ලියන්න (Write in digits)`;
+  $('#qbody').innerHTML=`<div class="words">${words(+s)}</div><div class="typed" id="typed">&nbsp;</div>`;chart('');
+  const keys=[1,2,3,4,5,6,7,8,9,'⌫',0,'✔'];
+  $('#ans').className='pad';$('#ans').innerHTML=keys.map(k=>`<button data-k="${k}" ${k==='✔'?'class="go"':''}>${k}</button>`).join('');
+  $('#ans').onclick=e=>{const b=e.target.closest('button');if(b&&!G.locked)key(b.dataset.k)};
+ }
+}
+function key(k){
+ if(k==='⌫'||k==='Backspace'){G.typed=G.typed.slice(0,-1);sfx.tap()}
+ else if(k==='✔'||k==='Enter'){if(G.typed)answer(G.typed===G.cur.s);return}
+ else if(/^\d$/.test(k)){if(G.typed.length>=[6,9,12][G.level-1]||(G.typed===''&&k==='0'))return;G.typed+=k;sfx.tap()}
+ else return;
+ $('#typed').innerHTML=G.typed?fmt(G.typed):'&nbsp;';chart(G.typed)}
+document.addEventListener('keydown',e=>{if(!$('#game').classList.contains('hidden')&&G.cur&&G.cur.type==='write'&&!G.locked)key(e.key)});
+
+function answer(ok,btn){
+ G.locked=true;const c=G.cur;
+ if(c.type==='read'){[...$('#ans').children].forEach(b=>{if(b.dataset.w===words(+c.s))b.classList.add('right')});if(!ok&&btn)btn.classList.add('wrong')}
+ if(ok){G.right++;G.streak++;G.score+=10+Math.min(G.streak,6)*2;mas('🤩');sfx.ok();confetti();
+  $('#fb').innerHTML=`<div class="fb ok">නිවැරදියි! 🎉 ${G.streak>2?'🔥 Streak x'+G.streak:''}<br><small>${fmt(c.s)} = ${words(+c.s)}</small></div>`}
+ else{G.lives--;G.streak=0;mas('😵');sfx.bad();$('#game .card').classList.add('shake');setTimeout(()=>$('#game .card').classList.remove('shake'),450);
+  $('#fb').innerHTML=`<div class="fb no">වැරදියි 😅 නිවැරදි පිළිතුර:<br><b>${fmt(c.s)}</b><br><small>${words(+c.s)}</small></div>`;chart(c.s)}
+ hud();$('#next').classList.remove('hidden');$('#next').textContent=(G.q>=10||G.lives<=0)?'ප්‍රතිඵල 🏁':'ඊළඟ ➜';
+}
+function endGame(){
+ show('end');const win=G.lives>0;const st=G.right>=9?3:G.right>=6?2:G.right>=3?1:0;
+ G.best=Math.max(G.best,G.score);
+ $('#emas').textContent=win?'🏆':'😢';$('#etitle').textContent=win?'සුපිරියි! Well done!':'ආයෙත් උත්සාහ කරමු!';
+ $('#estars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);
+ $('#escore').textContent=G.score+' pts';
+ $('#edet').innerHTML=`නිවැරදි: ${G.right}/${G.q} • හොඳම ලකුණු: ${G.best}`;
+ if(win&&st>0){sfx.win();confetti(60)}else sfx.lose();
+}
+</script>
+</body>
+</html>

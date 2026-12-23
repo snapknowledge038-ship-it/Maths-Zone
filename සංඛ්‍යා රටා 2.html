@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>සංඛ්‍යා රටා: ත්‍රිකෝණ සහ සමචතුරශ්‍ර සංඛ්‍යා ක්‍රීඩාව (සිංහල මාධ්‍ය)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --tri-color: #f97316;
+    --tri-soft: #ffedd5;
+    --sq-color: #0ea5e9;
+    --sq-soft: #e0f2fe;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --warning: #eab308;
+    --danger: #ef4444;
+    --text: #1e293b;
+    --muted: #64748b;
+    --shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+    min-height: 100vh;
+    color: var(--text);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .bg-deco {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .float-shape {
+    position: absolute;
+    opacity: 0.16;
+    animation: drift 14s infinite ease-in-out;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-22px) rotate(12deg); }
+  }
+
+  .app-container {
+    position: relative;
+    z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+
+  header {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 14px 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 2px solid #ffffff;
+    margin-bottom: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .brand-badge {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.35);
+    animation: bounceSlow 2.6s infinite ease-in-out;
+  }
+
+  @keyframes bounceSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .brand-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    line-height: 1.3;
+  }
+  .brand-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+  }
+  .pill.stars {
+    background: #fef9c3;
+    border-color: #fde047;
+    color: #854d0e;
+  }
+  .pill.streak {
+    background: #ffedd5;
+    border-color: #fdba74;
+    color: #9a3412;
+  }
+  .pill.level {
+    background: #e0e7ff;
+    border-color: #a5b4fc;
+    color: #3730a3;
+  }
+
+  .sound-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #e2e8f0;
+    background: white;
+    cursor: pointer;
+    font-size: 1.15rem;
+    display: grid;
+    place-items: center;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .sound-btn:hover {
+    transform: scale(1.08);
+    background: #f1f5f9;
+  }
+
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .nav-tab {
+    background: rgba(255, 255, 255, 0.88);
+    border: 2px solid transparent;
+    border-radius: 18px;
+    padding: 12px 10px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    transition: all 0.22s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .nav-tab:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+  }
+
+  .nav-tab.active {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .panel {
+    display: none;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 2px solid #ffffff;
+    animation: fadeSlide 0.35s ease;
+  }
+  .panel.active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-heading {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .section-heading h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .section-heading p {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  .pattern-switcher {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .mode-btn {
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mode-btn.tri-btn {
+    background: var(--tri-soft);
+    color: #9a3412;
+    border-color: #fdba74;
+  }
+  .mode-btn.tri-btn.active {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+    transform: scale(1.04);
+  }
+
+  .mode-btn.sq-btn {
+    background: var(--sq-soft);
+    color: #075985;
+    border-color: #7dd3fc;
+  }
+  .mode-btn.sq-btn.active {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: white;
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+    transform: scale(1.04);
+  }
+
+  .explorer-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+    align-items: center;
+  }
+
+  @media (max-width: 780px) {
+    .explorer-grid {
+      grid-template-columns: 1fr;
+    }
+    .nav-tabs {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .stage-box {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 2px dashed #cbd5e1;
+    border-radius: 24px;
+    padding: 20px;
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .step-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .circle-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
+    transition: transform 0.15s, background 0.2s;
+  }
+  .circle-btn:hover:not(:disabled) {
+    transform: scale(1.1);
+    background: var(--primary-dark);
+  }
+  .circle-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .step-indicator {
+    background: white;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1rem;
+    border: 2px solid #e2e8f0;
+    min-width: 170px;
+    text-align: center;
+  }
+
+  .visual-canvas {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    min-height: 210px;
+  }
+
+  .tri-pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tri-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-block;
+    animation: popDot 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.18), 0 4px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  .dot.tri-dot {
+    background: radial-gradient(circle at 30% 30%, #fdba74, #f97316);
+  }
+
+  .dot.sq-dot {
+    border-radius: 7px;
+    background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7);
+  }
+
+  @keyframes popDot {
+    0% { transform: scale(0) rotate(-25deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .sq-grid {
+    display: grid;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .info-card {
+    background: #fffbeb;
+    border: 2px solid #fde68a;
+    border-radius: 22px;
+    padding: 20px;
+  }
+  .info-card.sq-theme {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+  }
+
+  .big-number-banner {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed rgba(0, 0, 0, 0.08);
+  }
+  .big-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ea580c;
+    animation: numPulse 0.4s ease;
+  }
+  .sq-theme .big-num {
+    color: #0284c7;
+  }
+  @keyframes numPulse {
+    0% { transform: scale(0.7); }
+    70% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  .formula-pill {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-weight: 700;
+    margin: 10px 0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    font-size: 0.98rem;
+  }
+
+  .sinhala-tip {
+    font-size: 0.96rem;
+    line-height: 1.7;
+    color: #334155;
+    margin-top: 8px;
+  }
+
+  .seq-strip {
+    margin-top: 20px;
+    background: #f8fafc;
+    border-radius: 20px;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+  }
+  .seq-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .seq-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .seq-chip {
+    padding: 7px 14px;
+    border-radius: 12px;
+    background: white;
+    border: 2px solid #cbd5e1;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .seq-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+  .seq-chip.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .game-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f8fafc;
+    padding: 12px 16px;
+    border-radius: 18px;
+    margin-bottom: 18px;
+    border: 2px solid #e2e8f0;
+  }
+
+  .difficulty-select {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .diff-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 2px solid #cbd5e1;
+    background: white;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .diff-btn.active {
+    background: #16a34a;
+    color: white;
+    border-color: #16a34a;
+  }
+
+  .question-card {
+    background: linear-gradient(135deg, #eef2ff 0%, #fdf4ff 100%);
+    border: 2px solid #c7d2fe;
+    border-radius: 24px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .q-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .q-tag.tri { background: #ffedd5; color: #c2410c; }
+  .q-tag.sq { background: #e0f2fe; color: #0369a1; }
+
+  .q-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1e1b4b;
+    margin-bottom: 14px;
+    line-height: 1.55;
+  }
+
+  .sequence-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0 6px;
+  }
+
+  .seq-box {
+    min-width: 62px;
+    height: 62px;
+    padding: 0 12px;
+    border-radius: 16px;
+    background: white;
+    border: 2px solid #94a3b8;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  }
+  .seq-box.mystery {
+    background: #fef08a;
+    border: 3px dashed #eab308;
+    color: #854d0e;
+    animation: pulseMystery 1.4s infinite ease-in-out;
+  }
+  @keyframes pulseMystery {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 560px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .opt-btn {
+    background: white;
+    border: 3px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 16px;
+    font-family: inherit;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+  }
+  .opt-btn:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.02);
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-btn.correct {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: #14532d;
+    animation: jumpSuccess 0.45s ease;
+  }
+  .opt-btn.wrong {
+    background: #fee2e2;
+    border-color: var(--danger);
+    color: #7f1d1d;
+    animation: shakeWrong 0.4s ease;
+  }
+
+  @keyframes jumpSuccess {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.1) translateY(-6px); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shakeWrong {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  .feedback-banner {
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .feedback-banner.show {
+    display: flex;
+    animation: fadeSlide 0.25s ease;
+  }
+  .feedback-banner.ok {
+    background: var(--success-soft);
+    color: #14532d;
+    border: 2px solid #86efac;
+  }
+  .feedback-banner.err {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 2px solid #fca5a5;
+  }
+
+  .next-btn {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
+    transition: transform 0.15s;
+  }
+  .next-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .builder-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 760px) {
+    .builder-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .builder-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 18px;
+    text-align: center;
+  }
+
+  .builder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .action-btn {
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: none;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .action-btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn-add { background: #16a34a; color: white; }
+  .btn-reset { background: #e2e8f0; color: #334155; }
+  .btn-check { background: #f59e0b; color: white; }
+
+  .confetti-piece {
+    position: fixed;
+    top: -16px;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    z-index: 999;
+    pointer-events: none;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    to {
+      transform: translateY(105vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-deco" id="bgDeco"></div>
+
+<div class="app-container">
+  <header>
+    <div class="brand" onclick="switchTab('explore')">
+      <div class="brand-badge">△□</div>
+      <div>
+        <div class="brand-title">සංඛ්‍යා රටා ලෝකය</div>
+        <div class="brand-sub">ත්‍රිකෝණ සහ සමචතුරශ්‍ර සංඛ්‍යා • සිංහල මාධ්‍යය</div>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="pill stars">⭐ තරු: <span id="starCount">0</span></div>
+      <div class="pill streak">🔥 පෙළ: <span id="streakCount">0</span></div>
+      <div class="pill level">🏆 මට්ටම: <span id="levelName">ආරම්භක</span></div>
+      <button class="sound-btn" id="soundToggle" title="ශබ්දය ක්‍රියාත්මක/අක්‍රිය" onclick="toggleSound()">🔊</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-tab="explore" onclick="switchTab('explore')">
+      🔍 රටා හඳුනාගමු
+    </button>
+    <button class="nav-tab" data-tab="play" onclick="switchTab('play')">
+      🎮 සෙල්ලම් කරමු
+    </button>
+    <button class="nav-tab" data-tab="build" onclick="switchTab('build')">
+      🛠️ රටා හදමු
+    </button>
+  </nav>
+
+  <!-- TAB 1: EXPLORE -->
+  <section class="panel active" id="panel-explore">
+    <div class="section-heading">
+      <h2>තිත් වලින් හැදෙන ලස්සන සංඛ්‍යා රටා</h2>
+      <p>පියවරෙන් පියවර තිත් එකතු වන හැටි බලා සංඛ්‍යා රටා පහසුවෙන් මතක තබා ගනිමු!</p>
+    </div>
+
+    <div class="pattern-switcher">
+      <button class="mode-btn tri-btn active" id="btnTri" onclick="setExploreType('tri')">
+        🔺 ත්‍රිකෝණ සංඛ්‍යා
+      </button>
+      <button class="mode-btn sq-btn" id="btnSq" onclick="setExploreType('sq')">
+        🟦 සමචතුරශ්‍ර සංඛ්‍යා
+      </button>
+    </div>
+
+    <div class="explorer-grid">
+      <div class="stage-box">
+        <div class="visual-canvas" id="exploreCanvas"></div>
+
+        <div class="step-controls">
+          <button class="circle-btn" id="prevStepBtn" onclick="changeStep(-1)">−</button>
+          <div class="step-indicator" id="stepLabel">1 වන රටාව</div>
+          <button class="circle-btn" id="nextStepBtn" onclick="changeStep(1)">+</button>
+        </div>
+      </div>
+
+      <div class="info-card" id="exploreInfoCard">
+        <div class="big-number-banner">
+          <div>
+            <div style="font-size:0.88rem;font-weight:700;color:#64748b;" id="infoSubtitle">1 වන ත්‍රිකෝණ සංඛ්‍යාව</div>
+            <div class="big-num" id="infoBigNum">1</div>
+          </div>
+          <div style="font-size:2.2rem;" id="infoShapeIcon">🔺</div>
+        </div>
+
+        <div class="formula-pill" id="infoFormula">එකතුව: 1 = 1</div>
+        <p class="sinhala-tip" id="infoTip">
+          පළමු තිත තබමු. ඊළඟ රටාවට තිත් 2ක් එකතු වූ විට 1 + 2 = 3 ලැබේ!
+        </p>
+      </div>
+    </div>
+
+    <div class="seq-strip">
+      <div class="seq-label">ඉක්මනින් තෝරා බලන්න (අංකයක් මත ඔබන්න):</div>
+      <div class="seq-chips" id="seqChips"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PLAY GAME -->
+  <section class="panel" id="panel-play">
+    <div class="game-top-bar">
+      <div style="font-weight:800;color:#334155;">
+        ප්‍රශ්නය අංක <span id="qNumber">1</span> • නිවැරදි පිළිතුර තෝරන්න!
+      </div>
+      <div class="difficulty-select">
+        <button class="diff-btn active" data-diff="easy" onclick="setDifficulty('easy')">පහසු (1–5)</button>
+        <button class="diff-btn" data-diff="medium" onclick="setDifficulty('medium')">මධ්‍යම (1–8)</button>
+        <button class="diff-btn" data-diff="hard" onclick="setDifficulty('hard')">අභියෝග (1–10)</button>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <span class="q-tag tri" id="qTag">🔺 ත්‍රිකෝණ සංඛ්‍යා</span>
+      <div class="q-text" id="qText">ඊළඟ සංඛ්‍යාව කුමක්ද?</div>
+      <div class="sequence-boxes" id="qSequence"></div>
+      <div id="qVisualHint" style="margin-top:12px;display:flex;justify-content:center;"></div>
+    </div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="feedback-banner" id="feedbackBanner">
+      <span id="feedbackText"></span>
+      <button class="next-btn" onclick="generateQuestion()">ඊළඟ ප්‍රශ්නය ➔</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: BUILDER LAB -->
+  <section class="panel" id="panel-build">
+    <div class="section-heading">
+      <h2>ඔබම රටා හදන විද්‍යාගාරය</h2>
+      <p>පේළි එකතු කරමින් ත්‍රිකෝණ හෝ සමචතුරශ්‍ර සංඛ්‍යා රටාවක් සාදා පරීක්ෂා කර බලන්න!</p>
+    </div>
+
+    <div class="pattern-switcher">
+      <button class="mode-btn tri-btn active" id="buildTriBtn" onclick="setBuildMode('tri')">
+        🔺 ත්‍රිකෝණයක් හදමු
+      </button>
+      <button class="mode-btn sq-btn" id="buildSqBtn" onclick="setBuildMode('sq')">
+        🟦 සමචතුරශ්‍රයක් හදමු
+      </button>
+    </div>
+
+    <div class="builder-layout">
+      <div class="builder-box">
+        <div style="font-weight:800;color:#475569;margin-bottom:10px;" id="builderTitle">
+          පේළි ගණන: 3
+        </div>
+        <div class="visual-canvas" id="builderCanvas"></div>
+        <div class="builder-actions">
+          <button class="action-btn btn-add" onclick="adjustBuildRows(1)">+ පේළියක් එක් කරන්න</button>
+          <button class="action-btn btn-reset" onclick="adjustBuildRows(-1)">− අඩු කරන්න</button>
+          <button class="action-btn btn-reset" onclick="resetBuilder()">↺ මුල සිට</button>
+        </div>
+      </div>
+
+      <div class="builder-box" style="text-align:left;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <h3 style="color:var(--primary-dark);margin-bottom:10px;">📊 ඔබ හැදූ රටාවේ විස්තරය</h3>
+          <div class="formula-pill" id="builderCountText">මුළු තිත් ගණන: 6</div>
+          <div class="formula-pill" id="builderRuleText">රටාව: 1 + 2 + 3 = 6</div>
+          <p class="sinhala-tip" id="builderExplain">
+            ඔබ 3 වන ත්‍රිකෝණ සංඛ්‍යාව වන <strong>6</strong> සාදා ඇත!
+            පළමු පේළියේ තිත 1යි, දෙවන පේළියේ තිත් 2යි, තුන්වන පේළියේ තිත් 3යි.
+          </p>
+        </div>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:2px dashed #cbd5e1;">
+          <div style="font-weight:700;font-size:0.94rem;margin-bottom:8px;color:#334155;">
+            🎯 අභියෝගය: ඉලක්ක සංඛ්‍යාවට ගැළපෙන රටාව හදන්න!
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="font-weight:800;color:#4f46e5;" id="targetChallengeText">ඉලක්කය: 10 (4 වන ත්‍රිකෝණ සංඛ්‍යාව)</span>
+            <button class="action-btn btn-check" onclick="checkBuilderChallenge()">✓ පරීක්ෂා කරන්න</button>
+            <button class="action-btn btn-reset" onclick="newBuilderChallenge()">🎲 අලුත් ඉලක්කයක්</button>
+          </div>
+          <div id="builderChallengeMsg" style="margin-top:10px;font-weight:800;min-height:24px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const sinhalaOrdinals = {
+    1: "1 වන", 2: "2 වන", 3: "3 වන", 4: "4 වන", 5: "5 වන",
+    6: "6 වන", 7: "7 වන", 8: "8 වන", 9: "9 වන", 10: "10 වන"
+  };
+
+  function triValue(n) { return (n * (n + 1)) / 2; }
+  function sqValue(n) { return n * n; }
+
+  const state = {
+    stars: 0,
+    streak: 0,
+    qCount: 1,
+    soundOn: true,
+    exploreType: 'tri',
+    exploreN: 1,
+    difficulty: 'easy',
+    currentAnswer: null,
+    answered: false,
+    buildType: 'tri',
+    buildN: 3,
+    challenge: { type: 'tri', n: 4 }
+  };
+
+  let audioCtx = null;
+  function playTone(type) {
+    if (!state.soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'pop') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(780, now + 0.09);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.start(now); osc.stop(now + 0.1);
+      } else if (type === 'correct') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, now + idx * 0.08);
+          g.gain.setValueAtTime(0.14, now + idx * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.22);
+        });
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.linearRampToValueAtTime(160, now + 0.22);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now); osc.stop(now + 0.24);
+      }
+    } catch (e) {}
+  }
+
+  function toggleSound() {
+    state.soundOn = !state.soundOn;
+    document.getElementById('soundToggle').textContent = state.soundOn ? '🔊' : '🔇';
+  }
+
+  function updateStats() {
+    document.getElementById('starCount').textContent = state.stars;
+    document.getElementById('streakCount').textContent = state.streak;
+    document.getElementById('qNumber').textContent = state.qCount;
+    let lvl = "ආරම්භක";
+    if (state.stars >= 25) lvl = "රටා විශාරද 🏆";
+    else if (state.stars >= 12) lvl = "දක්ෂයා ⭐";
+    else if (state.stars >= 5) lvl = "ගවේෂක 🚀";
+    document.getElementById('levelName').textContent = lvl;
+  }
+
+  function launchConfetti() {
+    const colors = ['#f97316', '#0ea5e9', '#22c55e', '#eab308', '#ec4899', '#8b5cf6'];
+    for (let i = 0; i < 28; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDuration = (1.3 + Math.random() * 1.4) + 's';
+      piece.style.animationDelay = (Math.random() * 0.25) + 's';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 3000);
+    }
+  }
+
+  function switchTab(tabName) {
+    playTone('pop');
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'panel-' + tabName);
+    });
+    if (tabName === 'play' && state.currentAnswer === null) {
+      generateQuestion();
+    }
+    if (tabName === 'build') {
+      renderBuilder();
+    }
+  }
+
+  function buildPatternElement(type, n, compact = false) {
+    const dotSize = compact ? 16 : (n > 7 ? 20 : 26);
+    const gap = compact ? 4 : (n > 7 ? 5 : 8);
+
+    if (type === 'tri') {
+      const pyramid = document.createElement('div');
+      pyramid.className = 'tri-pyramid';
+      pyramid.style.gap = gap + 'px';
+      let delayIndex = 0;
+      for (let row = 1; row <= n; row++) {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'tri-row';
+        rowDiv.style.gap = gap + 'px';
+        for (let c = 0; c < row; c++) {
+          const d = document.createElement('span');
+          d.className = 'dot tri-dot';
+          d.style.width = dotSize + 'px';
+          d.style.height = dotSize + 'px';
+          d.style.animationDelay = (delayIndex * 0.025) + 's';
+          delayIndex++;
+          rowDiv.appendChild(d);
+        }
+        pyramid.appendChild(rowDiv);
+      }
+      return pyramid;
+    } else {
+      const grid = document.createElement('div');
+      grid.className = 'sq-grid';
+      grid.style.gridTemplateColumns = `repeat(${n}, ${dotSize}px)`;
+      grid.style.gap = gap + 'px';
+      const total = n * n;
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement('span');
+        d.className = 'dot sq-dot';
+        d.style.width = dotSize + 'px';
+        d.style.height = dotSize + 'px';
+        d.style.animationDelay = (i * 0.02) + 's';
+        grid.appendChild(d);
+      }
+      return grid;
+    }
+  }
+
+  function setExploreType(type) {
+    playTone('pop');
+    state.exploreType = type;
+    document.getElementById('btnTri').classList.toggle('active', type === 'tri');
+    document.getElementById('btnSq').classList.toggle('active', type === 'sq');
+    renderExplore();
+  }
+
+  function changeStep(delta) {
+    const next = state.exploreN + delta;
+    if (next >= 1 && next <= 10) {
+      playTone('pop');
+      state.exploreN = next;
+      renderExplore();
+    }
+  }
+
+  function renderExplore() {
+    const n = state.exploreN;
+    const isTri = state.exploreType === 'tri';
+    const val = isTri ? triValue(n) : sqValue(n);
+
+    const canvas = document.getElementById('exploreCanvas');
+    canvas.innerHTML = '';
+    canvas.appendChild(buildPatternElement(state.exploreType, n, false));
+
+    document.getElementById('stepLabel').textContent = `${sinhalaOrdinals[n]} රටාව (පියවර ${n})`;
+    document.getElementById('prevStepBtn').disabled = n <= 1;
+    document.getElementById('nextStepBtn').disabled = n >= 10;
+
+    const card = document.getElementById('exploreInfoCard');
+    card.classList.toggle('sq-theme', !isTri);
+
+    document.getElementById('infoSubtitle').textContent = isTri
+      ? `${sinhalaOrdinals[n]} ත්‍රිකෝණ සංඛ්‍යාව`
+      : `${sinhalaOrdinals[n]} සමචතුරශ්‍ර සංඛ්‍යාව`;
+
+    const bigNumEl = document.getElementById('infoBigNum');
+    bigNumEl.textContent = val;
+    bigNumEl.style.animation = 'none';
+    void bigNumEl.offsetWidth;
+    bigNumEl.style.animation = 'numPulse 0.4s ease';
+
+    document.getElementById('infoShapeIcon').textContent = isTri ? '🔺' : '🟦';
+
+    if (isTri) {
+      const terms = [];
+      for (let i = 1; i <= n; i++) terms.push(i);
+      document.getElementById('infoFormula').textContent = `එකතුව: ${terms.join(' + ')} = ${val}`;
+      document.getElementById('infoTip').innerHTML = n === 1
+        ? `පළමු පේළියේ ඇත්තේ <strong>1</strong> තිතක් පමණි. ඊළඟ රටාවට තිත් 2ක පේළියක් එක් කළ විට 1 + 2 = 3 ලැබේ!`
+        : `පේළි 1 සිට ${n} දක්වා තිත් ගණන එකතු කළ විට <strong>${val}</strong> ලැබේ. පෙර ත්‍රිකෝණ සංඛ්‍යාවට <strong>${n}</strong>ක් එකතු කිරීමෙන්ද මෙය ලැබේ!`;
+    } else {
+      document.getElementById('infoFormula').textContent = `ගුණ කිරීම: ${n} × ${n} = ${val}`;
+      document.getElementById('infoTip').innerHTML =
+        `පේළි <strong>${n}</strong>ක සහ තීරු <strong>${n}</strong>ක සමචතුරශ්‍ර හැඩයකට තිත් තැබූ විට මුළු තිත් ගණන <strong>${n} × ${n} = ${val}</strong> වේ!`;
+    }
+
+    const chipsBox = document.getElementById('seqChips');
+    chipsBox.innerHTML = '';
+    for (let i = 1; i <= 10; i++) {
+      const chip = document.createElement('button');
+      chip.className = 'seq-chip' + (i === n ? ' active' : '');
+      chip.textContent = isTri ? triValue(i) : sqValue(i);
+      chip.onclick = () => {
+        playTone('pop');
+        state.exploreN = i;
+        renderExplore();
+      };
+      chipsBox.appendChild(chip);
+    }
+  }
+
+  function setDifficulty(diff) {
+    playTone('pop');
+    state.difficulty = diff;
+    document.querySelectorAll('.diff-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.diff === diff);
+    });
+    generateQuestion();
+  }
+
+  function getMaxN() {
+    if (state.difficulty === 'easy') return 5;
+    if (state.difficulty === 'medium') return 8;
+    return 10;
+  }
+
+  function generateQuestion() {
+    state.answered = false;
+    const banner = document.getElementById('feedbackBanner');
+    banner.className = 'feedback-banner';
+
+    const maxN = getMaxN();
+    const types = ['tri', 'sq'];
+    const type = types[Math.floor(Math.random() * types.length)];
+    const fn = type === 'tri' ? triValue : sqValue;
+
+    const targetN = 3 + Math.floor(Math.random() * Math.max(1, maxN - 2));
+    const answer = fn(targetN);
+    state.currentAnswer = answer;
+
+    const tag = document.getElementById('qTag');
+    const qText = document.getElementById('qText');
+    const seqBox = document.getElementById('qSequence');
+    const hintBox = document.getElementById('qVisualHint');
+    hintBox.innerHTML = '';
+
+    if (type === 'tri') {
+      tag.className = 'q-tag tri';
+      tag.textContent = '🔺 ත්‍රිකෝණ සංඛ්‍යා රටාව';
+      qText.textContent = `මෙම ත්‍රිකෝණ සංඛ්‍යා රටාවේ (?) තැනට එන නිවැරදි සංඛ්‍යාව කුමක්ද?`;
+    } else {
+      tag.className = 'q-tag sq';
+      tag.textContent = '🟦 සමචතුරශ්‍ර සංඛ්‍යා රටාව';
+      qText.textContent = `මෙම සමචතුරශ්‍ර සංඛ්‍යා රටාවේ (?) තැනට එන නිවැරදි සංඛ්‍යාව කුමක්ද?`;
+    }
+
+    const startIdx = Math.max(1, targetN - 3);
+    seqBox.innerHTML = '';
+    for (let i = startIdx; i < targetN; i++) {
+      const box = document.createElement('div');
+      box.className = 'seq-box';
+      box.textContent = fn(i);
+      seqBox.appendChild(box);
+      const arrow = document.createElement('span');
+      arrow.textContent = '➔';
+      arrow.style.color = '#94a3b8';
+      arrow.style.fontWeight = '800';
+      seqBox.appendChild(arrow);
+    }
+
+    const mystery = document.createElement('div');
+    mystery.className = 'seq-box mystery';
+    mystery.textContent = '?';
+    seqBox.appendChild(mystery);
+
+    if (state.difficulty !== 'hard') {
+      hintBox.appendChild(buildPatternElement(type, targetN, true));
+    }
+
+    const opts = new Set([answer]);
+    const deltas = [-6, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 9];
+    while (opts.size < 4) {
+      const candidate = answer + deltas[Math.floor(Math.random() * deltas.length)];
+      if (candidate > 0 && candidate !== answer) {
+        opts.add(candidate);
+      }
+    }
+
+    const shuffled = Array.from(opts).sort(() => Math.random() - 0.5);
+    const grid = document.getElementById('optionsGrid');
+    grid.innerHTML = '';
+
+    shuffled.forEach(val => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = val;
+      btn.onclick = () => checkAnswer(val, btn, type, targetN);
+      grid.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(chosen, btnEl, type, n) {
+    if (state.answered) return;
+    state.answered = true;
+
+    const allBtns = document.querySelectorAll('.opt-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    const banner = document.getElementById('feedbackBanner');
+    const fbText = document.getElementById('feedbackText');
+
+    const explanation = type === 'tri'
+      ? `${sinhalaOrdinals[n]} ත්‍රිකෝණ සංඛ්‍යාව = ${state.currentAnswer} (1 සිට ${n} දක්වා එකතුව)`
+      : `${sinhalaOrdinals[n]} සමචතුරශ්‍ර සංඛ්‍යාව = ${state.currentAnswer} (${n} × ${n})`;
+
+    if (chosen === state.currentAnswer) {
+      btnEl.classList.add('correct');
+      state.stars += 2;
+      state.streak += 1;
+      state.qCount += 1;
+      playTone('correct');
+      launchConfetti();
+      banner.className = 'feedback-banner show ok';
+      fbText.innerHTML = `🎉 සුපිරි! නිවැරදියි (+2 ⭐) — ${explanation}`;
+    } else {
+      btnEl.classList.add('wrong');
+      allBtns.forEach(b => {
+        if (Number(b.textContent) === state.currentAnswer) b.classList.add('correct');
+      });
+      state.streak = 0;
+      state.qCount += 1;
+      playTone('wrong');
+      banner.className = 'feedback-banner show err';
+      fbText.innerHTML = `😊 ළඟයි! නිවැරදි පිළිතුර <strong>${state.currentAnswer}</strong> — ${explanation}`;
+    }
+
+    updateStats();
+  }
+
+  function setBuildMode(type) {
+    playTone('pop');
+    state.buildType = type;
+    document.getElementById('buildTriBtn').classList.toggle('active', type === 'tri');
+    document.getElementById('buildSqBtn').classList.toggle('active', type === 'sq');
+    document.getElementById('builderChallengeMsg').textContent = '';
+    renderBuilder();
+  }
+
+  function adjustBuildRows(delta) {
+    const next = state.buildN + delta;
+    if (next >= 1 && next <= 8) {
+      playTone('pop');
+      state.buildN = next;
+      document.getElementById('builderChallengeMsg').textContent = '';
+      renderBuilder();
+    }
+  }
+
+  function resetBuilder() {
+    playTone('pop');
+    state.buildN = 1;
+    document.getElementById('builderChallengeMsg').textContent = '';
+    renderBuilder();
+  }
+
+  function renderBuilder() {
+    const n = state.buildN;
+    const isTri = state.buildType === 'tri';
+    const val = isTri ? triValue(n) : sqValue(n);
+
+    document.getElementById('builderTitle').textContent = isTri
+      ? `ත්‍රිකෝණ පේළි ගණන: ${n}`
+      : `සමචතුරශ්‍ර පැත්තේ තිත් ගණන: ${n}`;
+
+    const canvas = document.getElementById('builderCanvas');
+    canvas.innerHTML = '';
+    canvas.appendChild(buildPatternElement(state.buildType, n, false));
+
+    document.getElementById('builderCountText').textContent = `මුළු තිත් ගණන: ${val}`;
+    if (isTri) {
+      const terms = [];
+      for (let i = 1; i <= n; i++) terms.push(i);
+      document.getElementById('builderRuleText').textContent = `රටාව: ${terms.join(' + ')} = ${val}`;
+      document.getElementById('builderExplain').innerHTML =
+        `ඔබ <strong>${sinhalaOrdinals[n]} ත්‍රිකෝණ සංඛ්‍යාව (${val})</strong> සාදා ඇත.`;
+    } else {
+      document.getElementById('builderRuleText').textContent = `රටාව: ${n} × ${n} = ${val}`;
+      document.getElementById('builderExplain').innerHTML =
+        `ඔබ <strong>${sinhalaOrdinals[n]} සමචතුරශ්‍ර සංඛ්‍යාව (${val})</strong> සාදා ඇත.`;
+    }
+
+    updateChallengeLabel();
+  }
+
+  function updateChallengeLabel() {
+    const { type, n } = state.challenge;
+    const targetVal = type === 'tri' ? triValue(n) : sqValue(n);
+    const label = type === 'tri'
+      ? `ඉලක්කය: ${targetVal} (${sinhalaOrdinals[n]} ත්‍රිකෝණ සංඛ්‍යාව හදන්න)`
+      : `ඉලක්කය: ${targetVal} (${sinhalaOrdinals[n]} සමචතුරශ්‍ර සංඛ්‍යාව හදන්න)`;
+    document.getElementById('targetChallengeText').textContent = label;
+  }
+
+  function newBuilderChallenge() {
+    playTone('pop');
+    const type = Math.random() < 0.5 ? 'tri' : 'sq';
+    const n = 2 + Math.floor(Math.random() * 5);
+    state.challenge = { type, n };
+    document.getElementById('builderChallengeMsg').textContent = '';
+    updateChallengeLabel();
+  }
+
+  function checkBuilderChallenge() {
+    const msgEl = document.getElementById('builderChallengeMsg');
+    if (state.buildType === state.challenge.type && state.buildN === state.challenge.n) {
+      const val = state.challenge.type === 'tri' ? triValue(state.challenge.n) : sqValue(state.challenge.n);
+      state.stars += 3;
+      updateStats();
+      playTone('correct');
+      launchConfetti();
+      msgEl.style.color = '#15803d';
+      msgEl.textContent = `🎉 නියමයි! ඔබ ${val} රටාව නිවැරදිව හැදුවා! (+3 ⭐)`;
+    } else {
+      playTone('wrong');
+      msgEl.style.color = '#b91c1c';
+      msgEl.textContent = `තව පොඩ්ඩක් බලන්න — හැඩය සහ පේළි ගණන ඉලක්කයට ගැළපිය යුතුයි!`;
+    }
+  }
+
+  function initBackground() {
+    const bg = document.getElementById('bgDeco');
+    const items = ['△', '□', '●', '★', '◆'];
+    const colors = ['#f97316', '#0ea5e9', '#a855f7', '#22c55e', '#ec4899'];
+    for (let i = 0; i < 12; i++) {
+      const el = document.createElement('div');
+      el.className = 'float-shape';
+      el.textContent = items[i % items.length];
+      el.style.color = colors[i % colors.length];
+      el.style.fontSize = (28 + (i % 4) * 14) + 'px';
+      el.style.left = ((i * 9) % 94) + '%';
+      el.style.top = ((i * 17) % 88) + '%';
+      el.style.animationDelay = (i * 0.6) + 's';
+      bg.appendChild(el);
+    }
+  }
+
+  initBackground();
+  renderExplore();
+  generateQuestion();
+  renderBuilder();
+  updateStats();
+</script>
+</body>
+</html>

@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සංඛ්‍යා ලෝකය - සංඛ්‍යා රේඛාව සහ සංසන්දනය</title>
+    <!-- Google Fonts for Sinhala & Friendly Rounded Numbers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Sinhala:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=vaqPcxTqOtlZvudiEDrSJCAFvvLwV80MeZY7F1TxRO0HWA1xgeZb0xWER7V9laxkvnMjtlogEP-OfsyW9kIMgP4_-1mRxJmBHLjRssD7pefSUzU1nIGe0gcDYakaf7JsiE8FJJ_LQ_FuPaQh3TihzzT440DVoojkoiftzgV_FSzYfo10eqLChCN5DfzM4peud18QCTzJbGxDZIMQl0Zm749G6cARay6oxV6I9BIdzWlPV5VNj4vXMroLfivq7A3DEKaCVM_YQ4DLUX4_sDCzZbAJi61oTLlEFDDxlhE5hqfd95B_e0C2FM6JXmzy7xXx4hhMsVD8-inFBB29FB_6KMlm0z47BjQpK0Esw7ALH_SwaPIxVj7yGqohtMGEPextdWOv7456pivbLCPSf9Dns3Dw8ws1zoQgigY-Avhtxom5GNDnNhtpQmLrYU_hEbWyQos0HVO5BSr99A9Yr7U12-cKz3W8nkJT3qOVjTYvNyOdsEBJULwoDGPBvutrmVXMi1LbQHY6_hJcxU9UE1k6Tm94W4JwFVhSqEKhOEd6NUbOhHN-zv6OTGwCSVUIRc1D39z1BIIFd-Zuc5rmllk6s8ybWLyUov_BD7WzRSw7Yyn2Pd4-i_h_TCqlxUDjPrzZHFiidIBhXqThmO8qctq_f4bmgHhkogjUIz5mMT-nfxOfT71lMnxkEHjCRqbq6myvN4ADm-NYZQGub1GK1iFnysUP6-_gQAtvXZzfsUQ45SSDprW26QlcCxud5VvEw9tQwQ94a7TyPHNJ8DMYxVAO500fRi_YpJo-646R6RL9R1AnT0GSFEH_M6uGNGC0L9-LS2bmz6v6Odm8FrAklS6OXNdwwLk1y2Gw0kf0AbQP2wysBdTwszKjgVS7vuTNoBtQDNkt2Ii8qPG3rNEXKbybQMFPQKLW67C5HToQZVBfYpQPtn4yKbaCOrXYdiD48KF4c3ZJBmOpMpoofghh2TArFSnROlBWiv2AlnMbRbsAVSDz075tUooAuT_ndaBQlLkF9woC8o4BTSeoVFZpRPuEe1EGuLUsOGcvFRdtKLS_Dqx8xYYn1sJjuPGC5VmCmAXD3chazbYNu_VnpylzIXlCLTZwa0QGKULDZEEKpgaWUpGzYZrjEWgDTb2ORZ3qk4VM4ox3f_JWDwtfqMKC5VnTmZ_M3_NYaMEg3CtFT6QHu8UVp0pujGtgDoQI8lGUBWo0z3eJobOufFVzWuJCU9AAJjiHPev1xmDc4NAjn7yYQ7E9AVA2OPTQjcvFiBcTQCyVRPV9hV5DHaWOKI7twnGkdbAOuzzmIRdsnCYMfAGt0ly8A79lt5CRlnxLFfEtbVAk5dIZzrO8z9dbQO9AIBttwCupAJuEg9873HiS-yMJkTkfrvRUosRS05ZVWR2Jywi9C-sgnheIWGn-Nh-WuR-3lvSDyePmHzTcYpt9qFY-Xb6GGMBMWgz5nNM53aEGOI2EBux5NnYnYGxXzFzwHmaO_bYu0vH1uISuqqCcN9nvho3CD0ePLbRw8ZG_ocpJGJB2EuMLWA1nu_6STVxPS0axjg_ya9jrOJn4ijPK62YzHWXH5zK4e41n6wpWQ5dG3qMFM1yJoS0ISOi6YPUmzL8E_OiCUIZrG1UGXv30FTKfI-dcCeFg78LcqibPd6_mGwRZEXL8LqWaZgUBccC8Jo7ICotO8sUwrceXTk3draf41r62C8lZh2NKNaJ_ci9HmMoJePtCTApYthAnKnQdTD2VTNRudZL3sogWsoBellhl2PR9PcAm0POeloMI9Teyc0E2" nonce="6efb8bdf6050d8c7170f8954a42adec0" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9tYWlsLWF0dGFjaG1lbnQuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2F0dGFjaG1lbnQvdS8wLz91aT0yJmlrPTZmZDI4NDU1NTMmYXR0aWQ9MC4xJnBlcm1tc2dpZD1tc2ctZjoxODgzOTg5NDAxNzU4OTA1NzM1JnRoPTFhMjU0NjYxMGM3MGI1ODcmdmlldz1hdHQmZGlzcD1zYWZlJnJlYWxhdHRpZD0xYTI1NDY1YjdjODZjMTM1YmQ3MSZ6dyZzYWRkYmF0PUFOR2pkSi1LcGpwMXZ2aS1tM3FhVnFjOE5kYjZCSGo1b3ZfQ0VKMzRkNVNSVmZsVFJNd1hkODVrU3ZDbVZRZWFwSnhKUjlob2F2YmxWNk40eHNWdElNWTE0NWRIamFLbGNDOXFzVllHMmRaTHdIbUJqZmtHcG1FeVRLb1gzOGY0b3U4RVRkdWtwOUp5a1BKalcyWEhFN3VYN0V3dWxaNXRib3Roc25BQko3eklzYlA1QzlTVkVJTERaVk9TUTVrWDlDTHZlS3YxQXF4NlZJaTlzNWdJRFBoZ1g2WWtCRGVKT0dsSHFTQS12UlUxZ01XLW5xVTBkNDFVdkpXX3JEc2xPeV9pYXJVU0ZqbTFmY2g2YnJPdmp2THRLR3ZyRzdXTlhlSEhkcU9uS1VUSDBjQ3BmdE5tQ0wxcGwwQVhtZjNuVUIyVzQ0eDlnb1hMcHY5LWx0S2JLdEFqWV9rQUlCT1BUZkRDR1RZQU15a2xUaE5kaWtMeHFLSDJFY043SW9KYnM3VGM4WlZQVDlIVTA4MTNNc01WblhiMFJsX0JvUWg3UEZIOG5fYkh1Mm1vdG1rNDJuYXRhZzUwVmtySFlfVU5rZVNVV0FkblJaZjBCaTFmd2NWQ2k0azBWSE14ZHIxLU1qbm1BQmxIREwxMkN2QUZjUXVLSF95MThYYlROLVp3RV9wMHM4bGRTYjVpY1U4M2cxMTItNG4wZFBzU2xjN081bU1UUUExUm9FS2FvNUhCRHp3eHFTN2tFczlRR3hzTnBEMnU3SVZteEx6TDlGRW1IUDZNbll4eDV3anFwTXRlTTZUUlZ0Si04azJwaXY4RDdzUVZscFEtNDB6clJpNEh2QU0zSHZkcW9LaGpzS2xNcW9MUENRdUF6WkJYYWdpT2xzSU1UamdjanJjWmpXQmwzeklTTGRpNkh1ejY1QjdvdFY3RzM3ODkzeDBjODZsWDR3MGFMZHIyOFpvSFRUMnBER3NoVTBseXJVU1lkWjhhVFdRbUoxUG5aNHJobmVVaVp5NFA1S29odVVxcTF2WFZlOVVKaGlyUlBnaWNQcU82T1F2RkotMjc4WlIzNXA3SmVRNlBhYmRaZXhOOE5QdHhfQkhHbHB3MmVKN0RxRm02NjI3d0FsTmJoRkloNDc4azRDUDFyYW95ajd5RFU1S1Awb2dONWNXUXhhRFRqWTBwS01DYmxqZ2FCVkJWcV9INTNlTUxxOWFjVUxXOVVmR1lZY0piSnJndFBJOXlFYnBhcGZRdC13UkVJaTZ1ZDFCWUY1TTFZLTVEc3pRb3BGNGYwZk9qUWVaelY0aGFnNi1FRGpzRC1USGRrUElyeHRRRXVPT3ppeVBhck9QaDB6b0NZTGt2NzVUOVZkR0NrdnRYMmotZjlzcXB1S1ppT0U0NFJNUEpQMkVYUUtyU2NYRUdPVFkxZmp2ZVZyUkpaaFVNMEphejc5Zkh6Vi1zZGlvNnJpSDM"/><style>
+        /* ==========================================================================
+           CSS VARIABLES & THEME DESIGN TOKENS
+           ========================================================================== */
+        :root {
+            --sky-top: #7dd3fc;
+            --sky-bottom: #e0f2fe;
+            --grass-light: #86efac;
+            --grass-dark: #22c55e;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --secondary-dark: #d97706;
+            --accent: #ec4899;
+            --accent-dark: #be185d;
+            --success: #10b981;
+            --success-dark: #047857;
+            --danger: #f43f5e;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --font-si: 'Noto Sans Sinhala', sans-serif;
+            --font-num: 'Fredoka', 'Noto Sans Sinhala', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: var(--font-si);
+            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 65%, var(--grass-light) 65%, var(--grass-dark) 100%);
+            min-height: 100vh;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           ANIMATED BACKGROUND SCENERY (CLOUDS, SUN, HILLS)
+           ========================================================================== */
+        .scenery {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sun {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            width: 85px;
+            height: 85px;
+            animation: spinSlow 40s linear infinite;
+        }
+
+        .cloud {
+            position: absolute;
+            opacity: 0.85;
+            animation: floatCloud linear infinite;
+        }
+
+        .cloud-1 { top: 40px; left: -150px; width: 130px; animation-duration: 38s; }
+        .cloud-2 { top: 110px; left: -200px; width: 100px; animation-duration: 52s; animation-delay: -15s; }
+        .cloud-3 { top: 65px; left: -180px; width: 150px; animation-duration: 45s; animation-delay: -28s; }
+
+        @keyframes floatCloud {
+            from { transform: translateX(-200px); }
+            to { transform: translateX(calc(100vw + 250px)); }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* ==========================================================================
+           MAIN CONTAINER & HEADER HUD
+           ========================================================================== */
+        .app-container {
+            width: 100%;
+            max-width: 980px;
+            padding: 16px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 3px solid #ffffff;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0284c7;
+            text-shadow: 1px 1px 0px #bae6fd;
+        }
+
+        .hud-stats {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid #e2e8f0;
+        }
+
+        .stat-pill.score { background: #fef3c7; border-color: #fde68a; color: #b45309; }
+        .stat-pill.streak { background: #fce7f3; border-color: #fbcfe8; color: #be185d; }
+        .stat-pill.level { background: #dcfce7; border-color: #bbf7d0; color: #15803d; }
+
+        .num-font {
+            font-family: var(--font-num);
+            font-weight: 700;
+        }
+
+        /* ==========================================================================
+           3D BUBBLE BUTTONS
+           ========================================================================== */
+        .btn-3d {
+            font-family: var(--font-si);
+            font-weight: 700;
+            border: none;
+            border-radius: 18px;
+            padding: 12px 22px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+            position: relative;
+        }
+
+        .btn-3d:active {
+            transform: translateY(4px);
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+            box-shadow: 0 5px 0 #1d4ed8, 0 8px 15px rgba(29, 78, 216, 0.25);
+        }
+        .btn-blue:active { box-shadow: 0 1px 0 #1d4ed8; }
+
+        .btn-green {
+            background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+            box-shadow: 0 5px 0 #047857, 0 8px 15px rgba(4, 120, 87, 0.25);
+        }
+        .btn-green:active { box-shadow: 0 1px 0 #047857; }
+
+        .btn-orange {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+            box-shadow: 0 5px 0 #b45309, 0 8px 15px rgba(180, 83, 9, 0.25);
+        }
+        .btn-orange:active { box-shadow: 0 1px 0 #b45309; }
+
+        .btn-pink {
+            background: linear-gradient(180deg, #f472b6 0%, #ec4899 100%);
+            box-shadow: 0 5px 0 #be185d, 0 8px 15px rgba(190, 24, 93, 0.25);
+        }
+        .btn-pink:active { box-shadow: 0 1px 0 #be185d; }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 100%);
+            box-shadow: 0 5px 0 #6d28d9, 0 8px 15px rgba(109, 40, 217, 0.25);
+        }
+        .btn-purple:active { box-shadow: 0 1px 0 #6d28d9; }
+
+        .btn-icon {
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================================================
+           SCREENS (MENU & GAMEPLAY)
+           ========================================================================== */
+        .screen {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.94) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Menu Screen */
+        .welcome-banner {
+            background: var(--card-bg);
+            border-radius: 32px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            border: 4px solid #ffffff;
+        }
+
+        .welcome-banner h1 {
+            font-size: 2rem;
+            color: #0369a1;
+            margin-bottom: 8px;
+        }
+
+        .welcome-banner p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        /* Level Selector Pills */
+        .level-selector {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .level-chip {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 145px;
+        }
+
+        .level-chip.selected {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            color: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .level-chip span.range-tag {
+            font-family: var(--font-num);
+            font-size: 0.9rem;
+            background: #e2e8f0;
+            padding: 2px 10px;
+            border-radius: 10px;
+            margin-top: 4px;
+            color: #334155;
+        }
+
+        .level-chip.selected span.range-tag {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Mode Cards Grid */
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .mode-card {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 24px 20px;
+            text-align: center;
+            border: 4px solid #ffffff;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            transition: transform 0.2s ease;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .mode-icon-box {
+            width: 90px;
+            height: 90px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+        }
+
+        .mode-card h2 {
+            font-size: 1.35rem;
+            color: var(--text-main);
+        }
+
+        .mode-card p {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* ==========================================================================
+           GAMEPLAY BOARD STYLES
+           ========================================================================== */
+        .game-board {
+            background: var(--card-bg);
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+            border: 4px solid #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .progress-wrapper {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 16px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 2px solid #cbd5e1;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #34d399, #10b981);
+            border-radius: 999px;
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .question-banner {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 3px solid #93c5fd;
+            border-radius: 24px;
+            padding: 16px 28px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .question-text {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            line-height: 1.4;
+        }
+
+        .target-badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            font-family: var(--font-num);
+            font-size: 1.7rem;
+            padding: 2px 16px;
+            border-radius: 16px;
+            margin: 0 6px;
+            box-shadow: 0 4px 0 #b45309;
+            vertical-align: middle;
+        }
+
+        /* ==========================================================================
+           INTERACTIVE NUMBER LINE COMPONENT (MODE 1 & VISUAL HELPER)
+           ========================================================================== */
+        .number-line-stage {
+            width: 100%;
+            background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 3px solid #86efac;
+            border-radius: 26px;
+            padding: 20px 12px 16px;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .nl-inner {
+            min-width: 680px;
+            position: relative;
+            padding-top: 75px; /* Space for hopping frog character */
+            padding-bottom: 12px;
+            margin: 0 auto;
+        }
+
+        /* Cute Frog Character on Number Line */
+        .frog-character {
+            position: absolute;
+            top: 4px;
+            width: 64px;
+            height: 64px;
+            transform: translateX(-50%);
+            transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 20;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 6px rgba(0,0,0,0.18));
+        }
+
+        .frog-hopping {
+            animation: frogJump 0.35s ease;
+        }
+
+        @keyframes frogJump {
+            0% { transform: translateX(-50%) translateY(0) scale(1); }
+            50% { transform: translateX(-50%) translateY(-28px) scale(1.12); }
+            100% { transform: translateX(-50%) translateY(0) scale(1); }
+        }
+
+        /* The Horizontal Line & Ticks */
+        .nl-axis-wrapper {
+            position: relative;
+            height: 85px;
+            margin: 0 36px;
+        }
+
+        .nl-main-line {
+            position: absolute;
+            top: 22px;
+            left: -16px;
+            right: -16px;
+            height: 8px;
+            background: #0284c7;
+            border-radius: 999px;
+        }
+
+        /* Left & Right Arrows on Number Line */
+        .nl-main-line::before, .nl-main-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            transform: translateY(-50%);
+        }
+        .nl-main-line::before {
+            left: -10px;
+            border-right: 14px solid #0284c7;
+        }
+        .nl-main-line::after {
+            right: -10px;
+            border-left: 14px solid #0284c7;
+        }
+
+        .nl-tick-node {
+            position: absolute;
+            top: 0;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            group: tick;
+            padding: 4px;
+        }
+
+        .nl-lilypad {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #4ade80;
+            border: 3px solid #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 0 #15803d;
+            transition: transform 0.15s ease, background 0.15s ease;
+            z-index: 5;
+        }
+
+        .nl-tick-node:hover .nl-lilypad {
+            transform: scale(1.15);
+            background: #fde047;
+            border-color: #ca8a04;
+        }
+
+        .nl-tick-node.active-pos .nl-lilypad {
+            background: #facc15;
+            border-color: #b45309;
+            transform: scale(1.15);
+        }
+
+        .nl-tick-node.zero-mark .nl-lilypad {
+            border-width: 4px;
+            border-color: #dc2626;
+        }
+
+        .nl-number-label {
+            margin-top: 8px;
+            font-family: var(--font-num);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e293b;
+            background: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+        }
+
+        .nl-tick-node.zero-mark .nl-number-label {
+            background: #fee2e2;
+            border-color: #f87171;
+            color: #b91c1c;
+        }
+
+        /* Step Controls under Number Line */
+        .nl-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .current-pos-display {
+            background: #fef9c3;
+            border: 3px solid #facc15;
+            padding: 8px 18px;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #854d0e;
+        }
+
+        /* ==========================================================================
+           NUMBER COMPARISON ARENA (MODE 2)
+           ========================================================================== */
+        .comparison-arena {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cards-versus-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .num-card {
+            width: 140px;
+            height: 165px;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-num);
+            font-size: 3.4rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: 0 10px 0 rgba(0,0,0,0.15), 0 14px 25px rgba(0,0,0,0.12);
+            border: 5px solid white;
+            position: relative;
+            animation: popIn 0.35s ease;
+        }
+
+        .num-card.left-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+
+        .num-card.right-card {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+        }
+
+        .num-card-tag {
+            position: absolute;
+            top: 10px;
+            font-family: var(--font-si);
+            font-size: 0.85rem;
+            background: rgba(255,255,255,0.25);
+            padding: 2px 12px;
+            border-radius: 999px;
+        }
+
+        .symbol-slot {
+            width: 96px;
+            height: 96px;
+            border-radius: 26px;
+            background: #f8fafc;
+            border: 4px dashed #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-num);
+            font-size: 3rem;
+            font-weight: 700;
+            color: #475569;
+            transition: all 0.25s ease;
+        }
+
+        .symbol-slot.filled {
+            border-style: solid;
+            border-color: #10b981;
+            background: #d1fae5;
+            color: #047857;
+            transform: scale(1.08);
+        }
+
+        /* Visual Comparison Helper Bar (Mini Number Line) */
+        .mini-nl-helper {
+            width: 100%;
+            max-width: 650px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 12px 24px 24px;
+            position: relative;
+        }
+
+        .mini-nl-title {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .mini-line {
+            height: 6px;
+            background: #94a3b8;
+            border-radius: 999px;
+            position: relative;
+            margin: 0 12px;
+        }
+
+        .mini-dot {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mini-dot span {
+            position: absolute;
+            top: 24px;
+            font-family: var(--font-num);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .mini-dot.dot-a { background: #2563eb; color: #1d4ed8; }
+        .mini-dot.dot-b { background: #db2777; color: #be185d; }
+        .mini-dot.dot-equal { background: #7c3aed; color: #6d28d9; }
+
+        /* Comparison Choice Buttons */
+        .compare-choices {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .compare-btn {
+            min-width: 145px;
+            padding: 14px 20px;
+            border-radius: 22px;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .compare-btn .big-sym {
+            font-family: var(--font-num);
+            font-size: 2.2rem;
+            line-height: 1;
+        }
+
+        .compare-btn .sym-label {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        /* ==========================================================================
+           FEEDBACK BANNER & LEVEL COMPLETE MODAL
+           ========================================================================== */
+        .feedback-toast {
+            min-height: 54px;
+            width: 100%;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 10px 20px;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+
+        .feedback-neutral {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .feedback-success {
+            background: #dcfce7;
+            color: #15803d;
+            border: 2px solid #4ade80;
+            animation: bounceSmall 0.4s ease;
+        }
+
+        .feedback-error {
+            background: #ffe4e6;
+            color: #be123c;
+            border: 2px solid #fb7185;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        @keyframes bounceSmall {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 90;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            border: 5px solid #fde047;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stars-showcase {
+            display: flex;
+            gap: 10px;
+            font-size: 3rem;
+            margin: 6px 0;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 640px) {
+            .brand-title { font-size: 1.15rem; }
+            .welcome-banner h1 { font-size: 1.55rem; }
+            .question-text { font-size: 1.2rem; }
+            .num-card { width: 110px; height: 135px; font-size: 2.6rem; }
+            .symbol-slot { width: 76px; height: 76px; font-size: 2.4rem; }
+            .compare-btn { min-width: 100px; padding: 12px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Sky & Scenery Background -->
+    <div class="scenery">
+        <!-- Smiling Sun SVG -->
+        <svg class="sun" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="28" fill="#fde047" stroke="#f59e0b" stroke-width="4"/>
+            <g stroke="#f59e0b" stroke-width="5" stroke-linecap="round">
+                <line x1="50" y1="6" x2="50" y2="16"/>
+                <line x1="50" y1="84" x2="50" y2="94"/>
+                <line x1="6" y1="50" x2="16" y2="50"/>
+                <line x1="84" y1="50" x2="94" y2="50"/>
+                <line x1="19" y1="19" x2="26" y2="26"/>
+                <line x1="74" y1="74" x2="81" y2="81"/>
+                <line x1="81" y1="19" x2="74" y2="26"/>
+                <line x1="26" y1="74" x2="19" y2="81"/>
+            </g>
+        </svg>
+
+        <!-- Fluffy Clouds -->
+        <svg class="cloud cloud-1" viewBox="0 0 200 100">
+            <path d="M45,80 L155,80 C175,80 185,65 180,50 C176,36 160,30 148,34 C142,15 118,8 100,18 C84,6 58,14 54,34 C38,32 22,44 24,60 C26,72 34,80 45,80 Z" fill="#ffffff"/>
+        </svg>
+        <svg class="cloud cloud-2" viewBox="0 0 200 100">
+            <path d="M45,80 L155,80 C175,80 185,65 180,50 C176,36 160,30 148,34 C142,15 118,8 100,18 C84,6 58,14 54,34 C38,32 22,44 24,60 C26,72 34,80 45,80 Z" fill="#ffffff"/>
+        </svg>
+        <svg class="cloud cloud-3" viewBox="0 0 200 100">
+            <path d="M45,80 L155,80 C175,80 185,65 180,50 C176,36 160,30 148,34 C142,15 118,8 100,18 C84,6 58,14 54,34 C38,32 22,44 24,60 C26,72 34,80 45,80 Z" fill="#ffffff"/>
+        </svg>
+    </div>
+
+    <!-- Celebration Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main Game Container -->
+    <div class="app-container">
+        
+        <!-- Top Navigation & Score Bar -->
+        <header class="top-bar">
+            <div class="brand">
+                <!-- Cute Frog Mascot Icon -->
+                <svg width="42" height="42" viewBox="0 0 100 100">
+                    <circle cx="50" cy="56" r="36" fill="#22c55e" stroke="#15803d" stroke-width="4"/>
+                    <circle cx="34" cy="28" r="13" fill="#22c55e" stroke="#15803d" stroke-width="4"/>
+                    <circle cx="66" cy="28" r="13" fill="#22c55e" stroke="#15803d" stroke-width="4"/>
+                    <circle cx="34" cy="28" r="7" fill="#ffffff"/>
+                    <circle cx="66" cy="28" r="7" fill="#ffffff"/>
+                    <circle cx="35" cy="28" r="3.5" fill="#0f172a"/>
+                    <circle cx="65" cy="28" r="3.5" fill="#0f172a"/>
+                    <ellipse cx="26" cy="54" rx="6" ry="4" fill="#f472b6" opacity="0.7"/>
+                    <ellipse cx="74" cy="54" rx="6" ry="4" fill="#f472b6" opacity="0.7"/>
+                    <path d="M35,62 Q50,76 65,62" fill="none" stroke="#14532d" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-title">සංඛ්‍යා ලෝකය</span>
+            </div>
+
+            <div class="hud-stats">
+                <div class="stat-pill level" title="වත්මන් මට්ටම">
+                    <span>🎯 මට්ටම:</span>
+                    <span id="hud-level-text">1</span>
+                </div>
+                <div class="stat-pill score" title="ලකුණු">
+                    <span>⭐ ලකුණු:</span>
+                    <span id="hud-score" class="num-font">0</span>
+                </div>
+                <div class="stat-pill streak" title="නොකඩවා නිවැරදි පිළිතුරු">
+                    <span>🔥 පෙළ:</span>
+                    <span id="hud-streak" class="num-font">0</span>
+                </div>
+                <button id="btn-sound-toggle" class="btn-3d btn-orange btn-icon" title="ශබ්දය සක්‍රීය/අක්‍රීය කරන්න" aria-label="Sound Toggle">
+                    🔊
+                </button>
+                <button id="btn-home" class="btn-3d btn-blue btn-icon" style="display: none;" title="මුල් පිටුවට">
+                    🏠
+                </button>
+            </div>
+        </header>
+
+        <!-- ======================================================================
+             SCREEN 1: MAIN MENU
+             ====================================================================== -->
+        <main id="screen-menu" class="screen active">
+            <div class="welcome-banner">
+                <h1>ආයුබෝවන්! සංඛ්‍යා සෙල්ලමට එන්න! 🎉</h1>
+                <p>පළමුව පහතින් ඔබට කැමති මට්ටම (Level) තෝරා, ඉන්පසු ක්‍රීඩා කිරීමට කැමති කොටස තෝරන්න.</p>
+
+                <!-- Level Difficulty Selector -->
+                <div class="level-selector" id="level-selector">
+                    <div class="level-chip selected" data-level="1">
+                        <span>🌱 මට්ටම 1 (පහසු)</span>
+                        <span class="range-tag">0 සිට 10 දක්වා</span>
+                    </div>
+                    <div class="level-chip" data-level="2">
+                        <span>🚀 මට්ටම 2 (මධ්‍යම)</span>
+                        <span class="range-tag">0 සිට 20 දක්වා</span>
+                    </div>
+                    <div class="level-chip" data-level="3">
+                        <span>🏆 මට්ටම 3 (අභියෝග)</span>
+                        <span class="range-tag">-5 සිට 5 දක්වා (සෘණ සංඛ්‍යා)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Modes -->
+            <div class="modes-grid">
+                <!-- Mode 1: Number Line -->
+                <div class="mode-card">
+                    <div class="mode-icon-box" style="background: #dcfce7;">
+                        <svg width="64" height="64" viewBox="0 0 80 80">
+                            <line x1="8" y1="54" x2="72" y2="54" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="20" cy="54" r="6" fill="#22c55e"/>
+                            <circle cx="40" cy="54" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                            <circle cx="60" cy="54" r="6" fill="#22c55e"/>
+                            <path d="M20,44 Q30,20 40,42" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 3"/>
+                            <circle cx="40" cy="30" r="10" fill="#16a34a"/>
+                        </svg>
+                    </div>
+                    <h2>1. සංඛ්‍යා රේඛාව</h2>
+                    <p>පුංචි ගෙම්බාට නිවැරදි සංඛ්‍යාව මතට පැනීමට උදව් කරන්න!</p>
+                    <button class="btn-3d btn-green" onclick="startGame('numberline')">
+                        සෙල්ලම් කරමු ▶
+                    </button>
+                </div>
+
+                <!-- Mode 2: Number Comparison -->
+                <div class="mode-card">
+                    <div class="mode-icon-box" style="background: #fce7f3;">
+                        <svg width="64" height="64" viewBox="0 0 80 80">
+                            <rect x="8" y="20" width="24" height="40" rx="6" fill="#3b82f6"/>
+                            <text x="20" y="46" fill="white" font-family="Fredoka, sans-serif" font-weight="bold" font-size="18" text-anchor="middle">8</text>
+                            <rect x="48" y="20" width="24" height="40" rx="6" fill="#ec4899"/>
+                            <text x="60" y="46" fill="white" font-family="Fredoka, sans-serif" font-weight="bold" font-size="18" text-anchor="middle">5</text>
+                            <text x="40" y="47" fill="#f59e0b" font-family="Fredoka, sans-serif" font-weight="bold" font-size="22" text-anchor="middle">&gt;</text>
+                        </svg>
+                    </div>
+                    <h2>2. සංඛ්‍යා සංසන්දනය</h2>
+                    <p>සංඛ්‍යා දෙකක් සසඳා විශාල (&gt;), කුඩා (&lt;) හෝ සමාන (=) ලකුණ තෝරන්න.</p>
+                    <button class="btn-3d btn-pink" onclick="startGame('compare')">
+                        සෙල්ලම් කරමු ▶
+                    </button>
+                </div>
+
+                <!-- Mode 3: Mixed Challenge -->
+                <div class="mode-card">
+                    <div class="mode-icon-box" style="background: #ede9fe;">
+                        <svg width="64" height="64" viewBox="0 0 80 80">
+                            <polygon points="40,10 49,30 70,32 54,46 59,67 40,56 21,67 26,46 10,32 31,30" fill="#facc15" stroke="#d97706" stroke-width="3"/>
+                            <circle cx="34" cy="38" r="2.5" fill="#1e293b"/>
+                            <circle cx="46" cy="38" r="2.5" fill="#1e293b"/>
+                            <path d="M35,45 Q40,50 45,45" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h2>3. මිශ්‍ර අභියෝගය</h2>
+                    <p>සංඛ්‍යා රේඛාව සහ සංඛ්‍යා සංසන්දනය යන දෙකම මිශ්‍ර වූ විනෝදජනක අභියෝගය!</p>
+                    <button class="btn-3d btn-purple" onclick="startGame('mixed')">
+                        අභියෝගය අරඹන්න ★
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- ======================================================================
+             SCREEN 2: GAMEPLAY ARENA
+             ====================================================================== -->
+        <section id="screen-game" class="screen">
+            <div class="game-board">
+                
+                <!-- Question Progress Bar -->
+                <div class="progress-wrapper">
+                    <span style="font-weight: 700; color: #475569;">ප්‍රශ්නය <span id="q-current" class="num-font">1</span> / <span id="q-total" class="num-font">8</span></span>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Instruction Prompt -->
+                <div class="question-banner">
+                    <div class="question-text" id="question-prompt">
+                        සංඛ්‍යා රේඛාව මත <span class="target-badge">5</span> ලකුණු කරන්න!
+                    </div>
+                </div>
+
+                <!-- AREA A: NUMBER LINE PLOTTING ACTIVITY -->
+                <div id="activity-numberline" style="width: 100%; display: none; flex-direction: column; gap: 16px;">
+                    <div class="number-line-stage" id="nl-scroll-container">
+                        <div class="nl-inner" id="nl-inner">
+                            <!-- Cute Animated Frog -->
+                            <div class="frog-character" id="frog-actor" style="left: 0%;">
+                                <svg viewBox="0 0 100 100" width="64" height="64">
+                                    <!-- Hind Legs -->
+                                    <ellipse cx="22" cy="76" rx="14" ry="8" fill="#16a34a"/>
+                                    <ellipse cx="78" cy="76" rx="14" ry="8" fill="#16a34a"/>
+                                    <!-- Body -->
+                                    <circle cx="50" cy="56" r="34" fill="#22c55e" stroke="#15803d" stroke-width="4"/>
+                                    <ellipse cx="50" cy="64" rx="22" ry="16" fill="#86efac"/>
+                                    <!-- Eyes -->
+                                    <circle cx="34" cy="26" r="13" fill="#22c55e" stroke="#15803d" stroke-width="4"/>
+                                    <circle cx="66" cy="26" r="13" fill="#22c55e" stroke="#15803d" stroke-width="4"/>
+                                    <circle cx="34" cy="26" r="7.5" fill="#ffffff"/>
+                                    <circle cx="66" cy="26" r="7.5" fill="#ffffff"/>
+                                    <circle cx="35" cy="26" r="4" fill="#0f172a"/>
+                                    <circle cx="65" cy="26" r="4" fill="#0f172a"/>
+                                    <!-- Cheeks & Smile -->
+                                    <ellipse cx="25" cy="52" rx="6" ry="3.5" fill="#f472b6" opacity="0.75"/>
+                                    <ellipse cx="75" cy="52" rx="6" ry="3.5" fill="#f472b6" opacity="0.75"/>
+                                    <path d="M36,58 Q50,72 64,58" fill="none" stroke="#14532d" stroke-width="4" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+
+                            <!-- Axis & Ticks generated dynamically via JS -->
+                            <div class="nl-axis-wrapper" id="nl-axis">
+                                <div class="nl-main-line"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stepper & Confirm Controls -->
+                    <div class="nl-controls">
+                        <button class="btn-3d btn-blue" onclick="moveFrogStep(-1)">
+                            ◀ වමට පනින්න (-1)
+                        </button>
+                        <div class="current-pos-display">
+                            ගෙම්බා සිටින තැන: <span id="frog-pos-readout" class="num-font" style="font-size: 1.35rem; color: #b45309;">0</span>
+                        </div>
+                        <button class="btn-3d btn-blue" onclick="moveFrogStep(1)">
+                            දකුණට පනින්න (+1) ▶
+                        </button>
+                    </div>
+
+                    <div style="display: flex; justify-content: center; margin-top: 4px;">
+                        <button class="btn-3d btn-green" style="font-size: 1.2rem; padding: 14px 36px;" onclick="checkNumberLineAnswer()">
+                            ✔ පිළිතුර පරීක්ෂා කරන්න
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AREA B: NUMBER COMPARISON ACTIVITY -->
+                <div id="activity-compare" class="comparison-arena" style="display: none;">
+                    
+                    <div class="cards-versus-row">
+                        <div class="num-card left-card">
+                            <span class="num-card-tag">පළමු සංඛ්‍යාව</span>
+                            <span id="comp-num-a">7</span>
+                        </div>
+
+                        <div class="symbol-slot" id="comp-slot">?</div>
+
+                        <div class="num-card right-card">
+                            <span class="num-card-tag">දෙවන සංඛ්‍යාව</span>
+                            <span id="comp-num-b">4</span>
+                        </div>
+                    </div>
+
+                    <!-- Visual Number Line Helper for Comparison -->
+                    <div class="mini-nl-helper">
+                        <div class="mini-nl-title">💡 ඉඟිය: සංඛ්‍යා රේඛාවේ දකුණු පැත්තට වන්නට ඇති සංඛ්‍යාව විශාලයි!</div>
+                        <div class="mini-line" id="mini-comp-line">
+                            <div class="mini-dot dot-a" id="mini-dot-a"><span id="mini-lbl-a">7</span></div>
+                            <div class="mini-dot dot-b" id="mini-dot-b"><span id="mini-lbl-b">4</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Answer Buttons -->
+                    <div class="compare-choices">
+                        <button class="btn-3d btn-blue compare-btn" onclick="checkComparisonAnswer('<')">
+                            <span class="big-sym">&lt;</span>
+                            <span class="sym-label">කුඩායි</span>
+                        </button>
+                        <button class="btn-3d btn-orange compare-btn" onclick="checkComparisonAnswer('=')">
+                            <span class="big-sym">=</span>
+                            <span class="sym-label">සමානයි</span>
+                        </button>
+                        <button class="btn-3d btn-pink compare-btn" onclick="checkComparisonAnswer('>')">
+                            <span class="big-sym">&gt;</span>
+                            <span class="sym-label">විශාලයි</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback Toast Message -->
+                <div class="feedback-toast feedback-neutral" id="feedback-box">
+                    සූදානම්! නිවැරදි පිළිතුර ලබා දෙන්න.
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================================================
+         LEVEL COMPLETION CELEBRATION MODAL
+         ========================================================================== -->
+    <div class="modal-overlay" id="complete-modal">
+        <div class="modal-card">
+            <h2 style="font-size: 1.8rem; color: #0284c7;">🎉 ඉතා විශිෂ්ටයි! 🎉</h2>
+            <p style="font-size: 1.1rem; color: #475569;" id="modal-summary-text">
+                ඔබ මෙම වටය සාර්ථකව අවසන් කළා!
+            </p>
+            <div class="stars-showcase" id="modal-stars">⭐⭐⭐</div>
+            <div class="stat-pill score" style="font-size: 1.2rem; padding: 10px 24px;">
+                <span>මුළු ලකුණු:</span>
+                <span id="modal-final-score" class="num-font">0</span>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 8px;">
+                <button class="btn-3d btn-green" onclick="playNextRound()">
+                    ඊළඟ වටය ▶
+                </button>
+                <button class="btn-3d btn-blue" onclick="goHome()">
+                    මුල් පිටුවට 🏠
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. SYNTHESIZED WEB AUDIO API SOUND ENGINE (NO EXTERNAL AUDIO FILES)
+           ========================================================================== */
+        class SoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            toggleMute() {
+                this.muted = !this.muted;
+                return this.muted;
+            }
+
+            // Cute frog hop sound (rising pitch chirp)
+            playHop() {
+                if (this.muted) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(260, now);
+                osc.frequency.exponentialRampToValueAtTime(560, now + 0.14);
+
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            }
+
+            // Soft button pop click
+            playClick() {
+                if (this.muted) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(480, now);
+                osc.frequency.exponentialRampToValueAtTime(300, now + 0.07);
+
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            }
+
+            // Cheerful ascending chime for correct answer
+            playCorrect() {
+                if (this.muted) return;
+                this.init();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const now = this.ctx.currentTime + idx * 0.09;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.24, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                });
+            }
+
+            // Gentle, friendly boing for wrong answer (encouraging, not harsh)
+            playWrong() {
+                if (this.muted) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.linearRampToValueAtTime(175, now + 0.25);
+
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.26);
+            }
+
+            // Victory Fanfare melody
+            playFanfare() {
+                if (this.muted) return;
+                this.init();
+                const melody = [
+                    { f: 523.25, t: 0, d: 0.14 },
+                    { f: 523.25, t: 0.15, d: 0.14 },
+                    { f: 523.25, t: 0.30, d: 0.14 },
+                    { f: 659.25, t: 0.45, d: 0.25 },
+                    { f: 587.33, t: 0.72, d: 0.20 },
+                    { f: 659.25, t: 0.94, d: 0.20 },
+                    { f: 783.99, t: 1.16, d: 0.45 }
+                ];
+                melody.forEach(n => {
+                    const now = this.ctx.currentTime + n.t;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(n.f, now);
+
+                    gain.gain.setValueAtTime(0.26, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + n.d);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + n.d);
+                });
+            }
+        }
+
+        const sound = new SoundEngine();
+
+        /* ==========================================================================
+           2. CONFETTI CELEBRATION ENGINE (HTML5 CANVAS)
+           ========================================================================== */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function launchConfetti(count = 75) {
+            const colors = ['#f43f5e', '#3b82f6', '#10b981', '#facc15', '#a855f7', '#fb923c'];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 260,
+                    y: window.innerHeight * 0.45,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 1.2) * 13,
+                    size: Math.random() * 9 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    life: 100 + Math.random() * 40
+                });
+            }
+            if (!confettiAnimId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.35; // gravity
+                p.rotation += p.rotSpeed;
+                p.life--;
+
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                confettiCtx.restore();
+
+                if (p.life <= 0) {
+                    confettiParticles.splice(idx, 1);
+                }
+            });
+
+            if (confettiParticles.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimId = null;
+            }
+        }
+
+        /* ==========================================================================
+           3. GAME STATE & CONFIGURATION
+           ========================================================================== */
+        const LEVEL_CONFIG = {
+            1: { min: 0, max: 10, label: '1 (0 - 10)' },
+            2: { min: 0, max: 20, label: '2 (0 - 20)' },
+            3: { min: -5, max: 5, label: '3 (-5 සිට 5)' }
+        };
+
+        const state = {
+            selectedLevel: 1,
+            mode: 'numberline', // 'numberline' | 'compare' | 'mixed'
+            score: 0,
+            streak: 0,
+            questionIndex: 0,
+            totalQuestions: 8,
+            correctInRound: 0,
+            isLocked: false,
+
+            // Current Question Data
+            currentType: 'numberline',
+            targetNumber: 0,
+            frogPosition: 0,
+            compA: 0,
+            compB: 0,
+            lastQuestionSignature: ''
+        };
+
+        /* ==========================================================================
+           4. UI INITIALIZATION & EVENT LISTENERS
+           ========================================================================== */
+        // Level Chip Selection
+        document.querySelectorAll('.level-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                sound.playClick();
+                document.querySelectorAll('.level-chip').forEach(c => c.classList.remove('selected'));
+                chip.classList.add('selected');
+                state.selectedLevel = parseInt(chip.dataset.level, 10);
+                document.getElementById('hud-level-text').textContent = state.selectedLevel;
+            });
+        });
+
+        // Sound Mute/Unmute Toggle
+        const btnSound = document.getElementById('btn-sound-toggle');
+        btnSound.addEventListener('click', () => {
+            const isMuted = sound.toggleMute();
+            btnSound.textContent = isMuted ? '🔇' : '🔊';
+            if (!isMuted) sound.playClick();
+        });
+
+        // Home Button
+        const btnHome = document.getElementById('btn-home');
+        btnHome.addEventListener('click', () => {
+            sound.playClick();
+            goHome();
+        });
+
+        // Keyboard Support (Left/Right arrows & Enter for Number Line)
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('screen-game').classList.contains('active')) return;
+            if (state.isLocked) return;
+
+            if (state.currentType === 'numberline') {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    moveFrogStep(-1);
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    moveFrogStep(1);
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkNumberLineAnswer();
+                }
+            }
+        });
+
+        function goHome() {
+            document.getElementById('complete-modal').classList.remove('open');
+            document.getElementById('screen-game').classList.remove('active');
+            document.getElementById('screen-menu').classList.add('active');
+            btnHome.style.display = 'none';
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-score').textContent = state.score;
+            document.getElementById('hud-streak').textContent = state.streak;
+            document.getElementById('hud-level-text').textContent = state.selectedLevel;
+        }
+
+        function setFeedback(message, type = 'neutral') {
+            const box = document.getElementById('feedback-box');
+            box.className = `feedback-toast feedback-${type}`;
+            box.innerHTML = message;
+        }
+
+        /* ==========================================================================
+           5. GAME FLOW & QUESTION GENERATION
+           ========================================================================== */
+        function startGame(mode) {
+            sound.playClick();
+            state.mode = mode;
+            state.questionIndex = 0;
+            state.correctInRound = 0;
+            state.isLocked = false;
+
+            document.getElementById('screen-menu').classList.remove('active');
+            document.getElementById('screen-game').classList.add('active');
+            btnHome.style.display = 'inline-flex';
+
+            updateHUD();
+            nextQuestion();
+        }
+
+        function playNextRound() {
+            sound.playClick();
+            document.getElementById('complete-modal').classList.remove('open');
+            // Advance level automatically if player did great and isn't at max level
+            if (state.correctInRound >= 6 && state.selectedLevel < 3) {
+                state.selectedLevel++;
+                document.querySelectorAll('.level-chip').forEach(c => {
+                    c.classList.toggle('selected', parseInt(c.dataset.level, 10) === state.selectedLevel);
+                });
+            }
+            startGame(state.mode);
+        }
+
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function nextQuestion() {
+            if (state.questionIndex >= state.totalQuestions) {
+                showRoundComplete();
+                return;
+            }
+
+            state.questionIndex++;
+            state.isLocked = false;
+
+            // Update Progress UI
+            document.getElementById('q-current').textContent = state.questionIndex;
+            document.getElementById('q-total').textContent = state.totalQuestions;
+            const pct = ((state.questionIndex - 1) / state.totalQuestions) * 100;
+            document.getElementById('progress-fill').style.width = `${pct}%`;
+
+            // Decide activity type
+            if (state.mode === 'mixed') {
+                state.currentType = (state.questionIndex % 2 === 1) ? 'numberline' : 'compare';
+            } else {
+                state.currentType = state.mode;
+            }
+
+            if (state.currentType === 'numberline') {
+                setupNumberLineQuestion();
+            } else {
+                setupComparisonQuestion();
+            }
+        }
+
+        /* ==========================================================================
+           6. MODE 1 LOGIC: NUMBER LINE PLOTTING
+           ========================================================================== */
+        function setupNumberLineQuestion() {
+            document.getElementById('activity-numberline').style.display = 'flex';
+            document.getElementById('activity-compare').style.display = 'none';
+
+            const { min, max } = LEVEL_CONFIG[state.selectedLevel];
+
+            // Pick a target number avoiding immediate repeat
+            let target;
+            do {
+                target = randomInt(min, max);
+            } while (`nl-${target}` === state.lastQuestionSignature);
+            state.lastQuestionSignature = `nl-${target}`;
+            state.targetNumber = target;
+
+            // Start frog at 0 (or min if 0 is outside range)
+            const startPos = (0 >= min && 0 <= max) ? 0 : min;
+            // Make sure target isn't identical to startPos
+            if (state.targetNumber === startPos) {
+                state.targetNumber = (startPos + 1 <= max) ? startPos + 1 : startPos - 1;
+            }
+
+            state.frogPosition = startPos;
+
+            // Set Sinhala Prompt
+            const promptEl = document.getElementById('question-prompt');
+            if (state.targetNumber < 0) {
+                promptEl.innerHTML = `ගෙම්බාව සෘණ සංඛ්‍යාවක් වන <span class="target-badge">${state.targetNumber}</span> මතට ගෙන යන්න!`;
+            } else {
+                promptEl.innerHTML = `සංඛ්‍යා රේඛාව මත <span class="target-badge">${state.targetNumber}</span> ලකුණු කරන්න!`;
+            }
+
+            setFeedback('නෙළුම් කොළයක් මත ක්ලික් කරන්න හෝ පහත බොත්තම් ඔබන්න 🐸', 'neutral');
+            renderNumberLine(min, max);
+            updateFrogVisual(false);
+        }
+
+        function renderNumberLine(min, max) {
+            const axis = document.getElementById('nl-axis');
+            const nlInner = document.getElementById('nl-inner');
+            const count = max - min;
+
+            // Adjust width dynamically for 0-20 so ticks aren't cramped
+            nlInner.style.minWidth = count > 12 ? '920px' : '680px';
+
+            // Clear old ticks while preserving the main horizontal line
+            axis.innerHTML = '<div class="nl-main-line"></div>';
+
+            for (let num = min; num <= max; num++) {
+                const percent = ((num - min) / count) * 100;
+                const node = document.createElement('div');
+                node.className = 'nl-tick-node' + (num === 0 ? ' zero-mark' : '');
+                node.style.left = `${percent}%`;
+                node.dataset.val = num;
+
+                node.innerHTML = `
+                    <div class="nl-lilypad"></div>
+                    <div class="nl-number-label">${num}</div>
+                `;
+
+                node.addEventListener('click', () => {
+                    if (state.isLocked) return;
+                    jumpFrogTo(num);
+                });
+
+                axis.appendChild(node);
+            }
+        }
+
+        function jumpFrogTo(num) {
+            const { min, max } = LEVEL_CONFIG[state.selectedLevel];
+            if (num < min || num > max) return;
+
+            state.frogPosition = num;
+            sound.playHop();
+            updateFrogVisual(true);
+        }
+
+        function moveFrogStep(delta) {
+            if (state.isLocked) return;
+            jumpFrogTo(state.frogPosition + delta);
+        }
+
+        function updateFrogVisual(animate) {
+            const { min, max } = LEVEL_CONFIG[state.selectedLevel];
+            const count = max - min;
+            const percent = ((state.frogPosition - min) / count) * 100;
+
+            const frog = document.getElementById('frog-actor');
+            // Align frog inside the axis margins (36px left/right padding on axis-wrapper)
+            frog.style.left = `calc(36px + (100% - 72px) * ${percent / 100})`;
+
+            if (animate) {
+                frog.classList.remove('frog-hopping');
+                void frog.offsetWidth; // trigger reflow
+                frog.classList.add('frog-hopping');
+            }
+
+            // Highlight active lilypad
+            document.querySelectorAll('.nl-tick-node').forEach(node => {
+                const val = parseInt(node.dataset.val, 10);
+                node.classList.toggle('active-pos', val === state.frogPosition);
+            });
+
+            document.getElementById('frog-pos-readout').textContent = state.frogPosition;
+        }
+
+        function checkNumberLineAnswer() {
+            if (state.isLocked) return;
+
+            if (state.frogPosition === state.targetNumber) {
+                handleCorrectAnswer(`නියමයි! ඔබ නිවැරදිව <b>${state.targetNumber}</b> ලකුණු කළා! 🌟`);
+            } else {
+                state.streak = 0;
+                updateHUD();
+                sound.playWrong();
+                const directionHint = state.frogPosition < state.targetNumber
+                    ? 'තව දකුණු පැත්තට (විශාල සංඛ්‍යා දෙසට) පැන බලන්න! 👉'
+                    : 'තව වම් පැත්තට (කුඩා සංඛ්‍යා දෙසට) පැන බලන්න! 👈';
+                setFeedback(`පොඩ්ඩක් වැරදුණා! දැන් ගෙම්බා ඉන්නේ <b>${state.frogPosition}</b> මතයි. ${directionHint}`, 'error');
+            }
+        }
+
+        /* ==========================================================================
+           7. MODE 2 LOGIC: NUMBER COMPARISON (<, >, =)
+           ========================================================================== */
+        function setupComparisonQuestion() {
+            document.getElementById('activity-numberline').style.display = 'none';
+            document.getElementById('activity-compare').style.display = 'flex';
+
+            const { min, max } = LEVEL_CONFIG[state.selectedLevel];
+
+            let a, b;
+            do {
+                a = randomInt(min, max);
+                // ~20% chance of generating equal numbers so '=' gets practiced nicely
+                if (Math.random() < 0.22) {
+                    b = a;
+                } else {
+                    b = randomInt(min, max);
+                }
+            } while (`cmp-${a}-${b}` === state.lastQuestionSignature);
+
+            state.lastQuestionSignature = `cmp-${a}-${b}`;
+            state.compA = a;
+            state.compB = b;
+
+            document.getElementById('question-prompt').innerHTML =
+                `සංඛ්‍යා දෙක සසඳා හිස්තැනට ගැළපෙන නිවැරදි ලකුණ තෝරන්න!`;
+
+            document.getElementById('comp-num-a').textContent = a;
+            document.getElementById('comp-num-b').textContent = b;
+
+            const slot = document.getElementById('comp-slot');
+            slot.textContent = '?';
+            slot.classList.remove('filled');
+
+            // Update Mini Visual Number Line Helper
+            renderComparisonHelper(a, b, min, max);
+            setFeedback('පහත ඇති < , = හෝ > බොත්තම් වලින් නිවැරදි පිළිතුර තෝරන්න.', 'neutral');
+        }
+
+        function renderComparisonHelper(a, b, min, max) {
+            const count = max - min;
+            const pctA = ((a - min) / count) * 100;
+            const pctB = ((b - min) / count) * 100;
+
+            const dotA = document.getElementById('mini-dot-a');
+            const dotB = document.getElementById('mini-dot-b');
+            const lblA = document.getElementById('mini-lbl-a');
+            const lblB = document.getElementById('mini-lbl-b');
+
+            dotA.style.left = `${pctA}%`;
+            dotB.style.left = `${pctB}%`;
+
+            if (a === b) {
+                dotA.className = 'mini-dot dot-equal';
+                dotB.style.display = 'none';
+                lblA.textContent = `${a} = ${b}`;
+            } else {
+                dotA.className = 'mini-dot dot-a';
+                dotB.style.display = 'flex';
+                lblA.textContent = a;
+                lblB.textContent = b;
+            }
+        }
+
+        function checkComparisonAnswer(chosenSymbol) {
+            if (state.isLocked) return;
+
+            let correctSymbol = '=';
+            if (state.compA < state.compB) correctSymbol = '<';
+            if (state.compA > state.compB) correctSymbol = '>';
+
+            if (chosenSymbol === correctSymbol) {
+                const slot = document.getElementById('comp-slot');
+                slot.textContent = chosenSymbol;
+                slot.classList.add('filled');
+
+                const sinhalaMeaning = chosenSymbol === '<'
+                    ? `${state.compA} යනු ${state.compB} ට වඩා කුඩායි`
+                    : chosenSymbol === '>'
+                        ? `${state.compA} යනු ${state.compB} ට වඩා විශාලයි`
+                        : `${state.compA} සහ ${state.compB} සමානයි`;
+
+                handleCorrectAnswer(`හරියටම හරි! <b>${state.compA} ${chosenSymbol} ${state.compB}</b> (${sinhalaMeaning}) 🎉`);
+            } else {
+                state.streak = 0;
+                updateHUD();
+                sound.playWrong();
+                setFeedback(`නැවත උත්සාහ කරන්න! ඉහත සංඛ්‍යා රේඛාවේ <b>${state.compA}</b> සහ <b>${state.compB}</b> පිහිටි තැන් බලන්න.`, 'error');
+            }
+        }
+
+        /* ==========================================================================
+           8. SCORING, STREAKS & ROUND COMPLETION
+           ========================================================================== */
+        function handleCorrectAnswer(message) {
+            state.isLocked = true;
+            state.streak++;
+            state.correctInRound++;
+            const bonus = state.streak >= 3 ? 5 : 0;
+            state.score += (10 + bonus);
+
+            updateHUD();
+            sound.playCorrect();
+            setFeedback(message, 'success');
+
+            if (state.streak % 3 === 0) {
+                launchConfetti(45);
+            }
+
+            setTimeout(() => {
+                nextQuestion();
+            }, 1650);
+        }
+
+        function showRoundComplete() {
+            document.getElementById('progress-fill').style.width = '100%';
+            sound.playFanfare();
+            launchConfetti(110);
+
+            const starsEl = document.getElementById('modal-stars');
+            if (state.correctInRound >= 7) {
+                starsEl.textContent = '⭐⭐⭐';
+            } else if (state.correctInRound >= 4) {
+                starsEl.textContent = '⭐⭐';
+            } else {
+                starsEl.textContent = '⭐';
+            }
+
+            document.getElementById('modal-summary-text').textContent =
+                `ඔබ ප්‍රශ්න ${state.totalQuestions} න් ${state.correctInRound} කටම සාර්ථකව පිළිතුරු දුන්නා!`;
+            document.getElementById('modal-final-score').textContent = state.score;
+            document.getElementById('complete-modal').classList.add('open');
+        }
+    </script>
+</body>
+</html>

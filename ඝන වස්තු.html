@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ඝන වස්තු සොයමු! - අධ්‍යාපනික ක්‍රීඩාව</title>
+<style>
+:root{--ink:#24304a;--purple:#7357d9;--pink:#ff6e9f;--yellow:#ffd45e;--mint:#65d6bd;--sky:#73c8f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Sinhala","Iskoola Pota","Malithi Web",sans-serif;color:var(--ink);background:linear-gradient(135deg,#e8f7ff,#fff0f6 55%,#fff8dc);min-height:100vh}
+header{text-align:center;padding:24px 14px 12px}
+h1{font-size:clamp(27px,5vw,42px);margin:0;color:#5a45bd;text-shadow:0 3px 0 #fff}
+header p{margin:8px 0 0;font-size:17px}
+.wrap{max-width:1050px;margin:auto;padding:12px 16px 34px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#ffffffc9;border:2px solid #fff;border-radius:18px;padding:12px 16px;box-shadow:0 7px 20px #6b65a01c}
+.score{font-weight:800;color:#5b47bb;font-size:18px}
+button{border:0;border-radius:14px;padding:11px 17px;font:inherit;font-weight:700;cursor:pointer;transition:.15s;box-shadow:0 4px 0 #00000018}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+button:active{transform:translateY(2px);box-shadow:none}
+.sound{background:#fff0ad;color:#725300}
+.panel{margin-top:16px;background:#ffffffdf;border:2px solid white;border-radius:24px;padding:20px;box-shadow:0 10px 28px #59618a18}
+.progress{height:12px;background:#e8e7f5;border-radius:20px;overflow:hidden;margin:8px 0 18px}
+.progress span{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .3s}
+.gamegrid{display:grid;grid-template-columns: minmax(240px, .9fr) minmax(280px,1.1fr);gap:20px;align-items:center}
+.visual{background:radial-gradient(circle at 50% 35%,#fff 0,#eff8ff 70%);border-radius:20px;min-height:270px;display:grid;place-items:center;padding:12px}
+svg{width:min(100%,340px);height:245px;overflow:visible}
+.question h2{font-size:clamp(21px,3vw,28px);margin:0 0 8px;color:#493ca3}
+.question p{font-size:17px;line-height:1.7;margin:8px 0 16px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:#f0edff;color:#45368e;border:2px solid #ded8ff;box-shadow:0 4px 0 #d3cbff}
+.opt:nth-child(2){background:#e7f8ff;border-color:#c8edff;color:#176184;box-shadow:0 4px 0 #c8edff}
+.opt:nth-child(3){background:#fff0f5;border-color:#ffd6e4;color:#9b3b64;box-shadow:0 4px 0 #ffd6e4}
+.opt:nth-child(4){background:#e9fbf4;border-color:#c9f2e3;color:#216e57;box-shadow:0 4px 0 #c9f2e3}
+.opt:disabled{cursor:default;opacity:.88}
+.feedback{min-height:54px;margin-top:14px;padding:12px 14px;border-radius:14px;font-weight:700;line-height:1.6;background:#f4f2ff}
+.feedback.good{background:#e1f8ed;color:#176342}.feedback.bad{background:#fff0dc;color:#87500b}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.primary{background:linear-gradient(100deg,#7862e8,#a16be8);color:white}
+.secondary{background:#e9efff;color:#4a5290}
+.hint{font-size:14px;color:#69728b;margin-top:14px}
+.finish{text-align:center;padding:22px}
+.finish .trophy{font-size:66px}
+.finish h2{color:#5946bd;font-size:30px}
+.shape-label{font-size:15px;font-weight:800;fill:#35415e}
+@media(max-width:720px){.gamegrid{grid-template-columns:1fr}.visual{min-height:220px}svg{height:210px}.panel{padding:14px}.options{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌈 ඝන වස්තු සොයමු! ⭐</h1>
+  <p>රූප බලලා ඒවායේ පෘෂ්ඨ හඳුනාගනිමු</p>
+</header>
+<div class="wrap">
+  <div class="topbar">
+    <div class="score">⭐ ලකුණු: <span id="score">0</span> &nbsp; | &nbsp; ප්‍රශ්නය: <span id="number">1</span>/5</div>
+    <button class="sound" id="soundBtn" onclick="toggleSound()">🔊 ශබ්දය: ක්‍රියාත්මකයි</button>
+  </div>
+  <section class="panel" id="game">
+    <div class="progress"><span id="bar"></span></div>
+    <div class="gamegrid">
+      <div class="visual" id="drawing" aria-label="ඝන වස්තුවක රූපය"></div>
+      <div class="question">
+        <h2 id="shapeName">ඝනකය</h2>
+        <p id="prompt">මෙම ඝන වස්තුවට පෘෂ්ඨ කීයක් තිබේද?</p>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback" aria-live="polite">නිවැරදි පිළිතුර තෝරන්න. ඔබට පුළුවන්! 💪</div>
+        <div class="actions">
+          <button class="secondary" onclick="showHint()">💡 ඉඟියක්</button>
+          <button class="primary" id="next" onclick="nextQuestion()" disabled>ඊළඟට ➜</button>
+        </div>
+      </div>
+    </div>
+    <div class="hint">🎯 ඉලක්කය: ඝන වස්තුවේ නම, පෘෂ්ඨ ගණන සහ පෘෂ්ඨවල හැඩය හඳුනාගන්න.</div>
+  </section>
+  <section class="panel finish" id="finish" hidden>
+    <div class="trophy">🏆</div><h2>නියමයි! ක්‍රීඩාව අවසන්!</h2>
+    <p id="result" style="font-size:20px"></p>
+    <p>ඝන වස්තු ගැන ඔබ තවත් දක්ෂයෙක් වුණා! 🌟</p>
+    <button class="primary" onclick="restart()">🔄 නැවත ක්‍රීඩා කරමු</button>
+  </section>
+</div>
+<script>
+const data=[
+ {name:"ඝනකය",faces:6,shapes:"සමචතුරස්‍ර 6ක්",hint:"දාදු කැටයක හැඩය මතක් කරගන්න. එහි සියලු පෘෂ්ඨ සමාන සමචතුරස්‍රයි.",svg:`<g stroke="#35415e" stroke-width="3" stroke-linejoin="round"><polygon points="85,82 190,82 190,185 85,185" fill="#ffcf5b"/><polygon points="85,82 132,42 237,42 190,82" fill="#ffe89a"/><polygon points="190,82 237,42 237,145 190,185" fill="#ff9f58"/></g><circle cx="112" cy="110" r="6" fill="#fff"/><circle cx="162" cy="110" r="6" fill="#fff"/><circle cx="112" cy="158" r="6" fill="#fff"/><circle cx="162" cy="158" r="6" fill="#fff"/>`},
+ {name:"ඝනාභය",faces:6,shapes:"සෘජුකෝණාස්‍ර 6ක්",hint:"පොතක් හෝ සපත්තු පෙට්ටියක් වගේ. එයට පෘෂ්ඨ හයක් තිබෙනවා.",svg:`<g stroke="#35415e" stroke-width="3" stroke-linejoin="round"><polygon points="55,90 185,90 185,180 55,180" fill="#72c9f5"/><polygon points="55,90 105,48 235,48 185,90" fill="#b8eaff"/><polygon points="185,90 235,48 235,138 185,180" fill="#469bd4"/></g>`},
+ {name:"ත්‍රිකෝණ ප්‍රිස්මය",faces:5,shapes:"ත්‍රිකෝණ 2ක් සහ සෘජුකෝණාස්‍ර 3ක්",hint:"මෙහි දෙපස ත්‍රිකෝණ දෙකක් සහ පැතිවල සෘජුකෝණාස්‍ර තුනක් තිබෙනවා.",svg:`<g stroke="#35415e" stroke-width="3" stroke-linejoin="round"><polygon points="65,165 115,65 165,165" fill="#ff9db8"/><polygon points="145,165 195,65 245,165" fill="#e66c9a"/><polygon points="65,165 145,165 195,65 115,65" fill="#ffd0df" opacity=".0"/><path d="M65 165 L145 165 L195 65 L115 65 Z" fill="#ffb5ca"/><path d="M115 65 L195 65 L245 165 L165 165 Z" fill="#f18caf"/><path d="M65 165 L115 65 L195 65 L145 165 Z" fill="#ffc6d8" opacity=".35"/></g>`},
+ {name:"චතුරස්‍ර පිරමීඩය",faces:5,shapes:"ත්‍රිකෝණ 4ක් සහ සමචතුරස්‍ර 1ක්",hint:"පතුලේ සමචතුරස්‍රයක් සහ එයට සම්බන්ධ ත්‍රිකෝණාකාර පෘෂ්ඨ හතරක් තිබෙනවා.",svg:`<g stroke="#35415e" stroke-width="3" stroke-linejoin="round"><polygon points="75,160 175,185 245,145 145,120" fill="#ffd45e"/><polygon points="145,35 75,160 175,185" fill="#ff9b80"/><polygon points="145,35 175,185 245,145" fill="#f27878"/><polygon points="145,35 245,145 145,120" fill="#ffbd8b"/><polygon points="145,35 145,120 75,160" fill="#ffc5a0"/></g>`},
+ {name:"සිලින්ඩරය",faces:3,shapes:"වෘත්ත 2ක් සහ වක්‍ර පෘෂ්ඨයක්",hint:"බීම කෑන් එකක් වගේ. ඉහළ සහ පහළ වෘත්ත දෙකක්, වටේට වක්‍ර පෘෂ්ඨයක් තිබෙනවා.",svg:`<g stroke="#35415e" stroke-width="3"><path d="M80 70 L80 175 Q160 215 240 175 L240 70" fill="#75dfc3"/><ellipse cx="160" cy="70" rx="80" ry="28" fill="#b4f3e4"/><path d="M80 175 Q160 215 240 175" fill="none"/><path d="M80 70 Q160 110 240 70" fill="none" stroke="#35415e"/></g>`}
+];
+let order=[0,1,2,3,4],current=0,score=0,answered=false,soundOn=true;
+const $=id=>document.getElementById(id);
+function beep(freq=650,duration=.13,type='sine'){
+ if(!soundOn)return;
+ try{const C=window.AudioContext||window.webkitAudioContext;const ctx=new C();const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration);o.onended=()=>ctx.close()}catch(e){}
+}
+function toggleSound(){soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 ශබ්දය: ක්‍රියාත්මකයි':'🔇 ශබ්දය: අක්‍රියයි';if(soundOn)beep(700)}
+function render(){
+ const item=data[order[current]];answered=false;
+ $('number').textContent=current+1;$('score').textContent=score;$('bar').style.width=((current)/5*100)+'%';
+ $('shapeName').textContent=item.name;$('prompt').textContent='මෙම ඝන වස්තුවට පෘෂ්ඨ කීයක් තිබේද?';
+ $('drawing').innerHTML='<svg viewBox="0 0 310 230" role="img" aria-label="'+item.name+'">'+item.svg+'</svg>';
+ $('feedback').className='feedback';$('feedback').textContent='නිවැරදි පිළිතුර තෝරන්න. ඔබට පුළුවන්! 💪';
+ $('next').disabled=true;$('next').textContent=current===4?'ප්‍රතිඵල බලමු 🏆':'ඊළඟට ➜';
+ const choices=[3,4,5,6].sort(()=>Math.random()-.5);
+ if(!choices.includes(item.faces))choices[0]=item.faces;
+ choices.sort(()=>Math.random()-.5);
+ $('options').innerHTML='';
+ choices.forEach(n=>{const b=document.createElement('button');b.className='opt';b.textContent=n+' ක්';b.onclick=()=>answer(n,b);$('options').appendChild(b)});
+}
+function answer(n,button){
+ if(answered)return;answered=true;const item=data[order[current]];
+ [...$('options').children].forEach(b=>b.disabled=true);
+ if(n===item.faces){score+=10;$('feedback').className='feedback good';$('feedback').textContent='🎉 හරිම හරි! මෙම වස්තුවට පෘෂ්ඨ '+item.faces+'ක් තිබෙනවා.';beep(820,.16);setTimeout(()=>beep(1040,.18),130)}
+ else{$('feedback').className='feedback bad';$('feedback').textContent='තවත් උත්සාහ කරමු! නිවැරදි පිළිතුර '+item.faces+'යි. 💛';beep(240,.2,'triangle')}
+ $('score').textContent=score;$('next').disabled=false;
+}
+function showHint(){const item=data[order[current]];$('feedback').className='feedback';$('feedback').textContent='💡 '+item.hint;beep(500,.1)}
+function nextQuestion(){if(!answered)return;current++;if(current>=5){$('game').hidden=true;$('finish').hidden=false;$('result').textContent='ඔබ ලබාගත් ලකුණු: '+score+' / 50';$('bar').style.width='100%';beep(900,.25);return}render()}
+function restart(){current=0;score=0;order=[0,1,2,3,4];$('finish').hidden=true;$('game').hidden=false;render()}
+render();
+</script>
+</body>
+</html>

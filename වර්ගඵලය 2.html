@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>තල රූපවල වර්ගඵලය - විනෝද ගණිත ක්‍රීඩාව</title>
+    <!-- Google Fonts for Sinhala & Rounded Numbers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES & THEME DESIGN TOKENS
+           ========================================================================== */
+        :root {
+            --sky-top: #7dd3fc;
+            --sky-bottom: #e0f2fe;
+            --grass-color: #86efac;
+            --card-bg: #ffffff;
+            --primary: #f59e0b;
+            --primary-dark: #d97706;
+            --secondary: #3b82f6;
+            --secondary-dark: #2563eb;
+            --accent-purple: #8b5cf6;
+            --accent-purple-dark: #7c3aed;
+            --success: #10b981;
+            --success-dark: #059669;
+            --danger: #ef4444;
+            --danger-dark: #dc2626;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --border-radius-lg: 24px;
+            --border-radius-md: 16px;
+            --shadow-pop: 0 8px 0 rgba(15, 23, 42, 0.12), 0 12px 24px rgba(15, 23, 42, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', 'Fredoka', sans-serif;
+            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 70%, var(--grass-color) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 40px;
+        }
+
+        /* ==========================================================================
+           ANIMATED BACKGROUND CLOUDS & DECORATIONS
+           ========================================================================== */
+        .bg-decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            opacity: 0.75;
+            animation: floatCloud linear infinite;
+        }
+
+        .cloud-1 { top: 6%; left: -150px; width: 140px; animation-duration: 38s; }
+        .cloud-2 { top: 18%; left: -200px; width: 180px; animation-duration: 52s; animation-delay: -15s; }
+        .cloud-3 { top: 10%; left: -120px; width: 110px; animation-duration: 44s; animation-delay: -28s; }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 250px)); }
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* ==========================================================================
+           MAIN CONTAINER & HEADER
+           ========================================================================== */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        header {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: 14px 20px;
+            box-shadow: var(--shadow-pop);
+            border: 4px solid #fde047;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            background: #fef08a;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #f59e0b;
+            font-size: 26px;
+        }
+
+        .brand h1 {
+            font-size: clamp(1.15rem, 3vw, 1.55rem);
+            font-weight: 800;
+            color: #1e3a8a;
+            line-height: 1.25;
+        }
+
+        .brand p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================================================
+           3D CARTOON BUTTONS
+           ========================================================================== */
+        .btn-cartoon {
+            font-family: 'Noto Sans Sinhala', 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .btn-cartoon:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2) !important;
+        }
+
+        .btn-yellow {
+            background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+            box-shadow: 0 5px 0 #b45309;
+            color: #451a03;
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+            box-shadow: 0 5px 0 #1d4ed8;
+        }
+
+        .btn-green {
+            background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+            box-shadow: 0 5px 0 #047857;
+        }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 100%);
+            box-shadow: 0 5px 0 #5b21b6;
+        }
+
+        .btn-sound {
+            background: #f1f5f9;
+            color: #334155;
+            box-shadow: 0 4px 0 #cbd5e1;
+            padding: 10px 14px;
+            font-size: 1.15rem;
+        }
+
+        .btn-active {
+            outline: 4px solid #fde047;
+            transform: scale(1.03);
+        }
+
+        /* ==========================================================================
+           OWL MASCOT & SPEECH BUBBLE BANNER
+           ========================================================================== */
+        .mascot-banner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: var(--border-radius-lg);
+            padding: 14px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 18px rgba(30, 58, 138, 0.08);
+            border: 3px solid #bae6fd;
+        }
+
+        .owl-avatar {
+            width: 84px;
+            height: 84px;
+            flex-shrink: 0;
+            animation: bounceOwl 2.6s ease-in-out infinite;
+        }
+
+        @keyframes bounceOwl {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+
+        .owl-happy {
+            animation: jumpCelebrate 0.5s ease 3 !important;
+        }
+
+        @keyframes jumpCelebrate {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-16px) scale(1.1); }
+        }
+
+        .speech-bubble {
+            position: relative;
+            background: #fef9c3;
+            border: 3px solid #facc15;
+            border-radius: 20px;
+            padding: 12px 18px;
+            flex-grow: 1;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #713f12;
+            line-height: 1.5;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            left: -14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 10px 14px 10px 0;
+            border-style: solid;
+            border-color: transparent #facc15 transparent transparent;
+        }
+
+        /* ==========================================================================
+           VIEW SECTIONS (LEARN MODE vs PLAY GAME MODE)
+           ========================================================================== */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           LEARN / FORMULAS MODE (සූත්‍ර ඉගෙන ගනිමු)
+           ========================================================================== */
+        .learn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .formula-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-pop);
+            border: 4px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .formula-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .formula-card.card-square { border-color: #fda4af; }
+        .formula-card.card-rect { border-color: #93c5fd; }
+        .formula-card.card-tri { border-color: #fcd34d; }
+        .formula-card.card-circle { border-color: #c4b5fd; }
+
+        .shape-title-badge {
+            font-size: 1.2rem;
+            font-weight: 800;
+            padding: 6px 18px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .badge-square { background: #ffe4e6; color: #be123c; }
+        .badge-rect { background: #dbeafe; color: #1d4ed8; }
+        .badge-tri { background: #fef3c7; color: #b45309; }
+        .badge-circle { background: #ede9fe; color: #6d28d9; }
+
+        .formula-illustration {
+            width: 210px;
+            height: 165px;
+            margin: 6px 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .formula-box {
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 14px;
+            padding: 10px 14px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .formula-text {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .example-box {
+            background: #ecfdf5;
+            border-radius: 12px;
+            padding: 10px 12px;
+            width: 100%;
+            font-size: 0.9rem;
+            color: #065f46;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        .pi-note {
+            background: #fffbeb;
+            border: 3px solid #fbbf24;
+            border-radius: 18px;
+            padding: 14px 20px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 700;
+            color: #92400e;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+        }
+
+        /* ==========================================================================
+           PLAY GAME MODE (සෙල්ලම් කරමු)
+           ========================================================================== */
+        .game-top-bar {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 0 rgba(15, 23, 42, 0.08);
+            border: 3px solid #cbd5e1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .difficulty-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .diff-btn {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 7px 14px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .diff-btn.active {
+            background: #3b82f6;
+            border-color: #1d4ed8;
+            color: #ffffff;
+            box-shadow: 0 3px 0 #1e40af;
+        }
+
+        .stats-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stat-score { background: #fef9c3; border-color: #facc15; color: #854d0e; }
+        .stat-streak { background: #ffedd5; border-color: #fb923c; color: #9a3412; }
+        .stat-qnum { background: #e0e7ff; border-color: #818cf8; color: #3730a3; }
+
+        /* Main Quiz Board */
+        .quiz-board {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-pop);
+            border: 4px solid #93c5fd;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        @media (max-width: 740px) {
+            .quiz-board {
+                grid-template-columns: 1fr;
+                padding: 18px;
+            }
+            .speech-bubble::before {
+                display: none;
+            }
+            .mascot-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Shape Canvas Display Box */
+        .shape-stage {
+            background: radial-gradient(circle at center, #f0f9ff 0%, #e0f2fe 100%);
+            border: 3px dashed #38bdf8;
+            border-radius: 20px;
+            padding: 16px;
+            min-height: 275px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .shape-stage-label {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #ffffff;
+            border: 2px solid #7dd3fc;
+            color: #0369a1;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .shape-svg-container {
+            width: 100%;
+            max-width: 280px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: popShape 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popShape {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Question & Options Column */
+        .question-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .question-prompt {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #1e293b;
+            line-height: 1.45;
+            background: #f8fafc;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border-left: 6px solid #3b82f6;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 440px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            font-family: 'Fredoka', 'Noto Sans Sinhala', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 16px 14px;
+            border-radius: 18px;
+            border: 3px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            box-shadow: 0 5px 0 #cbd5e1;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #eff6ff;
+            border-color: #60a5fa;
+            transform: translateY(-2px);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #cbd5e1;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.correct {
+            background: #10b981 !important;
+            border-color: #047857 !important;
+            box-shadow: 0 5px 0 #065f46 !important;
+            color: #ffffff !important;
+            animation: pulseCorrect 0.4s ease;
+        }
+
+        .option-btn.wrong {
+            background: #ef4444 !important;
+            border-color: #b91c1c !important;
+            box-shadow: 0 5px 0 #991b1b !important;
+            color: #ffffff !important;
+            animation: shakeWrong 0.4s ease;
+        }
+
+        @keyframes pulseCorrect {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shakeWrong {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        /* Feedback & Step-by-Step Explanation Box */
+        .feedback-box {
+            display: none;
+            border-radius: 18px;
+            padding: 16px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.fb-success {
+            background: #ecfdf5;
+            border: 3px solid #34d399;
+            color: #065f46;
+        }
+
+        .feedback-box.fb-error {
+            background: #fef2f2;
+            border: 3px solid #f87171;
+            color: #7f1d1d;
+        }
+
+        .fb-header {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .fb-steps {
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.55;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 10px 12px;
+            border-radius: 12px;
+            margin-top: 8px;
+        }
+
+        .next-btn-wrap {
+            margin-top: 12px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* Game Summary / Round Complete Card */
+        .summary-modal {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: var(--shadow-pop);
+            border: 5px solid #facc15;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .summary-modal.show {
+            display: block;
+            animation: popShape 0.45s ease;
+        }
+
+        .stars-row {
+            font-size: 3rem;
+            margin: 12px 0;
+            letter-spacing: 6px;
+        }
+
+        .summary-stats {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 0 22px;
+            border: 2px solid #e2e8f0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Confetti Canvas for Celebrations -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Animated Cartoon Clouds Background -->
+    <div class="bg-decorations" aria-hidden="true">
+        <svg class="cloud cloud-1" viewBox="0 0 200 100">
+            <path d="M45,80 Q20,80 20,60 Q20,42 38,39 Q45,15 75,15 Q105,15 115,36 Q135,32 150,45 Q175,48 175,65 Q175,80 150,80 Z" fill="#ffffff"/>
+        </svg>
+        <svg class="cloud cloud-2" viewBox="0 0 200 100">
+            <path d="M45,80 Q20,80 20,60 Q20,42 38,39 Q45,15 75,15 Q105,15 115,36 Q135,32 150,45 Q175,48 175,65 Q175,80 150,80 Z" fill="#ffffff"/>
+        </svg>
+        <svg class="cloud cloud-3" viewBox="0 0 200 100">
+            <path d="M45,80 Q20,80 20,60 Q20,42 38,39 Q45,15 75,15 Q105,15 115,36 Q135,32 150,45 Q175,48 175,65 Q175,80 150,80 Z" fill="#ffffff"/>
+        </svg>
+    </div>
+
+    <div class="app-container">
+        <!-- HEADER & NAVIGATION -->
+        <header>
+            <div class="brand">
+                <div class="brand-icon">📐</div>
+                <div>
+                    <h1>තල රූපවල වර්ගඵලය</h1>
+                    <p>කාටූන් ගණිත විනෝද ක්‍රීඩාව (cm²)</p>
+                </div>
+            </div>
+
+            <div class="nav-controls">
+                <button id="btn-mode-learn" class="btn-cartoon btn-yellow" onclick="switchMode('learn')">
+                    📖 සූත්‍ර ඉගෙන ගනිමු
+                </button>
+                <button id="btn-mode-play" class="btn-cartoon btn-green btn-active" onclick="switchMode('play')">
+                    🎮 සෙල්ලම් කරමු
+                </button>
+                <button id="btn-sound" class="btn-cartoon btn-sound" onclick="toggleSound()" title="ශබ්දය">
+                    🔊
+                </button>
+            </div>
+        </header>
+
+        <!-- CHEERFUL CARTOON OWL TEACHER BANNER -->
+        <div class="mascot-banner">
+            <!-- Custom Cute Cartoon Owl Teacher SVG -->
+            <svg id="owl-svg" class="owl-avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <!-- Graduation Cap -->
+                <polygon points="60,6 104,22 60,36 16,22" fill="#1e293b"/>
+                <rect x="42" y="24" width="36" height="10" rx="4" fill="#334155"/>
+                <line x1="96" y1="22" x2="96" y2="42" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="96" cy="44" r="4" fill="#f59e0b"/>
+                <!-- Owl Body -->
+                <ellipse cx="60" cy="74" rx="38" ry="40" fill="#8b5cf6"/>
+                <ellipse cx="60" cy="80" rx="26" ry="28" fill="#ede9fe"/>
+                <!-- Belly Feathers -->
+                <path d="M48,72 Q54,78 60,72 Q66,78 72,72" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+                <path d="M45,84 Q52,90 60,84 Q68,90 75,84" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+                <!-- Wings -->
+                <ellipse cx="22" cy="74" rx="9" ry="22" transform="rotate(14 22 74)" fill="#7c3aed"/>
+                <ellipse cx="98" cy="74" rx="9" ry="22" transform="rotate(-14 98 74)" fill="#7c3aed"/>
+                <!-- Big Expressive Eyes -->
+                <circle cx="44" cy="54" r="15" fill="#ffffff" stroke="#4c1d95" stroke-width="3"/>
+                <circle cx="76" cy="54" r="15" fill="#ffffff" stroke="#4c1d95" stroke-width="3"/>
+                <circle cx="46" cy="54" r="7" fill="#0f172a"/>
+                <circle cx="74" cy="54" r="7" fill="#0f172a"/>
+                <!-- Eye Sparkles -->
+                <circle cx="48" cy="51" r="2.5" fill="#ffffff"/>
+                <circle cx="76" cy="51" r="2.5" fill="#ffffff"/>
+                <!-- Cute Glasses Bridge -->
+                <line x1="59" y1="54" x2="61" y2="54" stroke="#f59e0b" stroke-width="4"/>
+                <!-- Beak -->
+                <polygon points="54,62 66,62 60,72" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+                <!-- Feet -->
+                <ellipse cx="46" cy="113" rx="9" ry="5" fill="#f59e0b"/>
+                <ellipse cx="74" cy="113" rx="9" ry="5" fill="#f59e0b"/>
+            </svg>
+
+            <div class="speech-bubble" id="mascot-speech">
+                ආයුබෝවන් පුංචි ගණිතඥයා! 👋 අපි අද තල රූපවල වර්ගඵලය සොයන්න ඉගෙන ගනිමු. පහත ඇති රූපයේ වර්ගඵලය සොයා නිවැරදි පිළිතුර තෝරන්න!
+            </div>
+        </div>
+
+        <!-- ======================================================================
+             MODE 1: LEARN / FORMULAS (සූත්‍ර ඉගෙන ගනිමු)
+             ====================================================================== -->
+        <section id="view-learn" class="view-section">
+            <div class="learn-grid">
+                <!-- 1. Square / සමචතුරස්‍රය -->
+                <div class="formula-card card-square">
+                    <span class="shape-title-badge badge-square">1. සමචතුරස්‍රය (Square)</span>
+                    <div class="formula-illustration">
+                        <svg viewBox="0 0 220 170" width="100%" height="100%">
+                            <!-- Cute Cartoon Square -->
+                            <rect x="55" y="25" width="95" height="95" rx="12" fill="#fda4af" stroke="#e11d48" stroke-width="4"/>
+                            <!-- Tick marks for equal sides -->
+                            <line x1="98" y1="20" x2="106" y2="30" stroke="#be123c" stroke-width="3"/>
+                            <line x1="98" y1="115" x2="106" y2="125" stroke="#be123c" stroke-width="3"/>
+                            <line x1="50" y1="68" x2="60" y2="76" stroke="#be123c" stroke-width="3"/>
+                            <line x1="145" y1="68" x2="155" y2="76" stroke="#be123c" stroke-width="3"/>
+                            <!-- Smiley Face -->
+                            <circle cx="88" cy="65" r="4.5" fill="#881337"/>
+                            <circle cx="118" cy="65" r="4.5" fill="#881337"/>
+                            <circle cx="80" cy="73" r="4" fill="#fb7185"/>
+                            <circle cx="126" cy="73" r="4" fill="#fb7185"/>
+                            <path d="M94,76 Q103,86 112,76" fill="none" stroke="#881337" stroke-width="3.5" stroke-linecap="round"/>
+                            <!-- Dimension Labels -->
+                            <text x="102" y="145" text-anchor="middle" font-weight="800" fill="#be123c" font-size="14">පැත්ත = 5 cm</text>
+                            <text x="182" y="76" text-anchor="middle" font-weight="800" fill="#be123c" font-size="14">5 cm</text>
+                        </svg>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula-text">වර්ගඵලය = පැත්ත × පැත්ත</div>
+                    </div>
+                    <div class="example-box">
+                        <strong>උදාහරණය:</strong> පැත්තක දිග 5 cm නම්,<br>
+                        වර්ගඵලය = 5 cm × 5 cm = <strong>25 cm²</strong>
+                    </div>
+                </div>
+
+                <!-- 2. Rectangle / සෘජුකෝණාස්‍රය -->
+                <div class="formula-card card-rect">
+                    <span class="shape-title-badge badge-rect">2. සෘජුකෝණාස්‍රය (Rectangle)</span>
+                    <div class="formula-illustration">
+                        <svg viewBox="0 0 230 170" width="100%" height="100%">
+                            <!-- Cute Cartoon Rectangle -->
+                            <rect x="30" y="32" width="145" height="82" rx="12" fill="#93c5fd" stroke="#2563eb" stroke-width="4"/>
+                            <!-- Smiley Face -->
+                            <circle cx="85" cy="68" r="4.5" fill="#1e3a8a"/>
+                            <circle cx="120" cy="68" r="4.5" fill="#1e3a8a"/>
+                            <circle cx="76" cy="75" r="4" fill="#60a5fa"/>
+                            <circle cx="129" cy="75" r="4" fill="#60a5fa"/>
+                            <path d="M94,78 Q102,88 111,78" fill="none" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/>
+                            <!-- Dimension Labels -->
+                            <text x="102" y="138" text-anchor="middle" font-weight="800" fill="#1d4ed8" font-size="14">දිග = 8 cm</text>
+                            <text x="202" y="77" text-anchor="middle" font-weight="800" fill="#1d4ed8" font-size="13">පළල<tspan x="202" dy="16">4 cm</tspan></text>
+                        </svg>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula-text">වර්ගඵලය = දිග × පළල</div>
+                    </div>
+                    <div class="example-box">
+                        <strong>උදාහරණය:</strong> දිග 8 cm සහ පළල 4 cm නම්,<br>
+                        වර්ගඵලය = 8 cm × 4 cm = <strong>32 cm²</strong>
+                    </div>
+                </div>
+
+                <!-- 3. Triangle / ත්‍රිකෝණය -->
+                <div class="formula-card card-tri">
+                    <span class="shape-title-badge badge-tri">3. ත්‍රිකෝණය (Triangle)</span>
+                    <div class="formula-illustration">
+                        <svg viewBox="0 0 230 170" width="100%" height="100%">
+                            <!-- Cute Cartoon Triangle -->
+                            <polygon points="105,22 35,120 175,120" fill="#fcd34d" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/>
+                            <!-- Dashed Height Line -->
+                            <line x1="105" y1="22" x2="105" y2="120" stroke="#92400e" stroke-width="2.5" stroke-dasharray="5,4"/>
+                            <rect x="105" y="110" width="10" height="10" fill="none" stroke="#92400e" stroke-width="2"/>
+                            <!-- Smiley Face -->
+                            <circle cx="91" cy="84" r="4" fill="#78350f"/>
+                            <circle cx="119" cy="84" r="4" fill="#78350f"/>
+                            <path d="M97,94 Q105,103 113,94" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Labels -->
+                            <text x="105" y="144" text-anchor="middle" font-weight="800" fill="#b45309" font-size="14">ආධාරකය = 10 cm</text>
+                            <text x="148" y="68" text-anchor="middle" font-weight="800" fill="#92400e" font-size="13">උස = 6 cm</text>
+                        </svg>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula-text">වර්ගඵලය = ½ × ආධාරකය × උස</div>
+                    </div>
+                    <div class="example-box">
+                        <strong>උදාහරණය:</strong> ආධාරකය 10 cm සහ උස 6 cm නම්,<br>
+                        වර්ගඵලය = ½ × 10 × 6 = <strong>30 cm²</strong>
+                    </div>
+                </div>
+
+                <!-- 4. Circle / වෘත්තය -->
+                <div class="formula-card card-circle">
+                    <span class="shape-title-badge badge-circle">4. වෘත්තය (Circle)</span>
+                    <div class="formula-illustration">
+                        <svg viewBox="0 0 220 170" width="100%" height="100%">
+                            <!-- Cute Cartoon Circle -->
+                            <circle cx="105" cy="82" r="56" fill="#c4b5fd" stroke="#7c3aed" stroke-width="4"/>
+                            <!-- Radius Line -->
+                            <line x1="105" y1="82" x2="161" y2="82" stroke="#4c1d95" stroke-width="3"/>
+                            <circle cx="105" cy="82" r="4" fill="#4c1d95"/>
+                            <!-- Smiley Face -->
+                            <circle cx="88" cy="66" r="4.5" fill="#4c1d95"/>
+                            <circle cx="118" cy="66" r="4.5" fill="#4c1d95"/>
+                            <path d="M93,96 Q103,106 113,96" fill="none" stroke="#4c1d95" stroke-width="3.5" stroke-linecap="round"/>
+                            <!-- Label -->
+                            <text x="134" y="75" text-anchor="middle" font-weight="800" fill="#4c1d95" font-size="13">r = 7 cm</text>
+                            <text x="105" y="158" text-anchor="middle" font-weight="800" fill="#6d28d9" font-size="14">අරය (r) = 7 cm</text>
+                        </svg>
+                    </div>
+                    <div class="formula-box">
+                        <div class="formula-text">වර්ගඵලය = π × r × r (πr²)</div>
+                    </div>
+                    <div class="example-box">
+                        <strong>උදාහරණය:</strong> අරය (r) = 7 cm නම් (π = 22/7),<br>
+                        වර්ගඵලය = (22/7) × 7 × 7 = <strong>154 cm²</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pi-note">
+                💡 <strong>මතක තබා ගන්න:</strong> වෘත්තයේ වර්ගඵලය සෙවීමේදී <strong>π = 22/7</strong> ලෙස භාවිතා කරන්න. වර්ගඵලයේ ඒකකය සැමවිටම <strong>වර්ග සෙන්ටිමීටර (cm²)</strong> වේ!
+            </div>
+
+            <div style="text-align: center; margin-top: 22px;">
+                <button class="btn-cartoon btn-green" style="font-size: 1.15rem; padding: 14px 28px;" onclick="switchMode('play')">
+                    🚀 දැන් අපි සෙල්ලම් කරමු!
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             MODE 2: PLAY GAME (සෙල්ලම් කරමු)
+             ====================================================================== -->
+        <section id="view-play" class="view-section active">
+            <!-- Game Control & Score Bar -->
+            <div class="game-top-bar">
+                <div class="difficulty-selector">
+                    <span style="font-weight: 800; font-size: 0.9rem; color: #334155;">මට්ටම:</span>
+                    <button class="diff-btn active" data-diff="easy" onclick="setDifficulty('easy')">🌟 පහසු</button>
+                    <button class="diff-btn" data-diff="medium" onclick="setDifficulty('medium')">🔥 මධ්‍යම</button>
+                    <button class="diff-btn" data-diff="hard" onclick="setDifficulty('hard')">👑 අභියෝග</button>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-pill stat-qnum">📝 ප්‍රශ්නය: <span id="ui-qnum">1 / 10</span></div>
+                    <div class="stat-pill stat-score">⭐ ලකුණු: <span id="ui-score">0</span></div>
+                    <div class="stat-pill stat-streak">🔥 පෙළ: <span id="ui-streak">0</span></div>
+                </div>
+            </div>
+
+            <!-- Interactive Quiz Board -->
+            <div id="quiz-board" class="quiz-board">
+                <!-- Left: Cartoon Shape Illustration -->
+                <div class="shape-stage">
+                    <div id="shape-badge" class="shape-stage-label">සමචතුරස්‍රය</div>
+                    <div id="shape-svg-container" class="shape-svg-container">
+                        <!-- Dynamic SVG injected by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Right: Question, 4 Cartoon Buttons, & Explanation -->
+                <div class="question-panel">
+                    <div id="question-text" class="question-prompt">
+                        පැත්තක දිග 4 cm වන සමචතුරස්‍රයේ වර්ගඵලය කොපමණද?
+                    </div>
+
+                    <div id="options-grid" class="options-grid">
+                        <!-- 4 Option buttons injected by JS -->
+                    </div>
+
+                    <!-- Feedback & Visual Step-by-Step Solution -->
+                    <div id="feedback-box" class="feedback-box">
+                        <div id="fb-header" class="fb-header"></div>
+                        <div id="fb-steps" class="fb-steps"></div>
+                        <div class="next-btn-wrap">
+                            <button id="btn-next-q" class="btn-cartoon btn-blue" onclick="nextQuestion()">
+                                ඊළඟ ප්‍රශ්නය ➡️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Round Complete Summary Card -->
+            <div id="summary-modal" class="summary-modal">
+                <h2 style="font-size: 1.8rem; color: #1e3a8a; font-weight: 800;">🎉 වටය අවසන්! 🎉</h2>
+                <div id="summary-stars" class="stars-row">⭐⭐⭐</div>
+                <p id="summary-msg" style="font-size: 1.15rem; font-weight: 700; color: #334155;">
+                    ඔබ ඉතා විශිෂ්ටයි!
+                </p>
+                <div class="summary-stats">
+                    <div>🏆 මුළු ලකුණු: <span id="sum-score" style="color: #d97706;">0</span></div>
+                    <div>✅ නිවැරදි පිළිතුරු: <span id="sum-correct" style="color: #059669;">0 / 10</span></div>
+                    <div>🔥 උපරිම ජයග්‍රාහී පෙළ: <span id="sum-streak" style="color: #ea580c;">0</span></div>
+                </div>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn-cartoon btn-green" style="font-size: 1.1rem; padding: 12px 24px;" onclick="restartGame()">
+                        🔄 නැවත සෙල්ලම් කරමු
+                    </button>
+                    <button class="btn-cartoon btn-yellow" style="font-size: 1.1rem; padding: 12px 24px;" onclick="switchMode('learn')">
+                        📖 සූත්‍ර බලන්න
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. WEB AUDIO API SOUND SYNTHESIZER (NO EXTERNAL FILES NEEDED)
+           ========================================================================== */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('btn-sound');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) {
+                initAudio();
+                playClickSound();
+            }
+        }
+
+        function playClickSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(780, audioCtx.currentTime + 0.08);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch (e) {}
+        }
+
+        function playCorrectSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+            try {
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    const startTime = audioCtx.currentTime + idx * 0.09;
+                    osc.frequency.setValueAtTime(freq, startTime);
+                    gain.gain.setValueAtTime(0.22, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.28);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + 0.28);
+                });
+            } catch (e) {}
+        }
+
+        function playWrongSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(240, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(165, audioCtx.currentTime + 0.32);
+                gain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.34);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.34);
+            } catch (e) {}
+        }
+
+        function playFanfareSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+            try {
+                const melody = [523.25, 659.25, 783.99, 659.25, 1046.50];
+                melody.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    const t = audioCtx.currentTime + i * 0.12;
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(0.22, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.35);
+                });
+            } catch (e) {}
+        }
+
+        /* ==========================================================================
+           2. CONFETTI PARTICLE ANIMATION SYSTEM
+           ========================================================================== */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiAnimId = null;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function launchConfetti(count = 75) {
+            const colors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6', '#facc15'];
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -20 - Math.random() * 100,
+                    size: 7 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: 3 + Math.random() * 4.5,
+                    speedX: (Math.random() - 0.5) * 4,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 10,
+                    isCircle: Math.random() > 0.5
+                });
+            }
+            if (!confettiAnimId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces.forEach((p) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotSpeed;
+
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rotation * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+                if (p.isCircle) {
+                    cCtx.beginPath();
+                    cCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    cCtx.fill();
+                } else {
+                    cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                }
+                cCtx.restore();
+            });
+
+            confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 30);
+
+            if (confettiPieces.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimId = null;
+            }
+        }
+
+        /* ==========================================================================
+           3. GAME STATE & QUESTION GENERATOR
+           ========================================================================== */
+        const TOTAL_QUESTIONS = 10;
+        let currentDifficulty = 'easy'; // 'easy' | 'medium' | 'hard'
+        let questionIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let maxStreak = 0;
+        let correctCount = 0;
+        let currentQuestion = null;
+        let answered = false;
+
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /**
+         * Generates a randomized plane figure problem based on difficulty
+         */
+        function generateQuestion(diff) {
+            // Shape pool by difficulty
+            let shapes = ['square', 'rectangle'];
+            if (diff === 'medium') shapes = ['square', 'rectangle', 'triangle'];
+            if (diff === 'hard') shapes = ['square', 'rectangle', 'triangle', 'circle'];
+
+            const shapeType = shapes[Math.floor(Math.random() * shapes.length)];
+
+            if (shapeType === 'square') {
+                const s = diff === 'easy' ? randInt(2, 8) : (diff === 'medium' ? randInt(4, 12) : randInt(6, 15));
+                const area = s * s;
+                const distractors = generateDistractors(area, [s * 4, s * 2, area + s, Math.max(2, area - s)]);
+                return {
+                    type: 'square',
+                    title: 'සමචතුරස්‍රය (Square)',
+                    prompt: `පැත්තක දිග ${s} cm වන මෙම සමචතුරස්‍රයේ වර්ගඵලය කොපමණද?`,
+                    answer: area,
+                    options: shuffleArray([area, ...distractors]),
+                    svg: buildSquareSVG(s),
+                    explanation: `
+                        <strong>සූත්‍රය:</strong> සමචතුරස්‍රයේ වර්ගඵලය = පැත්ත × පැත්ත<br>
+                        <strong>ගණනය:</strong> ${s} cm × ${s} cm = <strong>${area} cm²</strong>
+                    `
+                };
+            }
+
+            if (shapeType === 'rectangle') {
+                let l = diff === 'easy' ? randInt(4, 9) : randInt(6, 14);
+                let w = diff === 'easy' ? randInt(2, l - 1) : randInt(3, l - 1);
+                const area = l * w;
+                const perimeter = 2 * (l + w);
+                const distractors = generateDistractors(area, [perimeter, l + w, area + w, Math.max(4, area - l)]);
+                return {
+                    type: 'rectangle',
+                    title: 'සෘජුකෝණාස්‍රය (Rectangle)',
+                    prompt: `දිග ${l} cm සහ පළල ${w} cm වන මෙම සෘජුකෝණාස්‍රයේ වර්ගඵලය කොපමණද?`,
+                    answer: area,
+                    options: shuffleArray([area, ...distractors]),
+                    svg: buildRectangleSVG(l, w),
+                    explanation: `
+                        <strong>සූත්‍රය:</strong> සෘජුකෝණාස්‍රයේ වර්ගඵලය = දිග × පළල<br>
+                        <strong>ගණනය:</strong> ${l} cm × ${w} cm = <strong>${area} cm²</strong>
+                    `
+                };
+            }
+
+            if (shapeType === 'triangle') {
+                // Ensure base * height is even so area is a clean whole number
+                let b = diff === 'medium' ? randInt(4, 10) * 2 : randInt(5, 14);
+                let h = diff === 'medium' ? randInt(3, 8) : randInt(4, 12);
+                if ((b * h) % 2 !== 0) b += 1;
+                const area = (b * h) / 2;
+                const fullRect = b * h;
+                const distractors = generateDistractors(area, [fullRect, b + h, area + b, Math.max(3, area - h)]);
+                return {
+                    type: 'triangle',
+                    title: 'ත්‍රිකෝණය (Triangle)',
+                    prompt: `ආධාරකය ${b} cm සහ ලම්බ උස ${h} cm වන මෙම ත්‍රිකෝණයේ වර්ගඵලය කොපමණද?`,
+                    answer: area,
+                    options: shuffleArray([area, ...distractors]),
+                    svg: buildTriangleSVG(b, h),
+                    explanation: `
+                        <strong>සූත්‍රය:</strong> ත්‍රිකෝණයේ වර්ගඵලය = ½ × ආධාරකය × උස<br>
+                        <strong>ගණනය:</strong> ½ × ${b} cm × ${h} cm = <strong>${area} cm²</strong>
+                    `
+                };
+            }
+
+            // Circle (uses multiples of 7 for clean integer results with pi = 22/7)
+            const radii = [7, 14];
+            const r = radii[Math.floor(Math.random() * radii.length)];
+            const area = (22 / 7) * r * r; // 154 or 616
+            const circum = 2 * (22 / 7) * r; // 44 or 88
+            const distractors = generateDistractors(area, [circum, r * r, area + 22, area - 14]);
+            return {
+                type: 'circle',
+                title: 'වෘත්තය (Circle)',
+                prompt: `අරය (r) = ${r} cm වන මෙම වෘත්තයේ වර්ගඵලය කොපමණද? (π = 22/7 ලෙස ගන්න)`,
+                answer: area,
+                options: shuffleArray([area, ...distractors]),
+                svg: buildCircleSVG(r),
+                explanation: `
+                    <strong>සූත්‍රය:</strong> වෘත්තයේ වර්ගඵලය = π × r × r<br>
+                    <strong>ගණනය:</strong> (22/7) × ${r} cm × ${r} cm = <strong>${area} cm²</strong>
+                `
+            };
+        }
+
+        function generateDistractors(correct, candidates) {
+            const unique = new Set();
+            candidates.forEach(c => {
+                if (c > 0 && c !== correct) unique.add(c);
+            });
+            let offset = 2;
+            while (unique.size < 3) {
+                const candidate = correct + offset;
+                if (candidate !== correct && candidate > 0) unique.add(candidate);
+                offset += 3;
+            }
+            return Array.from(unique).slice(0, 3);
+        }
+
+        /* ==========================================================================
+           4. CUTE CARTOON SVG SHAPE GENERATORS WITH SMILEY FACES
+           ========================================================================== */
+        function buildSquareSVG(side) {
+            return `
+                <svg viewBox="0 0 260 210" width="100%" height="100%">
+                    <!-- Soft Drop Shadow -->
+                    <rect x="68" y="34" width="114" height="114" rx="16" fill="rgba(225, 29, 72, 0.15)"/>
+                    <!-- Main Cartoon Square -->
+                    <rect x="62" y="26" width="114" height="114" rx="16" fill="#fda4af" stroke="#e11d48" stroke-width="4.5"/>
+                    <!-- Equal Side Tick Marks -->
+                    <line x1="115" y1="20" x2="123" y2="32" stroke="#be123c" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="115" y1="134" x2="123" y2="146" stroke="#be123c" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="56" y1="79" x2="68" y2="87" stroke="#be123c" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="170" y1="79" x2="182" y2="87" stroke="#be123c" stroke-width="3.5" stroke-linecap="round"/>
+                    <!-- Cute Eyes & Smile -->
+                    <circle cx="101" cy="74" r="5.5" fill="#881337"/>
+                    <circle cx="137" cy="74" r="5.5" fill="#881337"/>
+                    <circle cx="103" cy="72" r="2" fill="#ffffff"/>
+                    <circle cx="139" cy="72" r="2" fill="#ffffff"/>
+                    <ellipse cx="92" cy="84" rx="6" ry="3.5" fill="#fb7185"/>
+                    <ellipse cx="146" cy="84" rx="6" ry="3.5" fill="#fb7185"/>
+                    <path d="M108,88 Q119,101 130,88" fill="none" stroke="#881337" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Dimension Pill Badges -->
+                    <rect x="74" y="154" width="90" height="28" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+                    <text x="119" y="173" text-anchor="middle" font-weight="800" fill="#be123c" font-size="15">${side} cm</text>
+                    <rect x="186" y="69" width="66" height="28" rx="14" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+                    <text x="219" y="88" text-anchor="middle" font-weight="800" fill="#be123c" font-size="15">${side} cm</text>
+                </svg>
+            `;
+        }
+
+        function buildRectangleSVG(length, width) {
+            return `
+                <svg viewBox="0 0 280 210" width="100%" height="100%">
+                    <!-- Soft Drop Shadow -->
+                    <rect x="34" y="42" width="166" height="96" rx="16" fill="rgba(37, 99, 235, 0.15)"/>
+                    <!-- Main Cartoon Rectangle -->
+                    <rect x="28" y="34" width="166" height="96" rx="16" fill="#93c5fd" stroke="#2563eb" stroke-width="4.5"/>
+                    <!-- Cute Eyes & Smile -->
+                    <circle cx="92" cy="74" r="5.5" fill="#1e3a8a"/>
+                    <circle cx="130" cy="74" r="5.5" fill="#1e3a8a"/>
+                    <circle cx="94" cy="72" r="2" fill="#ffffff"/>
+                    <circle cx="132" cy="72" r="2" fill="#ffffff"/>
+                    <ellipse cx="82" cy="84" rx="6" ry="3.5" fill="#60a5fa"/>
+                    <ellipse cx="140" cy="84" rx="6" ry="3.5" fill="#60a5fa"/>
+                    <path d="M100,88 Q111,100 122,88" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Dimension Badges -->
+                    <rect x="56" y="146" width="110" height="30" rx="15" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                    <text x="111" y="166" text-anchor="middle" font-weight="800" fill="#1d4ed8" font-size="15">දිග ${length} cm</text>
+                    <rect x="202" y="62" width="72" height="42" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                    <text x="238" y="80" text-anchor="middle" font-weight="800" fill="#1d4ed8" font-size="13">පළල</text>
+                    <text x="238" y="97" text-anchor="middle" font-weight="800" fill="#1d4ed8" font-size="14">${width} cm</text>
+                </svg>
+            `;
+        }
+
+        function buildTriangleSVG(base, height) {
+            return `
+                <svg viewBox="0 0 280 210" width="100%" height="100%">
+                    <!-- Soft Shadow -->
+                    <polygon points="128,28 48,148 208,148" fill="rgba(217, 119, 6, 0.16)" stroke-linejoin="round"/>
+                    <!-- Main Cartoon Triangle -->
+                    <polygon points="122,22 42,142 202,142" fill="#fcd34d" stroke="#d97706" stroke-width="4.5" stroke-linejoin="round"/>
+                    <!-- Vertical Dashed Height -->
+                    <line x1="122" y1="22" x2="122" y2="142" stroke="#92400e" stroke-width="3" stroke-dasharray="6,4"/>
+                    <rect x="122" y="128" width="14" height="14" fill="none" stroke="#92400e" stroke-width="2.5"/>
+                    <!-- Cute Eyes & Smile -->
+                    <circle cx="104" cy="96" r="5" fill="#78350f"/>
+                    <circle cx="140" cy="96" r="5" fill="#78350f"/>
+                    <circle cx="106" cy="94" r="1.8" fill="#ffffff"/>
+                    <circle cx="142" cy="94" r="1.8" fill="#ffffff"/>
+                    <path d="M112,108 Q122,119 132,108" fill="none" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+                    <!-- Dimension Badges -->
+                    <rect x="57" y="156" width="130" height="30" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                    <text x="122" y="176" text-anchor="middle" font-weight="800" fill="#b45309" font-size="14">ආධාරකය ${base} cm</text>
+                    <rect x="182" y="54" width="90" height="30" rx="15" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                    <text x="227" y="74" text-anchor="middle" font-weight="800" fill="#92400e" font-size="14">උස ${height} cm</text>
+                </svg>
+            `;
+        }
+
+        function buildCircleSVG(radius) {
+            return `
+                <svg viewBox="0 0 260 210" width="100%" height="100%">
+                    <!-- Soft Shadow -->
+                    <circle cx="135" cy="96" r="68" fill="rgba(124, 58, 237, 0.16)"/>
+                    <!-- Main Cartoon Circle -->
+                    <circle cx="130" cy="90" r="68" fill="#c4b5fd" stroke="#7c3aed" stroke-width="4.5"/>
+                    <!-- Radius Line -->
+                    <line x1="130" y1="90" x2="198" y2="90" stroke="#4c1d95" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="130" cy="90" r="5" fill="#4c1d95"/>
+                    <!-- Cute Eyes & Smile -->
+                    <circle cx="110" cy="72" r="5.5" fill="#4c1d95"/>
+                    <circle cx="148" cy="72" r="5.5" fill="#4c1d95"/>
+                    <circle cx="112" cy="70" r="2" fill="#ffffff"/>
+                    <circle cx="150" cy="70" r="2" fill="#ffffff"/>
+                    <path d="M116,108 Q130,122 144,108" fill="none" stroke="#4c1d95" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Radius Label Badge -->
+                    <rect x="65" y="168" width="130" height="30" rx="15" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+                    <text x="130" y="188" text-anchor="middle" font-weight="800" fill="#5b21b6" font-size="15">අරය (r) = ${radius} cm</text>
+                </svg>
+            `;
+        }
+
+        /* ==========================================================================
+           5. UI INTERACTION & GAME FLOW LOGIC
+           ========================================================================== */
+        function switchMode(mode) {
+            playClickSound();
+            const learnView = document.getElementById('view-learn');
+            const playView = document.getElementById('view-play');
+            const btnLearn = document.getElementById('btn-mode-learn');
+            const btnPlay = document.getElementById('btn-mode-play');
+            const speech = document.getElementById('mascot-speech');
+
+            if (mode === 'learn') {
+                learnView.classList.add('active');
+                playView.classList.remove('active');
+                btnLearn.classList.add('btn-active');
+                btnPlay.classList.remove('btn-active');
+                speech.innerHTML = 'මෙන්න තල රූප 4ක වර්ගඵලය සොයන සූත්‍ර! 📚 හොඳින් කියවා බලා "සෙල්ලම් කරමු" බොත්තම ඔබන්න.';
+            } else {
+                playView.classList.add('active');
+                learnView.classList.remove('active');
+                btnPlay.classList.add('btn-active');
+                btnLearn.classList.remove('btn-active');
+                speech.innerHTML = 'නියමයි! රූපයේ දී ඇති මිනුම් බලා වර්ගඵලය නිවැරදිව තෝරන්න. ඔබට ජය! 🌟';
+            }
+        }
+
+        function setDifficulty(diff) {
+            playClickSound();
+            currentDifficulty = diff;
+            document.querySelectorAll('.diff-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.diff === diff);
+            });
+            restartGame();
+        }
+
+        function updateStatsUI() {
+            document.getElementById('ui-qnum').textContent = `${Math.min(questionIndex + 1, TOTAL_QUESTIONS)} / ${TOTAL_QUESTIONS}`;
+            document.getElementById('ui-score').textContent = score;
+            document.getElementById('ui-streak').textContent = streak;
+        }
+
+        function loadQuestion() {
+            answered = false;
+            currentQuestion = generateQuestion(currentDifficulty);
+            updateStatsUI();
+
+            // Update Shape Stage & Question Text
+            document.getElementById('shape-badge').textContent = currentQuestion.title;
+            const svgContainer = document.getElementById('shape-svg-container');
+            svgContainer.innerHTML = currentQuestion.svg;
+            // Re-trigger pop animation
+            svgContainer.style.animation = 'none';
+            svgContainer.offsetHeight;
+            svgContainer.style.animation = null;
+
+            document.getElementById('question-text').textContent = currentQuestion.prompt;
+
+            // Hide feedback box
+            const fbBox = document.getElementById('feedback-box');
+            fbBox.className = 'feedback-box';
+
+            // Render 4 Option Buttons
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            currentQuestion.options.forEach((optVal) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `${optVal} cm²`;
+                btn.onclick = () => handleAnswer(optVal, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedVal, clickedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            const isCorrect = selectedVal === currentQuestion.answer;
+            const fbBox = document.getElementById('feedback-box');
+            const fbHeader = document.getElementById('fb-header');
+            const fbSteps = document.getElementById('fb-steps');
+            const speech = document.getElementById('mascot-speech');
+            const owlSvg = document.getElementById('owl-svg');
+
+            if (isCorrect) {
+                clickedBtn.classList.add('correct');
+                playCorrectSound();
+                launchConfetti(65);
+
+                streak += 1;
+                if (streak > maxStreak) maxStreak = streak;
+                correctCount += 1;
+
+                // Streak bonus points
+                const bonus = streak >= 3 ? 5 : 0;
+                const earned = 10 + bonus;
+                score += earned;
+                updateStatsUI();
+
+                // Animate Owl Mascot
+                owlSvg.classList.remove('owl-happy');
+                void owlSvg.offsetWidth;
+                owlSvg.classList.add('owl-happy');
+
+                const praises = [
+                    'අති විශිෂ්ටයි! ඔබ හරියටම හරි! 🎉',
+                    'නියමයි පුංචි දක්ෂයා! නිවැරදි පිළිතුරක්! 🌟',
+                    'සුපිරි! ඔබ ගණිතයට හරිම දක්ෂයි! 🏆',
+                    'හරියටම හරි! දිගටම මෙහෙම සෙල්ලම් කරමු! 🚀'
+                ];
+                const randomPraise = praises[Math.floor(Math.random() * praises.length)];
+                speech.innerHTML = `${randomPraise} ${bonus > 0 ? `(🔥 පෙළ ප්‍රසාද ලකුණු +${bonus}!)` : ''}`;
+
+                fbBox.className = 'feedback-box show fb-success';
+                fbHeader.innerHTML = `✅ නිවැරදියි! (+${earned} ලකුණු)`;
+                fbSteps.innerHTML = currentQuestion.explanation;
+            } else {
+                clickedBtn.classList.add('wrong');
+                playWrongSound();
+                streak = 0;
+                updateStatsUI();
+
+                // Highlight the correct button
+                allBtns.forEach(b => {
+                    if (parseInt(b.textContent) === currentQuestion.answer) {
+                        b.classList.add('correct');
+                    }
+                });
+
+                speech.innerHTML = 'කමක් නැහැ! වැරදීම් වලින් තමයි අපි ඉගෙන ගන්නේ. පහත පියවර බලන්න! 💡';
+
+                fbBox.className = 'feedback-box show fb-error';
+                fbHeader.innerHTML = `❌ වැරදියි! නිවැරදි පිළිතුර ${currentQuestion.answer} cm² වේ.`;
+                fbSteps.innerHTML = currentQuestion.explanation;
+            }
+
+            // Update Next Button label on final question
+            const nextBtn = document.getElementById('btn-next-q');
+            if (questionIndex + 1 >= TOTAL_QUESTIONS) {
+                nextBtn.innerHTML = '🏆 ප්‍රතිඵල බලන්න';
+            } else {
+                nextBtn.innerHTML = 'ඊළඟ ප්‍රශ්නය ➡️';
+            }
+        }
+
+        function nextQuestion() {
+            playClickSound();
+            questionIndex += 1;
+            if (questionIndex >= TOTAL_QUESTIONS) {
+                showRoundSummary();
+            } else {
+                loadQuestion();
+            }
+        }
+
+        function showRoundSummary() {
+            document.getElementById('quiz-board').style.display = 'none';
+            const summaryModal = document.getElementById('summary-modal');
+            summaryModal.classList.add('show');
+
+            playFanfareSound();
+            launchConfetti(120);
+
+            document.getElementById('sum-score').textContent = score;
+            document.getElementById('sum-correct').textContent = `${correctCount} / ${TOTAL_QUESTIONS}`;
+            document.getElementById('sum-streak').textContent = maxStreak;
+
+            const starsEl = document.getElementById('summary-stars');
+            const msgEl = document.getElementById('summary-msg');
+            const speech = document.getElementById('mascot-speech');
+
+            if (correctCount >= 8) {
+                starsEl.textContent = '⭐⭐⭐';
+                msgEl.textContent = 'අති විශිෂ්ටයි! ඔබ තල රූපවල වර්ගඵලය පිළිබඳ ශූරයෙක්!';
+                speech.innerHTML = 'සුබ පැතුම්! ඔබ තරු 3ක්ම දිනා ගත්තා! 👑';
+            } else if (correctCount >= 5) {
+                starsEl.textContent = '⭐⭐';
+                msgEl.textContent = 'හොඳ උත්සාහයක්! තව ටිකක් පුහුණු වුණොත් තරු 3ක්ම ගන්න පුළුවන්!';
+                speech.innerHTML = 'හොඳයි! තව වටයක් සෙල්ලම් කර ලකුණු වැඩි කරගමු! 🌟';
+            } else {
+                starsEl.textContent = '⭐';
+                msgEl.textContent = 'කමක් නැහැ! "සූත්‍ර ඉගෙන ගනිමු" කොටස බලා නැවත උත්සාහ කරන්න!';
+                speech.innerHTML = 'අපි මුලින් සූත්‍ර ටික බලලා ආයෙත් සෙල්ලම් කරමු! 📖';
+            }
+        }
+
+        function restartGame() {
+            playClickSound();
+            questionIndex = 0;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            correctCount = 0;
+
+            document.getElementById('summary-modal').classList.remove('show');
+            document.getElementById('quiz-board').style.display = 'grid';
+            document.getElementById('mascot-speech').innerHTML =
+                'අලුත් වටයක් ආරම්භ වුණා! රූපයේ වර්ගඵලය සොයා නිවැරදි පිළිතුර තෝරන්න! 🎯';
+
+            loadQuestion();
+        }
+
+        // Start game on page load
+        window.onload = function () {
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>

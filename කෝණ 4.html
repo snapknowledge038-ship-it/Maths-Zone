@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 ශ්‍රේණිය - කෝණ වර්ග හඳුනා ගනිමු!</title>
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=h70VX9JWKmqg8u9Hf0IdlbvXMMkx8kFABFpGf6E2VLmNSPRAIUMPzcMMzKUfGtGWX0Am18mPftHGGkVbCmFcve8DO1uy-DW3DrHVvaeR0jr0pGRXNOdMdP5byNte6Y6qAvELWUW9_KQgKxtyOyuawb1tw_eArHFWOBqVmJTDwof1HKGChDLxgD3DuL4WkpdVbTfd1eM5nlo8TlMWFz9bRrvmzw6P-QVo1FPcLuCBd5RTbGIoC-K_uVBPYIbc-pSIYQRN6hawuV5wqG-4N_FZA0il-nccmXL3XdU0xjSAMQ7AYAbF0C5yjSACTLsjFDAi08tnb5CwJBZZXtPryp22C9L6qzzumc4aAA1P6tnndOxju7_WD1WP_vUdOzzzgA_rF3UZEZR_Ei5jyWMoXLdoX9aXBWutfuGDmQdftXNpylXAyRiZlz1jAyvoy5xIUOKKjQyjOpv8TIS1lbb67RinwfhP0s5Cg96gmJloQjzBlPDuQo1sY9XbpewTgbe3JzktUAhBtIo8eZcSp3qP2x1Hl_Rzzed-FVZLGS-46vdZ6Kli4jgw4OUrooxtLcaY2_U-yuGzPLcy3T27YgrRsJa4tiBZe7k-mzfkKb7U0K16WOjMVGW7dOcM343nbAgF7Qc3-Qcet0voTLWVxLdAFXFSxf3CAwDQdMmtvim1ZkfaPzkAiIMd-cym-gkNmraPE64uwwGkFYg_UBdlmhfxI9_SyNr-5EoB9h1opnDCTLditLw18AncDFhcXBr-COZqqhQp-ITExVo--hogMGbWrLdsX32AglRXtQRkSX89Mt-FfZCJnYEIK623JkK1GGwGzh7l-gvYsKDn87CHKvwNIAoT9PLnZI-4wAWDaXuGvJesQIPiHbHTEXXti4gAXLezFlM_2wShlmolndbhNiXJ9ewHDNhiNcZrMhdxhgV2AQPmcfqqz1PMXmzFWuvcPIxpwOfUP7KBjVjCpv6FQIN4RbcU7-VD8IxNDWtQwUPy_6eisXKin9JpoNCGp8IRLvy7Tf4n_AoqBVB0Yda1sX0S9_489iAUAxqHmpHQmdCYpCPEYS7TcABP9BWVM6FfAGspZz06T5agp8qAM4_VxQrLp9YaojX8_mRWBfplzRg9oAu3VDEeGFJQcxApK85OuOTGtHeCd-eVX9zppRE8GBBMoWpsuhv8SQTjWckHSjORleJrPebsIHuzCYNxRb6lN0uLjc95xHVF5QmHtF1Vqs19Zp8L2Dpm8Qe9RXSWeNDAKXipgw6ToeJmQ32eE55o65N_e3MvYjCBZHcZ7fvEhKsTQRraCan4kd9Z80ayfKYnM4RHoTslc3MIZLVYrrjOpNknMTg0pZclm_8-gtHd2-6EBLkJmVbzf77229TzK_8S37TB4saPCph9KNkhKWLlM5xibUSF5qgOB0DDxBpYbcYpypoLloHhGIh0Vw27UQlkBlir_F0E2gkmUimyrfJNVftkjGuJcx_rLGJG1rt4fFibqijsX3Vfz1CIoOfr6w-rIm9nuOY3xsizloBiOqNY6mhy7Q2HhDiSYPvSRFOF-WeXCeo8kOp9lkAmwBXeWtn-5cEwxS8V6cs0lXXA1wPFvS__68upU9pXL8k7DJuT3f_XMFtA00OmUhYkyAmPqfc1soFlYqyEdMoIGyg0C2lp4HwBOAyviSb16ldYKARtO9QKeLpI-AA5WfqPCmDyvzid3hpXO_zEwd0e717xYKwPUk5keeJIvQBDPouF6bz2dE9SvACKkcXQf2UiPlxHnXavfpV8SlZZuViqZhnjK-J6BEhy-nQe" nonce="12fb3c98eedf6194243438ea15fe9df2" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9tYWlsLWF0dGFjaG1lbnQuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2F0dGFjaG1lbnQvdS8wLz91aT0yJmlrPTZmZDI4NDU1NTMmYXR0aWQ9MC4xJnBlcm1tc2dpZD1tc2ctZjoxODgzNDU1NDYyMTY5NDQwMjU4JnRoPTFhMjM2MGMzOGNlMGYwMDImdmlldz1hdHQmZGlzcD1zYWZlJnJlYWxhdHRpZD0xYTIzNjBiZjdkOTViN2IwYTMzMSZ6dyZzYWRkYmF0PUFOR2pkSl9oaWRHQmZIUFZMbnRUczlpMmM4WTlIUTYzYmFoVlBIQjNPUWZMdUQ4MWhTSDktanpPYW91azh0cjVoLUh1OUZyaElId1V1cDFXZUNTdk9tcDQ4QkJYRnNQeUtycUVwTE5ZU3h0RTZiN29tVDVxVmE1aUdOemJWLUsxQ3g4VTdzQm9ncHVXSzZ2Q2pRUmF0U3FSMThTcnNCUW1TN1NVMGhHNHlyaEVYNUxuazY3eFROSGFZTmt1TThQQjJRMnJWTm84azdZRVNQX0dyY0cyZnI1RGhsR1VVMXc0UTYtVUNhVmY1VU1va3luZGhod3FDTkxJMDduOTNUcWhyWVU2VjRsV0RYOVpjRHVENTNsQWlZM1dlODdSUGNOZ2gxZ3NVR2swNVpRMzdVUkNTaFlnZ1pCR1JUMmVRZWFYTFJBckZTVlp3RWp6eVdrbmZkblpRSG16bXp5Uzg5MDNQV2NSbUxMZ1BIMWluTHJZOU1heWlxUk95Q0RxU011dWR6bnROQUdYX3hNSFdZVmkxTy1ZZE1QUHZTMHVnNFZ5YUpNaHZsMjRWblhjMGNTMW1XNmhLR3B1akdWVnowb0p5eDJTNW14RGxCYW5BT1NCUVRMcHNlMzlhd2xHWF80UElIRGVhQnZuYU1YdExtSGlzSVFra3FiVkliREpSTjFSd0RhaFpJbEVhMEp2Ymo1UjI1XzhFR0ZROTFBelFlNm5QQ0dlNXNsZUpiWTktaWwxTFRnUjdDcUFmcUdURHFhZ1pHMy1zb3RqSGdZcVhpNF9wdUxVaUp3Z3puSjRic0UySTN0N0d2ZzZHc09IYkdwR3NQVzZFcFdHRldORDlwdzRCOFhYY2k3Rm9Oc01wOXlLZjBwVEh0eHdySDg5MWlUMnBCcVRJWU1fWDNFRlc4Wk5qRHVUY3FCYTVBWWprT09Sd3ZSREJzM195b2tKanRla2pqTl9WbnpnRmYxV0I4QmlEakx4QzNySTRjc1ZlY2w5M1llVWpMOXRIZVI3ckwyaGZtd1p2bjN2eUFIZ01LWXBDUDZGaHpickdMd3d0aHpOTmFaYmxwWXVZeWlBc21odVBRYXpGZDBYNnlLZW11ejhmQnNVQm85QUFneXVRZmR2bXNhUEVtaTVhd0pkTzhTbE5YaHM4X1FLUlZ2TVNFeGdlSDZxU1JrNW5aODJvWVZBZDhuckpELXhteXA1R1NSc05ncHI0TkxERlB6M1F3MFM4a0hvdTZ1TmwyWnpkaXgwU1NCNWNqeDNvdVY0OGY3X1luaXo3NWhjOGFrTkdFTC1VVmFKaTJtQ2xDVUNQRC0xZnFxUjI5LTFaUG1hNmRHc0QzMFhjTmJoZjFQV2dqVi1BZUQxanFXN1h3V1VnTkZ6UkM3eXFRVFJNelc4Xzc1aUwweWplNmVRRzktUldCbXNialFoNS1Scnpya2Q5M1VWQWFTZkVDMUZBdzQ5cVMxbDJvMTE"/><style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            width: 100%;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            width: 95%;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 24px;
+            margin: 20px auto;
+            padding: 25px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            position: relative;
+        }
+
+        .instruction-box {
+            background: #fff9db;
+            border-left: 6px solid #fcc419;
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: #495057;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .game-stage {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: #f8f9fa;
+            border: 3px dashed #ced4da;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 10px;
+            background-image: radial-gradient(#dee2e6 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        /* Target Angle SVG Container - Positioned low so upper rays have plenty of room */
+        #target-angle-box {
+            position: relative;
+            width: 380px;
+            height: 430px;
+            margin-top: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Draggable Right Angle Tool - Freehand smooth drag with touch-action: none */
+        #right-angle-tool {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            width: 150px;
+            height: 150px;
+            cursor: grab;
+            touch-action: none;
+            z-index: 20;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2));
+        }
+
+        #right-angle-tool.dragging {
+            cursor: grabbing;
+            filter: drop-shadow(0 10px 16px rgba(0,0,0,0.28));
+        }
+
+        .tool-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 25;
+        }
+
+        .control-btn {
+            background: #339af0;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #1c7ed6;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .control-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #1c7ed6;
+        }
+
+        .control-btn.snap-btn {
+            background: #20c997;
+            box-shadow: 0 4px 0 #0ca678;
+        }
+
+        .control-btn.snap-btn:active {
+            box-shadow: 0 1px 0 #0ca678;
+        }
+
+        .control-btn.reset-btn {
+            background: #868e96;
+            box-shadow: 0 4px 0 #495057;
+        }
+
+        /* Answer Buttons */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid #dee2e6;
+            border-radius: 16px;
+            padding: 15px 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #343a40;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 0 #dee2e6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-3px);
+            border-color: #4dabf7;
+            background: #f1f9ff;
+        }
+
+        .option-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #dee2e6;
+        }
+
+        .option-btn.correct {
+            background: #40c057 !important;
+            border-color: #2f9e44 !important;
+            color: white !important;
+            box-shadow: 0 5px 0 #2b8a3e !important;
+            animation: bounce 0.5s ease;
+        }
+
+        .option-btn.wrong {
+            background: #fa5252 !important;
+            border-color: #e03131 !important;
+            color: white !important;
+            box-shadow: 0 5px 0 #c92a2a !important;
+            animation: shake 0.4s ease;
+        }
+
+        .sub-label {
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.85;
+        }
+
+        /* Feedback Banner */
+        #feedback-area {
+            margin-top: 20px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 14px;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-success {
+            background: #d3f9d8;
+            color: #2b8a3e;
+            border: 2px solid #8ce99a;
+        }
+
+        .feedback-error {
+            background: #ffe3e3;
+            color: #c92a2a;
+            border: 2px solid #ffa8a8;
+        }
+
+        #next-btn {
+            background: #ff922b;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #e8590c;
+            display: none;
+        }
+
+        #next-btn:hover {
+            background: #fd7e14;
+        }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-8px); }
+        }
+
+        @keyframes pulseGlow {
+            0% { filter: drop-shadow(0 0 2px rgba(32, 201, 151, 0.4)); }
+            50% { filter: drop-shadow(0 0 12px rgba(32, 201, 151, 0.9)); }
+            100% { filter: drop-shadow(0 0 2px rgba(32, 201, 151, 0.4)); }
+        }
+
+        .snapped-glow {
+            animation: pulseGlow 1.5s infinite;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* End Screen Modal */
+        #end-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background: white;
+            padding: 35px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            animation: bounce 0.6s ease;
+        }
+
+        .sound-toggle {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header>
+    <div class="header-title">
+        <span>📐</span> 6 ශ්‍රේණිය - කෝණ වර්ග හඳුනා ගනිමු!
+    </div>
+    <div class="stats-bar">
+        <div class="badge">ප්‍රශ්නය: <span id="q-count">1</span> / 10</div>
+        <div class="badge">⭐ ලකුණු: <span id="score">0</span></div>
+        <button class="sound-toggle" id="sound-btn" onclick="toggleSound()">🔊 ශබ්දය: ON</button>
+    </div>
+</header>
+
+<div class="main-container">
+    <div class="instruction-box">
+        <div>
+            <strong>උපදෙස්:</strong> කොළ පැහැති <strong>සෘජු කෝණය</strong> අතින් ඇදගෙන ගොස් කෝණයේ ශීර්ෂය (මුල්ල) මත තබා කෝණය මැන බලා නිවැරදි කෝණ වර්ගය තෝරන්න!
+        </div>
+    </div>
+
+    <div class="game-stage" id="game-stage">
+        <!-- Control buttons for the Right Angle Tool -->
+        <div class="tool-controls">
+            <button class="control-btn snap-btn" onclick="snapToVertex()" title="කෙළින්ම කෝණයේ මුල්ලට සම්බන්ධ කරන්න">
+                🧲 මුල්ලට සම්බන්ධ කරන්න
+            </button>
+            <button class="control-btn" onclick="rotateTool(-15)">
+                ↺ වමට හරවන්න
+            </button>
+            <button class="control-btn" onclick="rotateTool(15)">
+                ↻ දකුණට හරවන්න
+            </button>
+            <button class="control-btn reset-btn" onclick="resetToolPosition()">
+                🔄 මුල් තැනට ගන්න
+            </button>
+        </div>
+
+        <!-- Target Angle Display -->
+        <div id="target-angle-box">
+            <svg id="angle-svg" width="380" height="430" viewBox="0 0 380 430"></svg>
+        </div>
+
+        <!-- Draggable Right Angle Tool (සෘජු කෝණ ආදර්ශකය) -->
+        <div id="right-angle-tool" title="මෙය අතින් ඇදගෙන ගොස් කෝණය මත තබන්න">
+            <svg id="tool-svg" width="150" height="150" viewBox="0 0 150 150" style="overflow: visible;">
+                <g id="tool-rotator" transform="rotate(0, 30, 120)">
+                    <!-- Invisible full hit-area so dragging from anywhere on the 150x150 box works smoothly -->
+                    <rect x="0" y="0" width="150" height="150" fill="transparent"/>
+                    <!-- Translucent Green Right Angle Wedge -->
+                    <path d="M 30 20 L 30 120 L 130 120 L 130 95 L 55 95 L 55 20 Z" 
+                          fill="rgba(32, 201, 151, 0.78)" stroke="#087f5b" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Right Angle Square Symbol -->
+                    <rect x="30" y="95" width="25" height="25" fill="rgba(255,255,255,0.5)" stroke="#087f5b" stroke-width="2.5"/>
+                    <!-- Vertex Indicator Dot -->
+                    <circle cx="30" cy="120" r="7" fill="#ff922b" stroke="#fff" stroke-width="2"/>
+                    <text x="42" y="138" font-size="12" font-weight="bold" fill="#087f5b">සෘජු කෝණය</text>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <div class="options-grid" id="options-container">
+        <button class="option-btn" onclick="checkAnswer('acute', this)">
+            <span>සුළු කෝණය</span>
+            <span class="sub-label">(සෘජු කෝණයට වඩා කුඩා)</span>
+        </button>
+        <button class="option-btn" onclick="checkAnswer('right', this)">
+            <span>සෘජු කෝණය</span>
+            <span class="sub-label">(හරියටම මුල්ලට සමාන)</span>
+        </button>
+        <button class="option-btn" onclick="checkAnswer('obtuse', this)">
+            <span>මහා කෝණය</span>
+            <span class="sub-label">(සෘජු කෝණයට වඩා විශාල)</span>
+        </button>
+        <button class="option-btn" onclick="checkAnswer('straight', this)">
+            <span>සරල කෝණය</span>
+            <span class="sub-label">(සෘජු කෝණ දෙකක් / සරල රේඛාවක්)</span>
+        </button>
+        <button class="option-btn" onclick="checkAnswer('reflex', this)">
+            <span>පරාවර්තන කෝණය</span>
+            <span class="sub-label">(සරල කෝණයට වඩා විශාල)</span>
+        </button>
+    </div>
+
+    <div id="feedback-area">
+        <span id="feedback-text">සෘජු කෝණය ඇදගෙන ගොස් කෝණය පරීක්ෂා කරන්න!</span>
+        <button id="next-btn" onclick="nextQuestion()">ඊළඟ ප්‍රශ්නය ➔</button>
+    </div>
+</div>
+
+<!-- End Modal -->
+<div id="end-modal">
+    <div class="modal-card">
+        <div style="font-size: 4rem;">🏆</div>
+        <h2 style="color: #2c3e50; margin: 10px 0;">ඉතා විශිෂ්ටයි!</h2>
+        <p style="font-size: 1.2rem; color: #495057;">ඔබ කෝණ වර්ග හඳුනා ගැනීමේ ක්‍රීඩාව සාර්ථකව අවසන් කළා.</p>
+        <div style="background: #f1f3f5; padding: 15px; border-radius: 15px; margin: 20px 0; font-size: 1.4rem; font-weight: 800; color: #2b8a3e;">
+            මුළු ලකුණු: <span id="final-score">0</span> / 100
+        </div>
+        <button class="control-btn" style="margin: 0 auto; font-size: 1.1rem; padding: 12px 28px;" onclick="restartGame()">
+            🔄 නැවත ක්‍රීඩා කරන්න
+        </button>
+    </div>
+</div>
+
+<script>
+    // --- Web Audio API Sound Synthesizer ---
+    let soundEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function toggleSound() {
+        soundEnabled = !soundEnabled;
+        document.getElementById('sound-btn').textContent = soundEnabled ? '🔊 ශබ්දය: ON' : '🔇 ශබ්දය: OFF';
+    }
+
+    function playSound(type) {
+        if (!soundEnabled) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'snap') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(300, now);
+            osc.frequency.exponentialRampToValueAtTime(750, now + 0.12);
+            gain.gain.setValueAtTime(0.3, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+            osc.start(now);
+            osc.stop(now + 0.12);
+        } else if (type === 'click') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(500, now);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.06);
+            osc.start(now);
+            osc.stop(now + 0.06);
+        } else if (type === 'correct') {
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'triangle';
+                o.frequency.setValueAtTime(freq, now + idx * 0.09);
+                g.gain.setValueAtTime(0.25, now + idx * 0.09);
+                g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.09 + 0.25);
+                o.connect(g);
+                g.connect(audioCtx.destination);
+                o.start(now + idx * 0.09);
+                o.stop(now + idx * 0.09 + 0.25);
+            });
+        } else if (type === 'wrong') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.linearRampToValueAtTime(130, now + 0.3);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+            osc.start(now);
+            osc.stop(now + 0.3);
+        } else if (type === 'win') {
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(freq, now + idx * 0.12);
+                g.gain.setValueAtTime(0.25, now + idx * 0.12);
+                g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.3);
+                o.connect(g);
+                g.connect(audioCtx.destination);
+                o.start(now + idx * 0.12);
+                o.stop(now + idx * 0.12 + 0.3);
+            });
+        }
+    }
+
+    // --- Game State & Questions ---
+    const questionsPool = [
+        { type: 'acute', angle: 45, baseRot: 0, hint: 'මෙම කෝණය සෘජු කෝණයට වඩා කුඩා බැවින් එය සුළු කෝණයකි.' },
+        { type: 'right', angle: 90, baseRot: 0, hint: 'මෙම කෝණය සෘජු කෝණ මුල්ලට හරියටම සමාන වේ. එය සෘජු කෝණයකි.' },
+        { type: 'obtuse', angle: 130, baseRot: 0, hint: 'මෙම කෝණය සෘජු කෝණයට වඩා විශාල, සරල කෝණයට වඩා කුඩා මහා කෝණයකි.' },
+        { type: 'straight', angle: 180, baseRot: 0, hint: 'මෙය සෘජු කෝණ දෙකක් එකතු වී සෑදෙන සරල කෝණයකි.' },
+        { type: 'reflex', angle: 240, baseRot: 0, hint: 'මෙම කෝණය සරල කෝණයට වඩා විශාල පරාවර්තන කෝණයකි.' },
+        { type: 'acute', angle: 35, baseRot: -25, hint: 'ඇල වී තිබුණත් සෘජු කෝණ මුල්ල තැබූ විට කුඩා බව පෙනේ. සුළු කෝණයකි.' },
+        { type: 'right', angle: 90, baseRot: -35, hint: 'මුල්ල හරවා තැබූ විට හරියටම සමපාත වේ! එය සෘජු කෝණයකි.' },
+        { type: 'obtuse', angle: 115, baseRot: -15, hint: 'සෘජු කෝණයට වඩා මදක් විශාල බැවින් මෙය මහා කෝණයකි.' },
+        { type: 'reflex', angle: 290, baseRot: 0, hint: 'පිටත පැත්තෙන් සලකුණු කර ඇති බැවින් සරල කෝණයට වඩා විශාල පරාවර්තන කෝණයකි.' },
+        { type: 'straight', angle: 180, baseRot: -20, hint: 'සරල රේඛාවක් මත පිහිටි සරල කෝණයකි.' }
+    ];
+
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let toolRotation = 0;
+    let isSnapped = false;
+
+    const tool = document.getElementById('right-angle-tool');
+    const stage = document.getElementById('game-stage');
+    const angleSvg = document.getElementById('angle-svg');
+
+    // Vertex coordinates inside the 380x430 SVG
+    const VERTEX_X = 190;
+    const VERTEX_Y = 275;
+
+    function initGame() {
+        currentQuestions = [...questionsPool].sort(() => Math.random() - 0.5);
+        currentIndex = 0;
+        score = 0;
+        document.getElementById('score').textContent = score;
+        document.getElementById('end-modal').style.display = 'none';
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        answered = false;
+        isSnapped = false;
+        tool.classList.remove('snapped-glow');
+        document.getElementById('q-count').textContent = currentIndex + 1;
+        document.getElementById('next-btn').style.display = 'none';
+
+        const fbArea = document.getElementById('feedback-area');
+        fbArea.className = '';
+        document.getElementById('feedback-text').textContent = 'සෘජු කෝණය ඇදගෙන ගොස් කෝණය මත තබා පරීක්ෂා කරන්න!';
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.classList.remove('correct', 'wrong');
+            btn.disabled = false;
+        });
+
+        resetToolPosition(false);
+        drawTargetAngle(currentQuestions[currentIndex]);
+    }
+
+    function drawTargetAngle(q) {
+        const cx = VERTEX_X, cy = VERTEX_Y;
+        const len = 135;
+
+        const startDeg = q.baseRot;
+        const endDeg = q.baseRot - q.angle;
+
+        const startRad = (startDeg * Math.PI) / 180;
+        const endRad = (endDeg * Math.PI) / 180;
+
+        const x1 = cx + len * Math.cos(startRad);
+        const y1 = cy + len * Math.sin(startRad);
+
+        const x2 = cx + len * Math.cos(endRad);
+        const y2 = cy + len * Math.sin(endRad);
+
+        const arcR = 42;
+        const ax1 = cx + arcR * Math.cos(startRad);
+        const ay1 = cy + arcR * Math.sin(startRad);
+        const ax2 = cx + arcR * Math.cos(endRad);
+        const ay2 = cy + arcR * Math.sin(endRad);
+
+        const largeArcFlag = q.angle > 180 ? 1 : 0;
+        const sweepFlag = 0;
+
+        let angleMark = '';
+        if (q.angle === 90) {
+            const sq = 26;
+            const sx1 = cx + sq * Math.cos(startRad);
+            const sy1 = cy + sq * Math.sin(startRad);
+            const sx2 = cx + sq * Math.cos(endRad);
+            const sy2 = cy + sq * Math.sin(endRad);
+            const sxMid = sx1 + sq * Math.cos(endRad);
+            const syMid = sy1 + sq * Math.sin(endRad);
+            angleMark = `<path d="M ${sx1} ${sy1} L ${sxMid} ${syMid} L ${sx2} ${sy2}" fill="rgba(255, 107, 107, 0.25)" stroke="#fa5252" stroke-width="3"/>`;
+        } else {
+            angleMark = `
+                <path d="M ${cx} ${cy} L ${ax1} ${ay1} A ${arcR} ${arcR} 0 ${largeArcFlag} ${sweepFlag} ${ax2} ${ay2} Z" 
+                      fill="rgba(255, 146, 43, 0.25)"/>
+                <path d="M ${ax1} ${ay1} A ${arcR} ${arcR} 0 ${largeArcFlag} ${sweepFlag} ${ax2} ${ay2}" 
+                      fill="none" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
+            `;
+        }
+
+        angleSvg.innerHTML = `
+            <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1864ab"/>
+                </marker>
+            </defs>
+            ${angleMark}
+            <line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="#1864ab" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+            <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#1864ab" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+            <circle cx="${cx}" cy="${cy}" r="8" fill="#e03131" stroke="#fff" stroke-width="2.5"/>
+            <text x="${cx - 18}" y="${cy + 25}" font-size="13" font-weight="bold" fill="#495057">ශීර්ෂය</text>
+        `;
+    }
+
+    // --- Smooth Freehand Drag Logic (Mouse + Touch + Stylus via Pointer Events) ---
+    let isDragging = false;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+    let justSnappedInDrag = false;
+
+    function getVertexScreenPos() {
+        const svgRect = angleSvg.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        return {
+            x: (svgRect.left - stageRect.left) + VERTEX_X,
+            y: (svgRect.top - stageRect.top) + VERTEX_Y
+        };
+    }
+
+    tool.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        justSnappedInDrag = false;
+        tool.classList.add('dragging');
+        tool.classList.remove('snapped-glow');
+        tool.style.transition = 'none';
+        isSnapped = false;
+
+        tool.setPointerCapture(e.pointerId);
+        const stageRect = stage.getBoundingClientRect();
+        dragOffsetX = e.clientX - stageRect.left - tool.offsetLeft;
+        dragOffsetY = e.clientY - stageRect.top - tool.offsetTop;
+    });
+
+    tool.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const stageRect = stage.getBoundingClientRect();
+        let newLeft = e.clientX - stageRect.left - dragOffsetX;
+        let newTop = e.clientY - stageRect.top - dragOffsetY;
+
+        // Keep smoothly within stage boundaries
+        newLeft = Math.max(0, Math.min(stage.clientWidth - tool.offsetWidth, newLeft));
+        newTop = Math.max(0, Math.min(stage.clientHeight - tool.offsetHeight, newTop));
+
+        const targetV = getVertexScreenPos();
+        const toolV = { x: newLeft + 30, y: newTop + 120 };
+        const dist = Math.hypot(targetV.x - toolV.x, targetV.y - toolV.y);
+
+        // Gentle snap when very close to vertex, while still allowing freehand movement away
+        if (dist < 18 && !justSnappedInDrag) {
+            tool.style.left = (targetV.x - 30) + 'px';
+            tool.style.top = (targetV.y - 120) + 'px';
+            isSnapped = true;
+            justSnappedInDrag = true;
+            tool.classList.add('snapped-glow');
+            playSound('snap');
+        } else {
+            if (dist > 26) {
+                justSnappedInDrag = false;
+                isSnapped = false;
+                tool.classList.remove('snapped-glow');
+            }
+            tool.style.left = newLeft + 'px';
+            tool.style.top = newTop + 'px';
+        }
+    });
+
+    function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        tool.classList.remove('dragging');
+        try {
+            tool.releasePointerCapture(e.pointerId);
+        } catch (_) {}
+    }
+
+    tool.addEventListener('pointerup', endDrag);
+    tool.addEventListener('pointercancel', endDrag);
+
+    function snapToVertex() {
+        const targetV = getVertexScreenPos();
+        tool.style.transition = 'left 0.3s ease, top 0.3s ease';
+        tool.style.left = (targetV.x - 30) + 'px';
+        tool.style.top = (targetV.y - 120) + 'px';
+
+        const baseRot = currentQuestions[currentIndex].baseRot;
+        setToolRotation(baseRot);
+
+        setTimeout(() => {
+            tool.style.transition = 'none';
+            tool.classList.add('snapped-glow');
+            isSnapped = true;
+            playSound('snap');
+        }, 300);
+    }
+
+    function setToolRotation(deg) {
+        toolRotation = deg;
+        document.getElementById('tool-rotator').setAttribute('transform', `rotate(${toolRotation}, 30, 120)`);
+    }
+
+    function rotateTool(delta) {
+        playSound('click');
+        setToolRotation(toolRotation + delta);
+    }
+
+    function resetToolPosition(withSound = true) {
+        if (withSound) playSound('click');
+        tool.style.transition = 'left 0.25s ease, top 0.25s ease';
+        tool.style.left = '25px';
+        tool.style.top = '25px';
+        setToolRotation(0);
+        tool.classList.remove('snapped-glow');
+        isSnapped = false;
+        justSnappedInDrag = false;
+        setTimeout(() => {
+            tool.style.transition = 'none';
+        }, 250);
+    }
+
+    // --- Answer Checking ---
+    function checkAnswer(selectedType, btnElement) {
+        if (answered) return;
+        const currentQ = currentQuestions[currentIndex];
+        const fbArea = document.getElementById('feedback-area');
+        const fbText = document.getElementById('feedback-text');
+
+        if (selectedType === currentQ.type) {
+            answered = true;
+            btnElement.classList.add('correct');
+            score += 10;
+            document.getElementById('score').textContent = score;
+            fbArea.className = 'feedback-success';
+            fbText.textContent = '🎉 නිවැරදියි! ' + currentQ.hint;
+            playSound('correct');
+            launchConfetti();
+
+            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+            document.getElementById('next-btn').style.display = 'inline-block';
+        } else {
+            btnElement.classList.add('wrong');
+            btnElement.disabled = true;
+            fbArea.className = 'feedback-error';
+            fbText.textContent = '❌ වැරදියි! සෘජු කෝණ මුල්ල තබා නැවත උත්සාහ කරන්න.';
+            playSound('wrong');
+        }
+    }
+
+    function nextQuestion() {
+        playSound('click');
+        currentIndex++;
+        if (currentIndex < currentQuestions.length) {
+            loadQuestion();
+        } else {
+            showEndScreen();
+        }
+    }
+
+    function showEndScreen() {
+        playSound('win');
+        launchConfetti();
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('end-modal').style.display = 'flex';
+    }
+
+    function restartGame() {
+        playSound('click');
+        initGame();
+    }
+
+    // --- Simple Confetti Animation ---
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+        const colors = ['#ff6b6b', '#fcc419', '#40c057', '#339af0', '#cc5de8'];
+        for (let i = 0; i < 65; i++) {
+            particles.push({
+                x: canvas.width / 2,
+                y: canvas.height / 2,
+                vx: (Math.random() - 0.5) * 14,
+                vy: (Math.random() - 0.7) * 14,
+                size: Math.random() * 8 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                life: 80
+            });
+        }
+    }
+
+    function updateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, idx) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.35;
+            p.life--;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+            if (p.life <= 0) particles.splice(idx, 1);
+        });
+        requestAnimationFrame(updateConfetti);
+    }
+    updateConfetti();
+
+    // Start
+    initGame();
+</script>
+</body>
+</html>

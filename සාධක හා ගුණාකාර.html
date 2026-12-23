@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>සාධක සහ ගුණාකාර ක්‍රීඩාව (Factors & Multiples Game)</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=pZayHRhvmDfVIJbAtJ9EYIffOLvbGB8iZydvqRZ-hUtLCFj4KoAzrZJXvBPbwr1VnEaLSL8LIhvgqn_2iOYnOpzvxm8jFao_Tsd4wdi3nWcSu8fpyGjdkroi3qgQLnubNtbeQIDpFYMRhK7DY0zsTRw0r2fcox2TCwCKVAeG2l72-jtJ0GGaj-RiQtoEC9GQExhHWmGud9UiK25LKnG6GRHL1ySDFf3AgK34-SuVegWzPHGj1iLOPmQddGDK1WOkDRS3ri9-sRXk1EnbMpIsypA09BU_v1mHfqG42yLgBsyY0MxQFVd4PUQ7emfK-oHGrC_2gdpkvOje8fuwjCtG5sHL25UpywRfdIphXSwQ9QYMaJ6ojE6CK7LLLMectxf_PSp6IHe4JMWywaHiEfU0cPZLfICSfUv3liTuTILQAmDpEQUdZjt2Tvyyj2f-VqP00qd2yOMqx_QoUdntbl1g0OR5BDgdVT18q-TMzwNo4pBMu-AMcuCbk6qC9zhhWngMYDLJkJUyHGI0bMOB6Y8Wi3hTL82eo1J6GoA6RQDrj6ygqVXRLIdYjXoSmTXQuyir24C8ogqbUE83DHrTEGEGya0BswWuGcsJiz0J-xsstlJnPgU08kFM9UwIW1W1QHpehfIberxRHNuquM_foQHRrP4RMb12jXRFcuq_7QavReXZNixW_twpNxEVGSI3QVjVoS55RVzsToFIPCxKsTPPYdPARrGxyJCiWqIttr-a-x5X7JIHNnj7KwTsAYWIWwRTmQ5TQge4QUsl_8o2MbKknUAM639fowyocTnq1SdD3nQ1D0GW-KN5eeBAKvxZrofxA8h5Pjt1cgmDTL3Zfkpxu0jMnI033_RBlkcuebB-GygW9g5vP_OGtNeeWaC1Bd0uvInx1RT7w-iOteTu-oKFh22RiIuq36DPiURPDQ5mh7LIbURBma-f4bBd_d6yr8ZQlmt6zTTMkBBUeKGDqyGwMKeIax8bvZCTDRSU6IK3p3ewbXToEfaNRPoEqP4KEPKuDMRvfwj4vwIvG2yBMELyJ4Bt1Ei2OXO2OD_Vr-9QgsgvZ17rCB0dXdaH9LHvlVmp5wFIgsdHxSdLATUYlZv9V8uPt8vfM4OGDHw2r48NActb0RvIhbsTQydqau74m7RiJSwwKRnCAIDZG_8ioTm9QAFHRY7sXSa_GnrxyvjQRB6RTjgm9gZgtWNSjeIpmgliSIFHpAyMoyG4bz7-1tWLjmbU334bY-sKMgB0HhdBFkuWqcxB2y1ns4pE2ZrdKLn9GEhwmFIgrSx7vT6-1JZ4tsKTvs_UM05mWGAH1flesZsymEM7AxdEkxw165j6YAPKBd8UHiaezofr-YoThrrB0RqXUESEya9Gb-A7sDEnL0rgFXLi6NJ798ho16rP8njvi9T9mKENle_eHtlHOAV7XBzXyUfCpdK0i1nj2Xj4R2qxlXh3NsSaNwjchlAE7WErZuy48p1Ej0SOpoO9hCZ1lrF7pa3xVPrJApZhQxm6v6dcnLQaa-jmDDuhAtI7z8ztvvDO0hviMCmfmBFOVsCT4WGrBknYs1088f9LC_b9wj-qbnkBFN0INKcQw_nea6I9L2wfgJxkO_ib7g14cjMXg3Gj9v_gi74WBBQrK5Lk6z3GssX-xI0owmTXfKhFwYl_jqk-gofQB7vHpfxFacHLOq5jRadnTi5oLx1nUv5JU2YLiusSrs2fdNQYvE_celtJGnCja2itBZIkbSg17yonJXdCKleB_e8wn-gAWtA5HT4AllwpvvQfarwwcl4_sLZb" nonce="6cae5d8917f2584203df3a4cfd662cd1" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9tYWlsLWF0dGFjaG1lbnQuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2F0dGFjaG1lbnQvdS8wLz91aT0yJmlrPTZmZDI4NDU1NTMmYXR0aWQ9MC4xJnBlcm1tc2dpZD1tc2ctZjoxODgzNDQ3MTEwNTE4MjMyNDk5JnRoPTFhMjM1OTJiMDdhY2Q1YjMmdmlldz1hdHQmZGlzcD1zYWZlJnJlYWxhdHRpZD0xYTIzNTkyNmJjMDNmNGQyNTY4MSZ6dyZzYWRkYmF0PUFOR2pkSi13RWphUDBId2hFbjUwV2dBQWlFN2x6d2ZtY0dKMC1vaXRtMnFkWGdGUl9JVHBLcmVVUWhiUU5ZUmdtcmRubHFsWkNuUklLUnJCZjA4Vkg4SU9KVTk3b09YTlJlSEhSb0czN0Zwb0hTbjk5V2t3TzltdDlsRkJEQTQ2dFgtekdZXy1CM2ZMWkdpcmZVblJlSDNGa2pUNlhXdjlnT2dZbU9HekVRVGJibWI1WWVCakh6QXh2ZVpxY3NULWVUeTJwaEZyMmNtUGlEemJVTjYxT3pZOG5kVWxUcENsd1QwcF9GZG03eHNDWS1tUU9GTzhjZXE1Q3d0bmpVSS0zcld3VEhiM0hHVlZQbVBGTEtobkNSNzNmZnFMcWlnbG9XVC16UEZKcnd6SzB1ejlISUxqa3d3TVhBeW5OUWhCeGxoQTJOZEhYU19RWlVVeFc0Y3ZVOU1kbkIxYnp5RnRDV2JXOUZFbnFkOXBOZU0wOVcwMG1neXBXTVFWX0R3MVczRnNWSlpNNjFRdDFzdDQ0NG95UlM5MHZ5cXlFcFlkSXBKdXVRUHJvdERrdXpaMXpuR3VqUmdaV29WZWo2LUV0eDRvMjBWdWZZWE1KMHd3T05JNDZkenB0bXRaZzJSOU8yUU9YMVRYTm9KQmE3Nlo1Y2hlUjk2c2dzU1pDbnhFbUN4SFRuVkcyM0F4VzBUQzBXay1FMFV3N2dHNHFvTHhSSktTRGdZdzJzSFhERnU0djNnemNDTFlzbGJnQVJKaHdUU19BSU9RUmZTTk1hMVVQVGlPX1Y1YkRIQjNrX0JuNUhrNC0zVmJ5N0tidEluaGhGVW5TWEFJUjZuV2c4Zm5RVTBVVzFuTzYxN01wSVNjOUpOSTdIcC1hUEtQRGd5d2ZSVEM0WVpxQ3dhMDhzWE1jTjZRZXNsNURkc3FfanlYNzZmRFRvZnUzeURLNDdSZEcwRmZmZjBYRFFCdE9jUVJFSGp1MjVxVzd4S0pjQnFVN2lldVNEZTNvc3ZheFlVOTB6bGZ0Z01jUzl5SVlRWFpkLWFVWTVsaWFIVG4weWdfckdNeGh5ZjlMT2s5Q2JieFRFeWdTWlJ0X1VHYlhiNUh0aExmdnJha19xZ2dXNU9Bcl8tbVBFTTFMTWhVLVc2dFA0Y0Q0V1RuczlNUjI4aW5NZHhtUkl0N2VMWmpVSjJVSlJzOXhVS25RNVVmOW9DdXlGQ3hRRllBcmI2WHpTaXNvbkY3WlVTTlJUSTExZHduV2ZrRkFFaVpDQzVXTEZaa3VSYmNPYnVsdGRjeTB3OGdNWWxmWUZYcFlCWml1NjVGNVVVSThNOUlKLUxhMVNWamszcklOT0xvU2U5SjBLY3dVRExMRnloazVEekpvYkdnQ3FWWVdrNExnMVlyVmdPYUVoMjZmdHphQlBxelNLbFM3cHYwdktkc2UtQkxJMHV3WXJjWUhDSmZvRV8wem1oX0hEdEg"/><style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;900&display=swap');
+
+  :root {
+    --primary: #4f46e5;
+    --primary-light: #818cf8;
+    --secondary: #10b981;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #fae8ff 50%, #fef3c7 100%);
+    --card-bg: rgba(255, 255, 255, 0.92);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Noto Sans Sinhala', sans-serif;
+  }
+
+  body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    color: #1e293b;
+    overflow-x: hidden;
+  }
+
+  /* Header & Controls */
+  header {
+    width: 100%;
+    max-width: 950px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 15px 25px;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #fff;
+  }
+
+  .title-area h1 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stats-bar {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .stat-badge {
+    background: #f1f5f9;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  .stat-badge.stars { background: #fef3c7; color: #b45309; }
+  .stat-badge.level { background: #e0e7ff; color: #3730a3; }
+
+  .sound-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+  }
+  .sound-btn:hover { transform: scale(1.1); }
+
+  /* Mode Switcher */
+  .mode-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tab-btn {
+    padding: 12px 24px;
+    border-radius: 18px;
+    border: 3px solid transparent;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .tab-btn:hover {
+    transform: translateY(-3px);
+    background: #fff;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: #c7d2fe;
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+  }
+
+  /* Main Game Arena */
+  .game-container {
+    width: 100%;
+    max-width: 950px;
+    background: var(--card-bg);
+    border-radius: 30px;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 3px solid #fff;
+    position: relative;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .question-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .question-text {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1e293b;
+    background: #f8fafc;
+    padding: 14px 24px;
+    border-radius: 20px;
+    display: inline-block;
+    border: 2px dashed #cbd5e1;
+  }
+
+  .target-num {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary);
+    background: #e0e7ff;
+    padding: 2px 14px;
+    border-radius: 12px;
+    margin: 0 6px;
+    display: inline-block;
+    animation: pulsePop 2s infinite;
+  }
+
+  @keyframes pulsePop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  /* Visual Canvas Area */
+  .visual-stage {
+    background: #f8fafc;
+    border-radius: 22px;
+    padding: 20px;
+    min-height: 220px;
+    border: 2px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Visual Items (Apples/Blocks) */
+  .groups-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .group-box {
+    background: white;
+    border: 3px solid var(--primary-light);
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 180px;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  .group-box.remainder {
+    border-color: var(--danger);
+    background: #fef2f2;
+    animation: shake 0.5s ease-in-out;
+  }
+
+  .item-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fb7185, #e11d48);
+    box-shadow: 0 2px 4px rgba(225, 29, 72, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+
+  .item-dot::after { content: '🍎'; font-size: 16px; }
+
+  /* Number Line / Skip Counting Visual */
+  .number-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    max-width: 800px;
+  }
+
+  .track-cell {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: white;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s;
+  }
+
+  .track-cell.jump {
+    background: var(--secondary);
+    color: white;
+    border-color: #059669;
+    transform: scale(1.12);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+  }
+
+  /* Answer Options */
+  .options-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 15px;
+  }
+
+  .option-btn {
+    min-width: 75px;
+    padding: 14px 22px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    border-radius: 18px;
+    border: 3px solid #cbd5e1;
+    background: white;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 5px 0 #cbd5e1;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 9px 0 var(--primary-light);
+  }
+
+  .option-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #cbd5e1;
+  }
+
+  .option-btn.correct {
+    background: var(--secondary);
+    color: white;
+    border-color: #059669;
+    box-shadow: 0 5px 0 #047857;
+    animation: bounce 0.5s;
+  }
+
+  .option-btn.wrong {
+    background: var(--danger);
+    color: white;
+    border-color: #b91c1c;
+    box-shadow: 0 5px 0 #991b1b;
+    animation: shake 0.4s;
+  }
+
+  /* 100 Grid Explorer Mode */
+  .grid-100 {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .grid-cell {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s;
+  }
+
+  .grid-cell:hover { transform: scale(1.1); border-color: var(--primary); }
+  .grid-cell.selected { background: var(--primary); color: white; transform: scale(1.12); }
+  .grid-cell.factor-hit { background: var(--accent); color: white; border-color: #d97706; animation: popIn 0.3s; }
+  .grid-cell.multiple-hit { background: var(--secondary); color: white; border-color: #059669; animation: popIn 0.3s; }
+
+  /* Feedback & Mascot */
+  .feedback-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f1f5f9;
+    padding: 12px 20px;
+    border-radius: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .mascot-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .mascot-avatar {
+    font-size: 2.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .next-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+    transition: transform 0.2s;
+    display: none;
+  }
+
+  .next-btn:hover { transform: scale(1.06); }
+
+  /* Division Formula Pill */
+  .math-equation {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: #fffbeb;
+    border: 2px solid #fcd34d;
+    color: #92400e;
+    padding: 8px 20px;
+    border-radius: 14px;
+    margin-top: 12px;
+    animation: popIn 0.3s;
+  }
+
+  /* Animations */
+  @keyframes popIn {
+    0% { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @media (max-width: 600px) {
+    .title-area h1 { font-size: 1.2rem; }
+    .question-text { font-size: 1.1rem; }
+    .grid-100 { gap: 3px; }
+    .grid-cell { font-size: 0.75rem; border-radius: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header>
+  <div class="title-area">
+    <h1>🦉 ගණිත වික්‍රමය: සාධක හා ගුණාකාර</h1>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-badge level">🏆 මට්ටම: <span id="level-val">1</span></div>
+    <div class="stat-badge stars">⭐ ලකුණු: <span id="score-val">0</span></div>
+    <button class="sound-btn" id="sound-toggle" title="ශබ්දය සක්‍රිය/අක්‍රිය කරන්න">🔊</button>
+  </div>
+</header>
+
+<div class="mode-tabs">
+  <button class="tab-btn active" onclick="switchMode('factors')">🍎 බෙදීමෙන් සාධක සොයමු</button>
+  <button class="tab-btn" onclick="switchMode('multiples')">🐸 පැන පැන ගුණාකාර සොයමු</button>
+  <button class="tab-btn" onclick="switchMode('explorer')">🔢 100 කොටු ගවේෂකය</button>
+</div>
+
+<main class="game-container" id="game-arena">
+  <!-- Dynamic content injected here -->
+</main>
+
+<script>
+// ================= AUDIO & SPEECH ENGINE =================
+let soundEnabled = true;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playTone(freq, type, duration, delay = 0) {
+  if (!soundEnabled) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+  gain.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(audioCtx.currentTime + delay);
+  osc.stop(audioCtx.currentTime + delay + duration);
+}
+
+function playSoundEffect(effect) {
+  if (!soundEnabled) return;
+  switch (effect) {
+    case 'pop':
+      playTone(520, 'sine', 0.12);
+      break;
+    case 'correct':
+      playTone(523.25, 'triangle', 0.15, 0);    // C5
+      playTone(659.25, 'triangle', 0.15, 0.12); // E5
+      playTone(783.99, 'triangle', 0.3, 0.24);  // G5
+      playTone(1046.5, 'sine', 0.4, 0.36);      // C6
+      break;
+    case 'wrong':
+      playTone(220, 'sawtooth', 0.2, 0);
+      playTone(180, 'sawtooth', 0.3, 0.18);
+      break;
+    case 'jump':
+      playTone(350, 'sine', 0.1, 0);
+      playTone(600, 'sine', 0.15, 0.08);
+      break;
+  }
+}
+
+// Sinhala Text-to-Speech (with graceful fallback if browser lacks si-LK voice)
+function speakSinhala(text) {
+  if (!soundEnabled || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'si-LK';
+  utterance.rate = 0.95;
+  utterance.pitch = 1.1;
+  window.speechSynthesis.speak(utterance);
+}
+
+document.getElementById('sound-toggle').addEventListener('click', (e) => {
+  soundEnabled = !soundEnabled;
+  e.target.textContent = soundEnabled ? '🔊' : '🔇';
+  if (soundEnabled) playSoundEffect('pop');
+});
+
+// ================= CONFETTI ANIMATION =================
+const confettiCanvas = document.getElementById('confetti-canvas');
+const ctx = confettiCanvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function launchConfetti() {
+  const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ec4899', '#06b6d4'];
+  for (let i = 0; i < 65; i++) {
+    particles.push({
+      x: window.innerWidth / 2,
+      y: window.innerHeight / 2,
+      vx: (Math.random() - 0.5) * 16,
+      vy: (Math.random() - 0.7) * 16,
+      size: Math.random() * 9 + 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      alpha: 1
+    });
+  }
+}
+
+function updateConfetti() {
+  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+  particles.forEach((p, idx) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.35; // gravity
+    p.alpha -= 0.015;
+    ctx.globalAlpha = Math.max(0, p.alpha);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+    if (p.alpha <= 0) particles.splice(idx, 1);
+  });
+  requestAnimationFrame(updateConfetti);
+}
+updateConfetti();
+
+// ================= GAME STATE =================
+let currentMode = 'factors';
+let score = 0;
+let level = 1;
+let currentQuestion = null;
+
+function addScore(points) {
+  score += points;
+  level = Math.floor(score / 50) + 1;
+  document.getElementById('score-val').textContent = score;
+  document.getElementById('level-val').textContent = level;
+}
+
+function switchMode(mode) {
+  currentMode = mode;
+  playSoundEffect('pop');
+  document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+    btn.classList.remove('active');
+    if ((mode === 'factors' && idx === 0) ||
+        (mode === 'multiples' && idx === 1) ||
+        (mode === 'explorer' && idx === 2)) {
+      btn.classList.add('active');
+    }
+  });
+
+  if (mode === 'factors') startFactorsRound();
+  else if (mode === 'multiples') startMultiplesRound();
+  else renderExplorerMode();
+}
+
+// ================= MODE 1: FACTORS BY DIVISION =================
+function getFactors(n) {
+  const res = [];
+  for (let i = 1; i <= n; i++) {
+    if (n % i === 0) res.push(i);
+  }
+  return res;
+}
+
+function startFactorsRound() {
+  // Choose a composite number up to 100 (scaled slightly by level, max 100)
+  const maxRange = Math.min(24 + level * 15, 100);
+  const candidates = [];
+  for (let n = 6; n <= maxRange; n++) {
+    if (getFactors(n).length >= 4) candidates.push(n);
+  }
+  const target = candidates[Math.floor(Math.random() * candidates.length)];
+  const trueFactors = getFactors(target);
+
+  // Pick 1 correct factor (excluding 1 and target for better learning, or sometimes including)
+  const nonTrivial = trueFactors.filter(f => f > 1 && f < target);
+  const correctFactor = nonTrivial[Math.floor(Math.random() * nonTrivial.length)];
+
+  // Pick 3 distractors that do NOT divide target evenly
+  const distractors = new Set();
+  while (distractors.size < 3) {
+    let d = Math.floor(Math.random() * Math.min(target - 1, 20)) + 2;
+    if (target % d !== 0) distractors.add(d);
+  }
+
+  const options = [correctFactor, ...distractors].sort(() => Math.random() - 0.5);
+  currentQuestion = { target, correctFactor, answered: false };
+
+  const arena = document.getElementById('game-arena');
+  arena.innerHTML = `
+    <div class="question-header">
+      <div class="question-text">
+        ඉතිරි නැතිව බෙදීමෙන් <span class="target-num">${target}</span> හි සාධකයක් තෝරන්න!
+      </div>
+    </div>
+
+    <div class="visual-stage" id="visual-stage">
+      <p style="font-weight:700; color:#475569; margin-bottom:10px;">
+        ඇපල් ගෙඩි ${target} ක් සමාන ගොඩවල් වලට බෙදා බලමු:
+      </p>
+      <div class="groups-wrapper" id="groups-wrapper">
+        ${renderAppleItems(target)}
+      </div>
+      <div id="equation-display"></div>
+    </div>
+
+    <div class="options-grid" id="options-grid">
+      ${options.map(opt => `<button class="option-btn" onclick="checkFactorAnswer(${opt}, this)">${opt}</button>`).join('')}
+    </div>
+
+    <div class="feedback-area">
+      <div class="mascot-box">
+        <span class="mascot-avatar">🦉</span>
+        <span id="mascot-msg">පහත ඉලක්කම් වලින් ${target} ඉතිරි නැතිව බෙදෙන ඉලක්කම කුමක්ද?</span>
+      </div>
+      <button class="next-btn" id="next-btn" onclick="startFactorsRound()">ඊළඟ ප්‍රශ්නය ➡️</button>
+    </div>
+  `;
+
+  speakSinhala(`${target} හි සාධකයක් තෝරන්න.`);
+}
+
+function renderAppleItems(count) {
+  // Cap visual individual apples at 36 for neatness, or show grouped clusters
+  const displayCount = Math.min(count, 36);
+  let html = '<div class="group-box">';
+  for (let i = 0; i < displayCount; i++) {
+    html += '<div class="item-dot"></div>';
+  }
+  if (count > 36) {
+    html += `<span style="font-weight:800; color:#e11d48; padding:4px;">+${count - 36}</span>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function animateDivisionGroups(total, divisor) {
+  const wrapper = document.getElementById('groups-wrapper');
+  const eqDisplay = document.getElementById('equation-display');
+  const quotient = Math.floor(total / divisor);
+  const remainder = total % divisor;
+
+  wrapper.innerHTML = '';
+
+  // Show up to 10 groups visually so screen stays clean
+  const groupsToShow = Math.min(divisor, 10);
+  for (let g = 0; g < groupsToShow; g++) {
+    const box = document.createElement('div');
+    box.className = 'group-box';
+    box.style.animationDelay = `${g * 0.08}s`;
+    const dotsPerGroup = Math.min(quotient, 12);
+    for (let d = 0; d < dotsPerGroup; d++) {
+      const dot = document.createElement('div');
+      dot.className = 'item-dot';
+      box.appendChild(dot);
+    }
+    if (quotient > 12) {
+      box.innerHTML += `<span style="font-weight:700; font-size:0.85rem;">(${quotient})</span>`;
+    }
+    wrapper.appendChild(box);
+  }
+
+  if (divisor > 10) {
+    const more = document.createElement('div');
+    more.style.fontWeight = '800';
+    more.textContent = `... තවත් ගොඩවල් ${divisor - 10} ක්`;
+    wrapper.appendChild(more);
+  }
+
+  if (remainder > 0) {
+    const remBox = document.createElement('div');
+    remBox.className = 'group-box remainder';
+    for (let r = 0; r < Math.min(remainder, 10); r++) {
+      const dot = document.createElement('div');
+      dot.className = 'item-dot';
+      remBox.appendChild(dot);
+    }
+    remBox.innerHTML += `<div style="width:100%; text-align:center; font-size:0.8rem; color:#b91c1c; font-weight:800;">ඉතිරි: ${remainder}</div>`;
+    wrapper.appendChild(remBox);
+
+    eqDisplay.innerHTML = `<div class="math-equation" style="background:#fef2f2; border-color:#fca5a5; color:#991b1b;">
+      ${total} ÷ ${divisor} = ${quotient} (ඉතිරි ${remainder} යි) ❌ සාධකයක් නොවේ!
+    </div>`;
+  } else {
+    eqDisplay.innerHTML = `<div class="math-equation" style="background:#ecfdf5; border-color:#6ee7b7; color:#065f46;">
+      ${total} ÷ ${divisor} = ${quotient} (ඉතිරි 0 යි) ✅ සාධකයකි!
+    </div>`;
+  }
+}
+
+function checkFactorAnswer(selected, btnElement) {
+  if (currentQuestion.answered) return;
+  const { target } = currentQuestion;
+
+  animateDivisionGroups(target, selected);
+
+  if (target % selected === 0) {
+    currentQuestion.answered = true;
+    btnElement.classList.add('correct');
+    playSoundEffect('correct');
+    launchConfetti();
+    addScore(10);
+    const msg = `නියමයි! ${target} ඉලක්කම ${selected} න් ඉතිරි නැතිව බෙදෙන නිසා ${selected} යනු ${target} හි සාධකයකි.`;
+    document.getElementById('mascot-msg').textContent = msg;
+    document.getElementById('next-btn').style.display = 'inline-block';
+    speakSinhala(`නියමයි! ${selected} යනු ${target} හි සාධකයකි.`);
+  } else {
+    btnElement.classList.add('wrong');
+    btnElement.disabled = true;
+    playSoundEffect('wrong');
+    const rem = target % selected;
+    const msg = `අපොයි! ${target} ඉලක්කම ${selected} න් බෙදූ විට ${rem} ක් ඉතිරි වෙනවා. නැවත උත්සාහ කරන්න!`;
+    document.getElementById('mascot-msg').textContent = msg;
+    speakSinhala(`වැරදියි. ඉතිරි ${rem} ක් ඇත. නැවත උත්සාහ කරන්න.`);
+  }
+}
+
+// ================= MODE 2: MULTIPLES BY SKIP COUNTING =================
+function startMultiplesRound() {
+  const base = Math.floor(Math.random() * 11) + 2; // 2 to 12
+  const maxStep = Math.floor(100 / base);
+  const targetStep = Math.floor(Math.random() * (maxStep - 2)) + 3; // 3rd multiple up to <=100
+  const correctMultiple = base * targetStep;
+
+  // Show previous 2 or 3 multiples as stepping stones
+  const shownSteps = [];
+  for (let i = 1; i < targetStep; i++) {
+    shownSteps.push(base * i);
+  }
+
+  const distractors = new Set();
+  while (distractors.size < 3) {
+    let offset = (Math.floor(Math.random() * 7) - 3);
+    if (offset === 0) offset = 2;
+    let candidate = correctMultiple + offset;
+    if (candidate > 0 && candidate <= 100 && candidate % base !== 0) {
+      distractors.add(candidate);
+    }
+  }
+
+  const options = [correctMultiple, ...distractors].sort(() => Math.random() - 0.5);
+  currentQuestion = { base, targetStep, correctMultiple, answered: false };
+
+  const arena = document.getElementById('game-arena');
+  arena.innerHTML = `
+    <div class="question-header">
+      <div class="question-text">
+        <span class="target-num">${base}</span> හි ගුණාකාර සොයමින් ගෙම්බාට ඊළඟ පියවරට පනින්න උදව් කරන්න!
+      </div>
+    </div>
+
+    <div class="visual-stage">
+      <p style="font-weight:700; color:#475569; margin-bottom:14px;">
+        ${base} බැගින් ගණන් කරමින් ඉදිරියට යමු (${base} × ${targetStep} = ?):
+      </p>
+      <div class="number-track" id="number-track">
+        ${shownSteps.map((num, i) => `
+          <div class="track-cell jump" style="animation-delay:${i * 0.1}s">${num}</div>
+          <span style="align-self:center; font-weight:900; color:#10b981;">+${base} ➔</span>
+        `).join('')}
+        <div class="track-cell" id="target-cell" style="border: 3px dashed #4f46e5; font-size:1.3rem;">🐸 ?</div>
+      </div>
+      <div id="mult-equation"></div>
+    </div>
+
+    <div class="options-grid">
+      ${options.map(opt => `<button class="option-btn" onclick="checkMultipleAnswer(${opt}, this)">${opt}</button>`).join('')}
+    </div>
+
+    <div class="feedback-area">
+      <div class="mascot-box">
+        <span class="mascot-avatar">🐸</span>
+        <span id="mascot-msg">${shownSteps[shownSteps.length - 1]} ට තවත් ${base} ක් එකතු කළ විට ලැබෙන ${base} හි ගුණාකාරය කුමක්ද?</span>
+      </div>
+      <button class="next-btn" id="next-btn" onclick="startMultiplesRound()">ඊළඟ ප්‍රශ්නය ➡️</button>
+    </div>
+  `;
+
+  speakSinhala(`${base} හි ඊළඟ ගුණාකාරය තෝරන්න.`);
+}
+
+function checkMultipleAnswer(selected, btnElement) {
+  if (currentQuestion.answered) return;
+  const { base, targetStep, correctMultiple } = currentQuestion;
+
+  if (selected === correctMultiple) {
+    currentQuestion.answered = true;
+    btnElement.classList.add('correct');
+    playSoundEffect('jump');
+    setTimeout(() => playSoundEffect('correct'), 200);
+    launchConfetti();
+    addScore(10);
+
+    const targetCell = document.getElementById('target-cell');
+    targetCell.classList.add('jump');
+    targetCell.innerHTML = `🐸 ${correctMultiple}`;
+
+    document.getElementById('mult-equation').innerHTML = `
+      <div class="math-equation" style="background:#ecfdf5; border-color:#6ee7b7; color:#065f46;">
+        ${base} × ${targetStep} = ${correctMultiple} ✅ නිවැරදියි!
+      </div>
+    `;
+
+    const msg = `හරිම අගෙයි! ${base} × ${targetStep} = ${correctMultiple}. එය ${base} හි ගුණාකාරයකි.`;
+    document.getElementById('mascot-msg').textContent = msg;
+    document.getElementById('next-btn').style.display = 'inline-block';
+    speakSinhala(`හරිම අගෙයි! ${correctMultiple} යනු ${base} හි ගුණාකාරයකි.`);
+  } else {
+    btnElement.classList.add('wrong');
+    btnElement.disabled = true;
+    playSoundEffect('wrong');
+    const msg = `වැරදියි! ${base} බැගින් එකතු කරමින් නැවත ගණන් කර බලන්න.`;
+    document.getElementById('mascot-msg').textContent = msg;
+    speakSinhala(`වැරදියි. නැවත ගණන් කර බලන්න.`);
+  }
+}
+
+// ================= MODE 3: 100 GRID EXPLORER =================
+let explorerNumber = 12;
+
+function renderExplorerMode() {
+  const arena = document.getElementById('game-arena');
+  let cellsHtml = '';
+  for (let i = 1; i <= 100; i++) {
+    cellsHtml += `<div class="grid-cell" id="cell-${i}" onclick="selectExplorerNumber(${i})">${i}</div>`;
+  }
+
+  arena.innerHTML = `
+    <div class="question-header">
+      <div class="question-text">
+        1 සිට 100 දක්වා ඕනෑම සංඛ්‍යාවක් ඔබා එහි <span style="color:#d97706;">සාධක</span> සහ <span style="color:#059669;">ගුණාකාර</span> බලන්න!
+      </div>
+    </div>
+
+    <div class="visual-stage" style="padding:15px;">
+      <div class="grid-100">
+        ${cellsHtml}
+      </div>
+    </div>
+
+    <div class="feedback-area" style="flex-direction:column; align-items:flex-start;">
+      <div style="display:flex; gap:15px; flex-wrap:wrap; font-weight:700; font-size:0.95rem;">
+        <span>🔵 තෝරාගත් සංඛ්‍යාව: <strong id="exp-selected">12</strong></span>
+        <span style="color:#d97706;">🟠 සාධක (බෙදෙන සංඛ්‍යා): <strong id="exp-factors"></strong></span>
+        <span style="color:#059669;">🟢 ගුණාකාර (100 තෙක්): <strong id="exp-multiples"></strong></span>
+      </div>
+    </div>
+  `;
+
+  selectExplorerNumber(12, false);
+}
+
+function selectExplorerNumber(n, speak = true) {
+  explorerNumber = n;
+  playSoundEffect('pop');
+
+  const factors = getFactors(n);
+  const multiples = [];
+  for (let m = n; m <= 100; m += n) {
+    multiples.push(m);
+  }
+
+  for (let i = 1; i <= 100; i++) {
+    const cell = document.getElementById(`cell-${i}`);
+    cell.className = 'grid-cell';
+    if (i === n) {
+      cell.classList.add('selected');
+    } else if (factors.includes(i)) {
+      cell.classList.add('factor-hit');
+    } else if (multiples.includes(i)) {
+      cell.classList.add('multiple-hit');
+    }
+  }
+
+  document.getElementById('exp-selected').textContent = n;
+  document.getElementById('exp-factors').textContent = factors.join(', ');
+  document.getElementById('exp-multiples').textContent = multiples.join(', ');
+
+  if (speak) {
+    speakSinhala(`${n} හි සාධක ${factors.length} ක් ඇත.`);
+  }
+}
+
+// Initialize Game
+startFactorsRound();
+</script>
+</body>
+</html>

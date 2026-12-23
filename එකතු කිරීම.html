@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>පුංචි ගණිත වීරයා - එකතු කිරීමේ ක්‍රීඩාව</title>
+<style>
+:root{--ink:#24324a;--blue:#3978d5;--pink:#ff7aa2;--yellow:#ffd45c;--green:#39b982}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Noto Sans Sinhala","Iskoola Pota",sans-serif;color:var(--ink);
+background:linear-gradient(135deg,#dff7ff,#fff1f7 55%,#fff8d9);display:flex;align-items:center;justify-content:center;padding:18px}
+.game{width:min(900px,100%);background:#ffffffed;border:5px solid white;border-radius:30px;box-shadow:0 18px 50px #47658a30;padding:clamp(18px,4vw,34px);position:relative;overflow:hidden}
+h1{text-align:center;margin:4px 0;color:#315fa8;font-size:clamp(25px,4vw,38px)}
+.sub{text-align:center;color:#68758b;margin:4px 0 20px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{background:#edf5ff;border-radius:20px;padding:9px 15px;font-weight:bold}
+.progress{height:12px;background:#e8eef6;border-radius:20px;overflow:hidden;margin:16px 0 22px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#45c99a,#68b6ff);transition:width .3s}
+.scene{background:linear-gradient(135deg,#fff8dc,#eaf8ff);border-radius:24px;padding:20px;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.prompt{font-size:clamp(22px,4vw,30px);font-weight:800;margin-bottom:12px}
+.fruitrow{font-size:clamp(28px,5vw,44px);line-height:1.5;letter-spacing:4px;min-height:58px;overflow-wrap:anywhere}
+.equation{font-size:clamp(38px,7vw,58px);font-weight:900;color:#315fa8;margin:8px}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.answer{border:0;border-radius:18px;padding:16px 8px;font-size:clamp(26px,4vw,36px);font-weight:900;background:#eaf2ff;color:#315fa8;box-shadow:0 5px 0 #cbdcf4;cursor:pointer;transition:.12s}
+.answer:hover{transform:translateY(-3px);background:#dceaff}
+.answer:active{transform:translateY(2px);box-shadow:0 2px 0 #cbdcf4}
+.answer:disabled{cursor:default;opacity:.8}
+.feedback{text-align:center;font-size:22px;font-weight:bold;min-height:34px;margin:5px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+button.action{border:0;border-radius:16px;padding:12px 20px;font-size:17px;font-weight:bold;cursor:pointer;background:#3978d5;color:white;box-shadow:0 4px 0 #285ca8}
+button.action.secondary{background:#ffcf55;color:#614600;box-shadow:0 4px 0 #d9a934}
+button.action:active{transform:translateY(2px);box-shadow:none}
+.note{text-align:center;color:#748097;font-size:13px;margin-top:18px}
+.hidden{display:none}
+.stars{font-size:28px;letter-spacing:5px}
+@media(max-width:520px){.answers{gap:8px}.answer{padding:14px 4px}.scene{padding:14px}}
+</style>
+</head>
+<body>
+<main class="game">
+  <h1>🌟 පුංචි ගණිත වීරයා 🌟</h1>
+  <p class="sub">එකතු කිරීමේ විනෝද ක්‍රීඩාව</p>
+  <div class="top">
+    <div class="pill">⭐ ලකුණු: <span id="score">0</span></div>
+    <div class="pill">ප්‍රශ්නය: <span id="qnum">1</span> / 10</div>
+    <div class="pill">⏱️ ඉතිරි කාලය: <span id="time">30</span> තත්පර</div>
+    <div class="pill">🏆 හොඳම ලකුණු: <span id="best">0</span></div>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <section class="scene">
+    <div class="prompt" id="prompt">පලතුරු ගණන් කර එකතු කරමු!</div>
+    <div class="fruitrow" id="fruits">🍎 🍎 🍎 &nbsp; + &nbsp; 🍌 🍌</div>
+    <div class="equation" id="equation">3 + 2 = ?</div>
+  </section>
+  <div class="answers" id="answers">
+    <button class="answer">4</button><button class="answer">5</button><button class="answer">6</button>
+  </div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions">
+    <button class="action" id="next" disabled>ඊළඟ ප්‍රශ්නය ➜</button>
+    <button class="action secondary" id="sound">🔊 ශබ්දය: ක්‍රියාත්මකයි</button>
+    <button class="action secondary" id="restart">↻ නැවත පටන් ගන්න</button>
+  </div>
+  <div class="note">සෑම ප්‍රශ්නයකටම නිවැරදි පිළිතුර තෝරන්න. ප්‍රශ්න 10ක් සම්පූර්ණ කර තරු දිනාගන්න!</div>
+  <section id="finish" class="scene hidden" style="margin-top:18px">
+    <div class="stars">🏅 ⭐ 🎉 ⭐ 🏅</div>
+    <div class="prompt">ඔබ විශිෂ්ටයි!</div>
+    <div id="result" style="font-size:22px;font-weight:bold"></div>
+    <button class="action" onclick="startGame()" style="margin-top:12px">නැවත ක්‍රීඩා කරමු</button>
+  </section>
+</main>
+<script>
+let score=0, question=0, a=0, b=0, answered=false, soundOn=true;
+let timeLeft=30, timerId=null, advanceId=null;
+const $=id=>document.getElementById(id);
+const fruits=['🍎','🍊','🍓','🍇','🍐','🍌','🍉','🥝','🍍'];
+function tone(freq,duration=0.16,type='sine'){
+ if(!soundOn)return;
+ try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();
+ o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,ctx.currentTime);
+ g.gain.exponentialRampToValueAtTime(.13,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);
+ o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration+.03);o.onended=()=>ctx.close();
+ }catch(e){}
+}
+function shuffle(arr){return arr.sort(()=>Math.random()-.5)}
+function stopTimers(){
+ if(timerId){clearInterval(timerId);timerId=null}
+ if(advanceId){clearTimeout(advanceId);advanceId=null}
+}
+function startTimer(){
+ timeLeft=30;$('time').textContent=timeLeft;
+ if(timerId)clearInterval(timerId);
+ timerId=setInterval(()=>{
+  timeLeft--;$('time').textContent=timeLeft;
+  if(timeLeft<=0){
+   clearInterval(timerId);timerId=null;
+   if(!answered){
+    answered=true;
+    [...$('answers').children].forEach(x=>x.disabled=true);
+    $('feedback').textContent=`⏰ කාලය අවසන්! නිවැරදි පිළිතුර ${a+b} යි.`;
+    $('feedback').style.color='#d45a69';
+    tone(220,.25,'triangle');
+    advanceId=setTimeout(newQuestion,1800);
+   }
+  }
+ },1000);
+}
+function newQuestion(){
+ stopTimers();
+ if(question>=10){finish();return}
+ answered=false; question++;
+ a=Math.floor(Math.random()*10); b=Math.floor(Math.random()*10);
+ const total=a+b;
+ $('qnum').textContent=question;
+ $('bar').style.width=((question-1)*10)+'%';
+ $('prompt').textContent='පලතුරු ගණන් කර එකතු කරමු!';
+ $('fruits').textContent=(a?Array(a).fill(fruits[Math.floor(Math.random()*fruits.length)]).join(' '):'කිසිවක් නැත')+'   ➕   '+
+ (b?Array(b).fill(fruits[Math.floor(Math.random()*fruits.length)]).join(' '):'කිසිවක් නැත');
+ $('equation').textContent=`${a} + ${b} = ?`;
+ $('feedback').textContent='';
+ $('next').disabled=true;
+ let opts=new Set([total]);
+ while(opts.size<3){let n=Math.max(0,Math.min(18,total+Math.floor(Math.random()*7)-3));opts.add(n)}
+ $('answers').innerHTML='';
+ shuffle([...opts]).forEach(n=>{
+  const btn=document.createElement('button');btn.className='answer';btn.textContent=n;
+  btn.onclick=()=>choose(n,btn);$('answers').appendChild(btn);
+ });
+ startTimer();
+}
+function choose(n,btn){
+ if(answered)return;answered=true;
+ if(timerId){clearInterval(timerId);timerId=null}
+ [...$('answers').children].forEach(x=>x.disabled=true);
+ if(n===a+b){score+=10;$('score').textContent=score;$('feedback').textContent='🎉 හරිම හරි! ඔබ දක්ෂයි!';$('feedback').style.color='#159767';tone(660,.14);setTimeout(()=>tone(880,.2),130)}
+ else{$('feedback').textContent=`😊 නැවත උත්සාහ කරමු! නිවැරදි පිළිතුර ${a+b} යි.`;$('feedback').style.color='#d45a69';tone(220,.25,'triangle')}
+ $('next').disabled=true;$('bar').style.width=(question*10)+'%';
+ advanceId=setTimeout(newQuestion,1400);
+}
+function finish(){
+ stopTimers();
+ $('time').textContent='0';
+ $('prompt').textContent='ක්‍රීඩාව අවසන්!';
+ $('fruits').textContent='🎊 🎈 🏆 🎈 🎊';$('equation').textContent='ඔබගේ ප්‍රතිඵලය';
+ $('answers').innerHTML='';$('next').disabled=true;
+ $('finish').classList.remove('hidden');
+ $('result').textContent=`ඔබ ලකුණු ${score} / 100 ක් ලබාගත්තා!`;
+ let best=Number(localStorage.getItem('mathAdditionBest')||0);
+ if(score>best){best=score;localStorage.setItem('mathAdditionBest',best)}
+ $('best').textContent=best;tone(523,.18);setTimeout(()=>tone(659,.18),180);setTimeout(()=>tone(784,.3),360);
+}
+function startGame(){
+ stopTimers();
+ score=0;question=0;$('score').textContent='0';$('finish').classList.add('hidden');
+ $('best').textContent=localStorage.getItem('mathAdditionBest')||0;newQuestion();
+}
+$('next').onclick=()=>{};
+$('restart').onclick=startGame;
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'🔊 ශබ්දය: ක්‍රියාත්මකයි':'🔇 ශබ්දය: අක්‍රියයි';if(soundOn)tone(600)};
+$('best').textContent=localStorage.getItem('mathAdditionBest')||0;
+startGame();
+</script>
+</body>
+</html>
