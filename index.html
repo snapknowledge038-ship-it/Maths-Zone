@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maths Zone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #07101d;
+      --glow-1: rgba(56, 189, 248, 0.16);
+      --glow-2: rgba(212, 168, 83, 0.14);
+      --glow-3: rgba(30, 64, 175, 0.22);
+      --header-bg: rgba(7, 16, 29, 0.8);
+      --header-border: rgba(148, 163, 184, 0.14);
+      --card-bg: rgba(13, 27, 48, 0.76);
+      --card-hover-bg: rgba(20, 40, 70, 0.94);
+      --card-border: rgba(125, 211, 252, 0.16);
+      --card-hover-border: rgba(234, 197, 118, 0.65);
+      --text-main: #f4f7fb;
+      --text-muted: #9fb2c8;
+      --gold: #e5be6b;
+      --cyan: #5cc8ff;
+      --icon-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(229, 190, 107, 0.18));
+      --icon-border: rgba(229, 190, 107, 0.28);
+      --btn-bg: rgba(255, 255, 255, 0.07);
+      --btn-hover: rgba(229, 190, 107, 0.18);
+      --btn-border: rgba(229, 190, 107, 0.34);
+      --shimmer: rgba(255, 255, 255, 0.11);
+      --shadow: 0 16px 34px rgba(2, 8, 18, 0.55), 0 0 22px rgba(92, 200, 255, 0.12);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #eef2f7;
+      --glow-1: rgba(37, 99, 235, 0.12);
+      --glow-2: rgba(212, 168, 83, 0.22);
+      --glow-3: rgba(14, 165, 233, 0.10);
+      --header-bg: rgba(244, 247, 251, 0.85);
+      --header-border: rgba(15, 23, 42, 0.12);
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-hover-bg: #ffffff;
+      --card-border: rgba(15, 23, 42, 0.12);
+      --card-hover-border: rgba(180, 132, 39, 0.65);
+      --text-main: #0c192c;
+      --text-muted: #4b5e76;
+      --gold: #a97618;
+      --cyan: #0284c7;
+      --icon-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(212, 168, 83, 0.22));
+      --icon-border: rgba(169, 118, 24, 0.28);
+      --btn-bg: rgba(12, 25, 44, 0.05);
+      --btn-hover: rgba(169, 118, 24, 0.14);
+      --btn-border: rgba(12, 25, 44, 0.18);
+      --shimmer: rgba(255, 255, 255, 0.65);
+      --shadow: 0 14px 28px rgba(12, 25, 44, 0.14), 0 0 18px rgba(169, 118, 24, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Noto Sans Sinhala', 'Outfit', system-ui, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Calm animated ambient background */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #starCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.85;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 460px;
+      height: 460px;
+      top: -120px;
+      left: -100px;
+      background: var(--glow-1);
+    }
+
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      top: 6%;
+      right: -110px;
+      background: var(--glow-2);
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 560px;
+      height: 360px;
+      bottom: -140px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--glow-3);
+      animation-delay: -10s;
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      100% {
+        transform: translate3d(24px, -22px, 0) scale(1.08);
+      }
+    }
+
+    /* Header */
+    .mz-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--header-border);
+    }
+
+    .mz-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      min-width: 0;
+    }
+
+    .mz-logo-wrap {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--gold);
+      background: #0b192c;
+      display: grid;
+      place-items: center;
+    }
+
+    .mz-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mz-logo-fallback {
+      display: none;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .mz-logo-wrap.is-fallback img {
+      display: none;
+    }
+
+    .mz-logo-wrap.is-fallback .mz-logo-fallback {
+      display: block;
+    }
+
+    .mz-brand-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+
+    .mz-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mz-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .mz-theme-btn {
+      cursor: pointer;
+    }
+
+    .mz-theme-btn:hover {
+      background: var(--btn-hover);
+      border-color: var(--gold);
+      transform: translateY(-2px) rotate(12deg);
+    }
+
+    /* + Button: දැනට click කළාට මුකුත් වෙන්නේ නෑ */
+    .mz-add-btn {
+      cursor: default;
+      font-size: 1.4rem;
+      font-weight: 400;
+      user-select: none;
+    }
+
+    /* Main */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+    }
+
+    /* Centered large borderless logo */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .hero-logo {
+      width: clamp(180px, 34vw, 270px);
+      height: clamp(180px, 34vw, 270px);
+      object-fit: contain;
+      display: block;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.35));
+      margin-bottom: 18px;
+      animation: floatLogo 6s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', 'Outfit', sans-serif;
+      font-size: clamp(2.5rem, 7.5vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      line-height: 1.08;
+      background: linear-gradient(125deg, var(--cyan) 0%, var(--text-main) 48%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 540px;
+    }
+
+    .section-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--header-border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .section-meta strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Buttons Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .game-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      text-decoration: none;
+      color: var(--text-main);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      animation: riseIn 0.45s ease forwards;
+      animation-delay: calc(var(--i, 0) * 22ms);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .game-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, var(--shimmer) 50%, transparent 80%);
+      transform: translateX(-125%);
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .game-btn:hover {
+      transform: translateY(-5px) scale(1.015);
+      background: var(--card-hover-bg);
+      border-color: var(--card-hover-border);
+      box-shadow: var(--shadow);
+    }
+
+    .game-btn:hover::before {
+      transform: translateX(125%);
+    }
+
+    .game-btn:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .game-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: var(--icon-bg);
+      border: 1px solid var(--icon-border);
+      font-size: 1.22rem;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+    }
+
+    .game-btn:hover .game-icon {
+      transform: scale(1.12) rotate(-6deg);
+      border-color: var(--gold);
+    }
+
+    .game-label {
+      font-size: 0.94rem;
+      font-weight: 500;
+      line-height: 1.38;
+      word-break: break-word;
+      transition: transform 0.24s ease;
+    }
+
+    .game-btn:hover .game-label {
+      transform: translateX(2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 38px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .hero, .hero-logo, .game-btn, #starCanvas {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .mz-header {
+        padding: 12px 14px;
+      }
+
+      .mz-brand-text {
+        font-size: 1.05rem;
+      }
+
+      .container {
+        padding: 32px 14px 48px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .game-btn {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 12px;
+      }
+
+      .game-label {
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="starCanvas" aria-hidden="true"></canvas>
+
+  <header class="mz-header">
+    <a href="#" class="mz-brand" aria-label="Maths Zone">
+      <div class="mz-logo-wrap" id="headerLogoWrap">
+        <img src="l.jpg" alt="Maths Zone Logo" onerror="this.parentElement.classList.add('is-fallback')" />
+        <span class="mz-logo-fallback">M</span>
+      </div>
+      <span class="mz-brand-text">Maths Zone</span>
+    </a>
+
+    <div class="mz-actions">
+      <button
+        type="button"
+        class="mz-icon-btn mz-theme-btn"
+        id="themeToggle"
+        aria-label="Toggle dark and light mode"
+        title="Dark / Light Mode"
+      >
+        ☀️
+      </button>
+
+      <!-- + Button: දැනට click කළාට මුකුත් වෙන්නේ නෑ -->
+      <button
+        type="button"
+        class="mz-icon-btn mz-add-btn"
+        aria-label="Add game (inactive)"
+        title="Coming soon"
+      >
+        +
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img
+        src="l.jpg"
+        alt="Maths Zone"
+        class="hero-logo"
+        onerror="this.style.display='none'"
+      />
+      <h1>MATHS ZONE</h1>
+      <p>ගණිතය සෙල්ලමෙන් ඉගෙනගන්න. ඔයා කැමති ක්‍රීඩාව තෝරලා ආරම්භ කරන්න.</p>
+    </section>
+
+    <div class="section-meta">
+      <span>ගණිත ක්‍රීඩා</span>
+      <strong id="gameCount"></strong>
+    </div>
+
+    <section class="grid" id="gamesGrid"></section>
+  </main>
+
+  <footer>© 2026 Maths Zone</footer>
+
+  <script>
+    const games = [
+      { title: "3 4 6 9 න් බෙදීම", file: "3 4 6 9 න් බෙදීම.html", icon: "➗" },
+      { title: "එකතු කිරීම", file: "එකතු කිරීම.html", icon: "➕" },
+      { title: "කෝණ 2", file: "කෝණ 2.html", icon: "📐" },
+      { title: "කෝණ 3", file: "කෝණ 3.html", icon: "📐" },
+      { title: "කෝණ 4", file: "කෝණ 4.html", icon: "📐" },
+      { title: "කෝණ 5", file: "කෝණ 5.html", icon: "📐" },
+      { title: "කෝණ ලෝකය - කෝණ ඉගෙනීමේ ක්‍රීඩාව", file: "කෝණ ලෝකය_කෝණ ඉගෙනීමේ ක්_රීඩාව.html", icon: "🧭" },
+      { title: "කෝණ", file: "කෝණ.html", icon: "📐" },
+      { title: "ගණිත කර්ම 3", file: "ගණිත කර්ම 3.html", icon: "🧮" },
+      { title: "ගණිත කර්ම", file: "ගණිත කර්ම.html", icon: "🧮" },
+      { title: "ඝන වස්තු", file: "ඝන වස්තු.html", icon: "🧊" },
+      { title: "දශම සංඛ්‍යා", file: "දශම සංඛ්‍යා.html", icon: "🔢" },
+      { title: "දිග හා පරිමිතිය 2", file: "දිග හා පරිමිතිය 2.html", icon: "📏" },
+      { title: "දිග හා පරිමිතිය", file: "දිග හා පරිමිතිය.html", icon: "📏" },
+      { title: "ද්විපාර්ශ්වික සමමිතිය", file: "ද්විපාර්ශ්වික සමමිතිය.html", icon: "🦋" },
+      { title: "නිඛිල", file: "නිඛිල.html", icon: "↔️" },
+      { title: "නිමානය හා වටැයීම", file: "නිමානය හා වටැයීම.html", icon: "🎯" },
+      { title: "පූර්ණ සංඛ්‍යා ගණිත කර්ම", file: "1.html", icon: "🔢" },
+      { title: "භාග + හා -", file: "භාග + හා -.html", icon: "½" },
+      { title: "භාග", file: "භාග.html", icon: "🥧" },
+      { title: "භාජ්‍යතාව", file: "භාජ්‍යතාව.html", icon: "🔍" },
+      { title: "මිලියන බිලියන කියවීම", file: "මිලියන බිලියන කියවීම.html", icon: "💎" },
+      { title: "වර්ගඵලය 2", file: "වර්ගඵලය 2.html", icon: "⬛" },
+      { title: "වර්ගඵලය", file: "වර්ගඵලය.html", icon: "⬛" },
+      { title: "විශාල සංඛ්‍යා ගොඩනැගීම", file: "විශාල සංඛ්‍යා ගොඩනැගීම.html", icon: "🏗️" },
+      { title: "සංඛ්‍යා කලාප 2", file: "සංඛ්‍යා කලාප 2.html", icon: "🗺️" },
+      { title: "සංඛ්‍යා කලාප", file: "සංඛ්‍යා කලාප.html", icon: "🗺️" },
+      { title: "සංඛ්‍යා රටා 2", file: "සංඛ්‍යා රටා 2.html", icon: "🔁" },
+      { title: "සංඛ්‍යා රේඛාව 2", file: "සංඛ්‍යා රේඛාව 2.html", icon: "〰️" },
+      { title: "සංඛ්‍යා රේඛාව 3", file: "සංඛ්‍යා රේඛාව 3.html", icon: "〰️" },
+      { title: "සංඛ්‍යා රේඛාව", file: "සංඛ්‍යා රේඛාව.html", icon: "〰️" },
+      { title: "සංඛ්‍යා වර්ග හා රටා", file: "සංඛ්‍යා වර්ග හා රටා.html", icon: "✨" },
+      { title: "සමමිතිය", file: "සමමිතිය.html", icon: "🪞" },
+      { title: "සම්මත - ව්‍යවහාර 1", file: "සම්මත - ව්‍යවහාර 1.html", icon: "⚖️" },
+      { title: "සම්මත - ව්‍යවහාර 2", file: "සම්මත - ව්‍යවහාර 2.html", icon: "⚖️" },
+      { title: "සාධක හා ගුණාකාර", file: "සාධක හා ගුණාකාර.html", icon: "✖️" },
+      { title: "සාධක හා ගුණාකාර - අභ්‍යවකාශ වෙඩි තැබීමේ ක්‍රීඩාව", file: "සාධක_හා_ගුණාකාර_අභ්_යවකාශ_වෙඩි_තැබීමේ_ක්_රීඩාව.html", icon: "🚀" },
+      { title: "ස්කන්ධ හා ද්‍රව", file: "ස්කන්ධ හා ද්‍රව.html", icon: "🧪" },
+      { title: "ස්ථානීය අගය 2", file: "ස්ථානීය අගය 2.html", icon: "📊" },
+      { title: "ස්ථානීය අගය 3", file: "ස්ථානීය අගය 3.html", icon: "📊" },
+      { title: "ස්ථානීය අගය හා නිරූපිත අගය", file: "ස්ථානීය අගය හා නිරූපිත අගය.html", icon: "📊" }
+    ];
+
+    const grid = document.getElementById("gamesGrid");
+    const gameCount = document.getElementById("gameCount");
+    const themeToggle = document.getElementById("themeToggle");
+    const htmlEl = document.documentElement;
+
+    function setTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("mz-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    const savedTheme = localStorage.getItem("mz-theme") || "dark";
+    setTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme");
+      setTheme(current === "dark" ? "light" : "dark");
+    });
+
+    gameCount.textContent = `${games.length} ක්`;
+
+    games.forEach((game, index) => {
+      const a = document.createElement("a");
+      a.className = "game-btn";
+      a.href = encodeURI(game.file);
+      a.style.setProperty("--i", index);
+
+      const icon = document.createElement("div");
+      icon.className = "game-icon";
+      icon.textContent = game.icon;
+
+      const label = document.createElement("div");
+      label.className = "game-label";
+      label.textContent = game.title;
+
+      a.appendChild(icon);
+      a.appendChild(label);
+      grid.appendChild(a);
+    });
+
+    /* Animated Stars / Dots Background (Dark vs Light) */
+    const canvas = document.getElementById("starCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let dots = [];
+
+    const palettes = {
+      dark: [
+        [244, 247, 251], // star white
+        [92, 200, 255],  // cyan
+        [229, 190, 107]  // gold
+      ],
+      light: [
+        [169, 118, 24],  // warm gold
+        [2, 132, 199],   // soft sky
+        [71, 94, 118]    // slate dust
+      ]
+    };
+
+    function createDots() {
+      const count = Math.min(130, Math.max(45, Math.floor((width * height) / 14000)));
+      dots = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.1 + 0.7,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.025 + 0.01,
+        colorIndex: Math.floor(Math.random() * 3)
+      }));
+    }
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createDots();
+    }
+
+    function drawStars() {
+      const mode = htmlEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const colors = palettes[mode];
+      ctx.clearRect(0, 0, width, height);
+
+      for (const d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+        d.phase += d.speed;
+
+        if (d.x < -10) d.x = width + 10;
+        if (d.x > width + 10) d.x = -10;
+        if (d.y < -10) d.y = height + 10;
+        if (d.y > height + 10) d.y = -10;
+
+        const pulse = 0.5 + 0.5 * Math.sin(d.phase);
+        const alpha = mode === "dark" ? 0.16 + pulse * 0.65 : 0.12 + pulse * 0.36;
+        const [r, g, b] = colors[d.colorIndex];
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r * (0.85 + pulse * 0.35), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+        ctx.fill();
+
+        if (mode === "dark" && d.r > 2.05 && pulse > 0.72) {
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r * 2.6, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(alpha * 0.18).toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      requestAnimationFrame(drawStars);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      requestAnimationFrame(drawStars);
+    }
+  </script>
+</body>
+</html>
